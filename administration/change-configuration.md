@@ -1,19 +1,20 @@
 ---
-description: "Change the configuration of the Control Plane in Platform administration, and the runtime settings, Telemetry routes and Vela limits of a tenant in Tenant settings."
+description: "Change the configuration of the Control Plane in Platform administration, and the Security Policy, Telemetry and Vela limits of a tenant in Tenant settings."
 tags: [Platform, Administration, Configuration]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-15"
 ---
 
 # Change Control Plane configuration
 
-**Platform settings**, **Configuration** opens one of two pages, depending on the scope you work in. In Platform administration it shows the configuration of the Control Plane itself. In a tenant it shows **Tenant settings**: how that tenant runs and how its people sign in. Each section is saved on its own.
+**Platform settings**, **Configuration** opens one of two pages, depending on the scope you work in. In Platform administration it shows the configuration of the Control Plane itself. In a tenant it shows **Tenant settings**: how its people sign in and where its records go. Each section is saved on its own.
 
 | You want to | Read |
 | --- | --- |
 | Change how the Control Plane runs | [Change the Control Plane configuration](#change-the-control-plane-configuration) |
-| Change logging and retention for a tenant | [Change a tenant's settings](#change-a-tenants-settings) |
-| Send a tenant's records somewhere | [Route a tenant's Telemetry](#route-a-tenants-telemetry) |
+| Change the settings of a tenant | [Change a tenant's settings](#change-a-tenants-settings) |
+| Choose what the Control Plane records about itself | [Choose what is recorded](#choose-what-is-recorded) |
+| Send a copy of the records to a SIEM | [Send records to a syslog server](send-records-to-a-syslog-server.md) |
 | Choose where people land after sign-in | [Choose the default application](#choose-the-default-application) |
 
 ## Change the Control Plane configuration
@@ -30,9 +31,10 @@ Switch to Platform administration and open **Configuration**. See [Realms and sc
 | --- | --- |
 | **Network and web** | Where the Control Plane answers, who may call it, and the Console it serves. |
 | **Identity and access** | Sessions, sign-in limits, passkeys, single sign-on and API keys of the whole deployment. |
-| **Data and trust** | The Control Plane's own event store and Telemetry spool, certificate lifetimes, and how tenants' secrets are sealed. |
-| **Observability and runtime** | Deployment, logging, self-monitoring and the process itself. |
-| **Telemetry routes**, **Telemetry spool** | Where the Control Plane's own records go, and what waits until a destination confirms them. |
+| **Storage**, **Trust and PKI** | The Control Plane's own event store, certificate lifetimes, and how tenants' secrets are sealed. |
+| **Telemetry** | The Control Plane's logs, metrics and audit trail: what is recorded, and where it is kept. |
+| **Syslog servers** | Other systems that get a copy of the records. |
+| **Runtime** | The deployment and the process itself. |
 | **Vela models**, **Vela limits** | The model pool Vela uses, and the question limits a tenant gets without its own. |
 | **Software updates** | How the last look for new releases went. |
 | **Default application** | Where a person lands after sign-in, and whose artwork the sign-in page shows. |
@@ -47,20 +49,33 @@ Saved changes apply while the Control Plane runs. Each instance reports when it 
 
 ## Change a tenant's settings
 
-<figure><picture><source srcset="../.gitbook/assets/platform-ops-tenant-settings-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-tenant-settings.webp" alt="The Tenant settings page with its sections for runtime settings, the Security Policy, Telemetry routes and spool and Vela, and the log level and retention of the tenant"></picture><figcaption><p>Tenant settings</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-tenant-settings-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-tenant-settings.webp" alt="The Tenant settings page with its sections for the Security Policy, Telemetry, syslog servers and Vela"></picture><figcaption><p>Tenant settings</p></figcaption></figure>
 
 In a tenant, open **Configuration**. The page reads **Tenant settings**.
 
-1. **Runtime settings**: the tenant's logging, request time limit and retention. They apply at once.
-2. **Security policy**: how people sign in to the tenant. See [Set the tenant Security Policy](set-the-security-policy.md).
-3. **Telemetry routes**: where the tenant's records from the Control Plane go. See [Route a tenant's Telemetry](#route-a-tenants-telemetry). **Telemetry spool**, below it, shows what waits until its destination confirms it.
-4. **Log level**: how much the tenant logs. **Request timeout** sets how many seconds a request may take, **Event retention** and **Audit retention** how many days events and the audit log are kept.
+1. **Security policy**: how people sign in to the tenant. See [Set the tenant Security Policy](set-the-security-policy.md).
+2. **Telemetry**: the records the platform keeps for the tenant, the Index of each kind, and what waits on the Control Plane until that Index answers.
+3. **Syslog servers**: other systems that get a copy of these records. See [Send records to a syslog server](send-records-to-a-syslog-server.md).
 
 **Vela models** chooses the model pool Vela uses in the tenant, and **Vela limits** its question limits. A tenant without its own Vela limits uses the platform's. Save each section with the **Save changes** bar that appears when you edit it.
 
-## Route a tenant's Telemetry
+How long records are kept is a setting of each Index, not of the tenant.
 
-Under **Telemetry routes**, add a route and choose where the records go: the tenant's Indexers, a syslog destination such as an external SIEM, or a file on the Control Plane host. A route can keep only records from a minimum severity, or from one Index. For syslog over TLS, keep the server certificate check on.
+## Choose what is recorded
+
+In Platform administration, **Telemetry** holds the records the Control Plane makes about itself. They belong to no tenant.
+
+| Part | What you set |
+| --- | --- |
+| **Logs on this machine** | From which severity the log is written, as text or JSON, whether it is kept in files, and for how many days and megabytes. |
+| **Logs in the Index** | Whether the log is also sent to the Index `internal` of the platform space, and from which severity. |
+| **Metrics** | Whether and how often the Control Plane measures itself, how long it keeps the values, and whether they go to the Index `metrics` of the platform space. |
+| **Waiting for the Index** | How much room records have on the Control Plane while the Index does not answer, and what waits now. |
+| **Audit trail** | Always recorded, in the database of the Control Plane. |
+
+**Syslog servers** beside a part names the servers that get a copy. Each target stands alone: a server can get the logs while the Index does not.
+
+The logs of Nodes and Indexers are set in their policies, in the same words.
 
 ## Choose the default application
 
@@ -73,8 +88,7 @@ In Platform administration, under **Default application**, choose the product pe
 | Open the Control Plane configuration | `control_plane:read` |
 | Save the Control Plane configuration | `control_plane:manage` |
 | Open Tenant settings | `settings:read` |
-| Save runtime settings | `settings:runtime:manage` |
-| Change Telemetry routes | `telemetry:manage` |
+| Change the syslog servers | `telemetry:manage` |
 | Change the default application | `settings:update` |
 
 ## If something goes wrong
@@ -90,5 +104,6 @@ In Platform administration, under **Default application**, choose the product pe
 ## Next steps
 
 - [Set the tenant Security Policy](set-the-security-policy.md)
+- [Send records to a syslog server](send-records-to-a-syslog-server.md)
 - [Override a setting with Scoped Settings](scoped-settings.md)
 - [Add a Control Plane replica](../infrastructure/add-a-replica.md)

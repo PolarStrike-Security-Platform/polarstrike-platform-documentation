@@ -38,7 +38,7 @@ In Atlas Discover, choose the audit Index. Each record holds who acted, the acti
 
 ## Retention
 
-**Audit retention** in **Tenant settings**, under **Runtime settings**, sets how many days audit records are kept. See [Change Control Plane configuration](change-configuration.md#change-a-tenants-settings).
+The audit Index keeps its records for a year. Its retention sets how long. To keep them longer elsewhere, send a copy to another system. See [Send records to a syslog server](send-records-to-a-syslog-server.md).
 
 ## Who can do what
 
@@ -60,4 +60,5 @@ In Atlas Discover, choose the audit Index. Each record holds who acted, the acti
 
 - [Manage a user account](../identity/manage-a-user.md)
 - [Run an access review](../identity/run-an-access-review.md)
+- [Send records to a syslog server](send-records-to-a-syslog-server.md)
 - [Change Control Plane configuration](change-configuration.md)

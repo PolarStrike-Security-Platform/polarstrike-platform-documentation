@@ -38,9 +38,9 @@ In the Node Policy editor, each product that the policy includes adds its own ta
 
 ## Indexers owned by a product
 
-Only Atlas and Forecast own Indexers, and an Indexer belongs to its product for good. Atlas starts with the Indexes `internal`, `metrics` and `audit` for platform Telemetry, and each pack adds the Index its integration writes to. Forecast keeps its intelligence, source records, observations, activity and work queue in Indexes of its own.
+Only Atlas and Forecast own Indexers, and an Indexer belongs to its product for good. Atlas starts with the Indexes `internal`, `metrics` and `audit` for what the platform writes about itself, and each pack adds the Index its integration writes to. Forecast keeps its intelligence, source records, observations, activity and work queue in Indexes of its own.
 
-Every Node writes its own logs and metrics to `internal` and `metrics`. A Frontier Node writes its requests, decisions and audit records, including AI indicators of compromise, to the Atlas Index its Node Policy names in **Default Index**; until one is named, they wait on the Node. Polaris and Keystone keep no Telemetry Indexes.
+Every Node writes its own logs and metrics to `internal` and `metrics`. A Frontier Node writes its requests, decisions and audit records, including AI indicators of compromise, to the Atlas Index its Node Policy names in **Default Index**; until one is named, they wait on the Node. Keystone and Polaris write what they found and decided to the Indexes `keystone` and `polaris`, which their packs bring. Every product writes what it did to `internal`. See [Records of the platform](reference/platform-records.md).
 
 - Platform: [Enroll an Indexer](infrastructure/enroll-an-indexer.md), [Manage an Indexer](infrastructure/manage-an-indexer.md)
 

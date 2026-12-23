@@ -26,9 +26,9 @@ Every product page in the Console shares the same frame: a top bar, a section ba
 3. **The scope menu** shows the tenant you work in, here **Default Realm**, or **Platform administration**. Select it to switch. See [Switch realm or platform scope](../realms/switch-scope.md).
 4. **Ask Vela** opens the assistant. See [Ask Vela from the Console](../vela/ask-vela.md).
 5. **Notifications**, the bell, shows how many notifications you have not read and opens the latest ones. See [Read and manage notifications](../notifications/notification-center.md).
-6. **The user menu**, your initials, opens your account, the documentation and **Logout**. See [The user menu](#the-user-menu).
+6. **The user menu**, your initials, opens your account, the theme, the documentation and **Logout**. See [The user menu](#the-user-menu).
 
-Between the bell and your initials, **Change color theme** sets **Light**, **Dark** or **System**, and saves the choice to your account. Selecting **PolarStrike Security Platform** next to the menu button opens the home page of the current product.
+Selecting **PolarStrike Security Platform** next to the menu button opens the home page of the current product.
 
 Under the top bar, the section bar names the current part of the product, here **IDENTITY & ACCESS**. Select the name to switch to another part, or select a tab next to it to open one of its pages.
 
@@ -70,7 +70,7 @@ The last row offers to search Telemetry for what you typed in Discover.
 1. **Account** opens your profile, preferences, sign-in methods and sessions. See [Manage your profile and preferences](../account/manage-your-profile.md).
 2. **Logout** signs you out of this browser. Your other sessions stay signed in. See [Review your sessions](../account/review-your-sessions.md).
 
-Between them, **Documentation** opens this documentation in a new tab, and **API documentation** opens the API reference of this Control Plane in a new tab. See [API reference](../reference/api.md).
+Between them, **Appearance** sets the theme to **Light**, **Dark** or **System**, which follows your device. The choice applies at once and is saved to your account. **Documentation** opens this documentation in a new tab, and **API documentation** opens the API reference of this Control Plane in a new tab. See [API reference](../reference/api.md).
 
 ## Banners and lock screens
 

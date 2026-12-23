@@ -2,7 +2,7 @@
 description: "Update Nodes, Indexers and the Control Plane to a signed version: one target from its page, or many through an update policy with rings, approvals and a maintenance window."
 tags: [Platform, Infrastructure, Updates, Releases]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-23"
 ---
 
 # Update Nodes, Indexers and the Control Plane
@@ -20,6 +20,7 @@ updatedAt: "2026-12-05"
 
 - In a tenant, **Software** manages that tenant's Nodes and Indexers. In Platform administration, choose the tenant under **Tenant** at the top of **Software** first: the policies, approvals, rollouts and update history below it are that tenant's. **Platform space** manages the platform's own installations. See [Realms and scopes](../concepts/realms-and-scopes.md).
 - A published, verified package of the version. See [Publish installer artifacts](publish-installers.md).
+- What the version changes, and whether a security advisory affects it. The page of the version in PolarStrike Cloud shows both. See [Download the software](../download-software.md) and [Read security advisories](../read-security-advisories.md).
 
 ## Update one target or a few
 

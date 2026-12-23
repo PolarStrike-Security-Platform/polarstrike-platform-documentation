@@ -60,6 +60,18 @@ For one host that collects Atlas Telemetry, scans for Keystone and guards AI tra
 | **Keystone** | The scanner role. |
 | **Frontier** | **Gateway Controls** (its **Routes** are the upstream providers every Gateway Node of the policy forwards AI traffic to), **Behavioral Circuit**, **Resilience**, **Engine & Models** and **East-west TLS**. |
 
+### Records of the Nodes themselves
+
+Under **Core Runtime**, **Log of the Node** sets what the Nodes report about themselves:
+
+| Part | What you set |
+| --- | --- |
+| **On the host** | From which severity the log is written, as text or JSON, whether it is kept in files, and for how many days and megabytes. |
+| **In the Index internal** | Whether the log is also sent to the Index of the tenant, and from which severity. |
+| **Own records on syslog servers** | Which syslog servers of the tenant get a copy of the logs, metrics and audit records of these Nodes. See [Send records to a syslog server](../administration/send-records-to-a-syslog-server.md#choose-the-servers-in-a-policy). |
+
+**Collect system metrics** and **Collect process metrics**, above it, choose what the Nodes measure.
+
 In **Updates**, **Mode** decides which new versions the Nodes take by themselves, from none (`manual`) to every one (`latest`), or one **Pinned version**. **Channel**, **Maintenance window**, **Max parallel nodes** and **Drain timeout (s)** shape when and how fast they update. In **Tamper Protection**, **Require an uninstall token to remove assigned Nodes** stops anyone removing the software from a host without an uninstall token.
 
 Values that belong to one host, such as its bind addresses, are set on the Node, never in the policy. Publish and history buttons stay unavailable while you have unsaved changes.

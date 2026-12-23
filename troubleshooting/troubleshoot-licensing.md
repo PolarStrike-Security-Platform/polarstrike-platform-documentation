@@ -2,7 +2,7 @@
 description: "Find the cause of a License banner, a product lock screen or a License refusal, and restore access."
 tags: [Platform, Troubleshooting, Licensing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-23"
 ---
 
 # Troubleshoot licensing locks
@@ -53,4 +53,3 @@ The lock screen names the product, for example **Atlas is locked**.
 
 - [Licensing states](../concepts/licensing-states.md)
 - [Import a License](../administration/import-a-license.md)
-- [Product activation](https://polarstrike.com/docs/platform/licensing) on the PolarStrike website

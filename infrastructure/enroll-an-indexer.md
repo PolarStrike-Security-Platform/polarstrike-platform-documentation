@@ -2,7 +2,7 @@
 description: "Enroll an Indexer for Atlas or Forecast: choose the owning product, run the join command on the host, and wait until the Indexer connects."
 tags: [Platform, Infrastructure, Indexers, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-15"
 ---
 
 # Enroll an Indexer
@@ -14,6 +14,7 @@ An Indexer stores and searches the Indexes of the product that owns it: Atlas In
 - A License for the owning product, Atlas or Forecast. See [Licensing states](../concepts/licensing-states.md).
 - A published Indexer package for the host's operating system. See [Publish installer artifacts](publish-installers.md).
 - Root or Administrator access to the host, and a network path from the host to the Control Plane. See [How enrollment works](../concepts/how-enrollment-works.md).
+- A host chosen for it. Each Indexer serves only the tenant whose token it joins with, and a host runs one Indexer of each kind. See [Plan your Indexers](plan-your-indexers.md).
 
 ## Choose the owning product
 

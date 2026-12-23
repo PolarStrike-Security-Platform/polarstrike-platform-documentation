@@ -2,7 +2,7 @@
 description: "Learn what the PolarStrike platform gives every product, and where to start on a new deployment."
 tags: [Platform, Overview]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-23"
 ---
 
 # Platform overview
@@ -20,6 +20,8 @@ Underneath, the Control Plane decides who may do what, which Node runs which rol
 
 | You want to | Read |
 | --- | --- |
+| Download the Control Plane or another component | [Download the software](download-software.md) |
+| Know whether a security problem affects your version | [Read security advisories](read-security-advisories.md) |
 | Set up a new deployment, step by step | [Getting started](getting-started.md) |
 | Check what you need before you start | [Before you begin](before-you-begin.md) |
 | Find your way around the Console | [Console layout and navigation](concepts/console-layout.md) |

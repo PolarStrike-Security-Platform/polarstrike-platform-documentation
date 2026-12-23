@@ -2,7 +2,7 @@
 description: "Read the Console's error panel, copy its details for a support case, and look up the code in those details to learn what was refused."
 tags: [Platform, Reference, Errors]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-15"
 ---
 
 # Error messages and codes
@@ -285,10 +285,10 @@ Look the code up below. The title tells you the same as the panel; the code tell
 | `NODE_ENROLLMENT_UNCERTAIN` | It is not certain the Node joined |
 | `NODE_POLICY_UNPUBLISHED_EDITS` | The Node policy has unpublished edits |
 | `TELEMETRY_ROUTING_NOT_CONFIGURED` | Telemetry has nowhere to go |
-| `PRODUCT_HARD_LOCKED` | This product is locked |
-| `PRODUCT_SOFT_LOCKED` | This product is in its grace period |
+| `PRODUCT_HARD_LOCKED` | This technology is locked |
+| `PRODUCT_SOFT_LOCKED` | This technology is in its grace period |
 
-A code that is not listed here belongs to a product. The product's documentation lists its own codes, and the panel's title and steps still apply.
+A code that is not listed here belongs to a technology of the platform. Its documentation lists its own codes, and the panel's title and steps still apply.
 
 ## Next steps
 

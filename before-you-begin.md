@@ -2,7 +2,7 @@
 description: "Check what a deployment needs before you set up the platform: the installed Control Plane, network paths, a License, email and installers, and who does what."
 tags: [Platform, Prerequisites]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-23"
 ---
 
 # Before you begin
@@ -13,7 +13,7 @@ The platform pages assume an installed Control Plane and a few decisions made in
 
 | You need | Why | Read |
 | --- | --- | --- |
-| An installed Control Plane | Everything else runs on it. Download the release for your operating system from PolarStrike Cloud and check it before you install it. The release carries the matching Node and Indexer installers. | [Download a release](https://polarstrike.com/docs/platform/deployment/downloads) on the PolarStrike website |
+| An installed Control Plane | Everything else runs on it. Download it from PolarStrike Cloud, check the file, and install it with the steps shown there. | [Download the software](download-software.md) |
 | A browser that reaches the Control Plane | The Console, the API and the API reference are all served from the Control Plane's own address. | [API reference](reference/api.md) |
 | A network path from each host to the Control Plane | Every Node and Indexer host must reach the enrollment address shown in the **Add Node** or **Add Indexer** sheet. | [How enrollment works](concepts/how-enrollment-works.md) |
 | A License, or a plan for the trial | A new deployment runs a 28-day built-in trial. To keep the products running afterwards, get your organization's License from PolarStrike Cloud. | [Licensing states](concepts/licensing-states.md) |

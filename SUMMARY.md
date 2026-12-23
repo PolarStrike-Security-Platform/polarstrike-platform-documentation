@@ -5,6 +5,8 @@
 * [Platform overview](README.md)
 * [Getting started](getting-started.md)
 * [Before you begin](before-you-begin.md)
+* [Download the software](download-software.md)
+* [Read security advisories](read-security-advisories.md)
 
 ## Working with the technologies
 
@@ -51,6 +53,7 @@
 ## Infrastructure
 
 * [Publish installer artifacts](infrastructure/publish-installers.md)
+* [Plan your Indexers](infrastructure/plan-your-indexers.md)
 * [Enroll an Indexer](infrastructure/enroll-an-indexer.md)
 * [Create and publish a Node Policy](infrastructure/publish-a-node-policy.md)
 * [Enroll a Node](infrastructure/enroll-a-node.md)
@@ -75,6 +78,7 @@
 * [Import a License](administration/import-a-license.md)
 * [Monitor background jobs](administration/monitor-jobs.md)
 * [Review the audit trail](administration/review-the-audit-trail.md)
+* [Send records to a syslog server](administration/send-records-to-a-syslog-server.md)
 * [Content packs on the platform](administration/content-packs.md)
 
 ## Notifications, approvals and Vela
@@ -93,6 +97,20 @@
 * [Data tables](reference/data-tables.md)
 * [Rich notification content](reference/rich-notifications.md)
 * [Error messages and codes](reference/error-codes.md)
+* [Records of the platform](reference/platform-records.md)
+  * [Events of every component](reference/events/every-component.md)
+  * [Control Plane events](reference/events/control-plane.md)
+  * [Control Plane audit trail](reference/events/control-plane-audit.md)
+  * [Node events](reference/events/nodes.md)
+  * [Indexer events](reference/events/indexers.md)
+  * [Atlas events](reference/events/atlas.md)
+  * [Atlas audit trail](reference/events/atlas-audit.md)
+  * [Frontier events](reference/events/frontier.md)
+  * [Keystone events](reference/events/keystone.md)
+  * [Polaris events](reference/events/polaris.md)
+  * [Forecast events](reference/events/forecast.md)
+  * [Forecast audit trail](reference/events/forecast-audit.md)
+  * [Platform metrics](reference/platform-metrics.md)
 * [API reference](reference/api.md)
 
 ## Troubleshooting

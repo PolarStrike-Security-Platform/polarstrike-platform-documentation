@@ -2,7 +2,7 @@
 description: "Follow the steps from the first sign-in on a new deployment to a product that shows real data, in the order the platform needs them."
 tags: [Platform, Getting started]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-23"
 ---
 
 # Getting started
@@ -13,7 +13,7 @@ Some steps change the deployment itself and happen in **Platform administration*
 
 ## Before you begin
 
-- A Control Plane installed from a PolarStrike release, which your browser can reach. See [Before you begin](before-you-begin.md).
+- An installed Control Plane, which your browser can reach. See [Download the software](download-software.md) and [Before you begin](before-you-begin.md).
 - Access to the host that will run your first Indexer and the host that will run your first Node.
 - The License issued to your organization, or the decision to start on the built-in trial.
 

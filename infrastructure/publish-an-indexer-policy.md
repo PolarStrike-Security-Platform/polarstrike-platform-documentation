@@ -46,19 +46,19 @@ The owning product cannot change later. Open the policy to set the rest.
 
 | Section | What it sets |
 | --- | --- |
-| **Information** | Name, description, environment and logging. |
+| **Information** | Name, description and environment. |
 | **Storage** | The storage format, compression, retention, flush and write-ahead log. |
 | **Lifecycle Tiers** | The warm, cold and frozen tiers, the frozen archive and the local restore cache, and rollups. |
 | **Security & Schema** | Connection security, field mappings and field and document restrictions. |
 | **Query & Ingest** | Ingest admission, query limits and memory, background jobs, search macro limits and query audit. |
-| **Operations** | Replication, snapshots, self-monitoring and the names of the host settings that hold secrets. |
+| **Operations** | Replication, snapshots, the names of the host settings that hold secrets, and the Indexer's own log and measurements: what is kept on the machine, what goes to the Index, and which syslog servers get a copy. See [Send records to a syslog server](../administration/send-records-to-a-syslog-server.md#choose-the-servers-in-a-policy). |
 | **Change history** | Every recorded change to the policy, by whom and from where. |
 
 Settings take effect at two moments:
 
 | Takes effect | Settings |
 | --- | --- |
-| At the Indexer's next policy check | Log level, sync intervals, ingest admission and query limits |
+| At the Indexer's next policy check | Log and measurements, syslog servers, sync intervals, ingest admission and query limits |
 | At the Indexer's next restart | Storage and write-ahead log format, security, search macro limits, snapshots and replication |
 
 **Publication reports** shows which Indexers report the published revision. **Staged rollouts** releases a change to a few Indexers at a time, and **Revision history** brings back an earlier revision as a new draft, as for Node Policies. See [Create and publish a Node Policy](publish-a-node-policy.md#publish-in-staged-batches).

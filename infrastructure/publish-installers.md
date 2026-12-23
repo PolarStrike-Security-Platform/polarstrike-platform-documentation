@@ -2,7 +2,7 @@
 description: "Publish the signed Node and Indexer packages that Add Node and Add Indexer hand out, see which Control Plane instances hold a copy, and withdraw a release you no longer want served."
 tags: [Platform, Infrastructure, Releases]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-23"
 ---
 
 # Publish installer artifacts
@@ -11,6 +11,7 @@ Add Node and Add Indexer only offer packages that the Control Plane serves and w
 
 | You want to | Read |
 | --- | --- |
+| Download a package from PolarStrike Cloud | [Download the software](../download-software.md) |
 | See which packages are served | [Find a published package](#find-a-published-package) |
 | Add a package from a PolarStrike release | [Publish a package](#publish-a-package) |
 | Check that every Control Plane instance holds it | [Check package copies](#check-package-copies) |
@@ -19,7 +20,7 @@ Add Node and Add Indexer only offer packages that the Control Plane serves and w
 ## Before you begin
 
 - Platform administration selected in the scope menu: **Software** opens only there. See [Realms and scopes](../concepts/realms-and-scopes.md).
-- The package file from your PolarStrike release, with the publisher manifest and the publisher signature that come with it.
+- The package file from your PolarStrike release, with the publisher manifest and the publisher signature that come with it. In PolarStrike Cloud, get the package, then select **SHA-256 and signature** beside the files and open **Publisher signature**: **Signed manifest** and **Signature** save the two files.
 
 ## Find a published package
 

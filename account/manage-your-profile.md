@@ -51,7 +51,7 @@ Making another address primary asks for a code sent to your current primary addr
 
 <figure><picture><source srcset="../.gitbook/assets/platform-access-account-preferences-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-account-preferences.webp" alt="The Appearance section of the Account page with theme, chart palette, density and navigation sections"></picture><figcaption><p>Appearance preferences</p></figcaption></figure>
 
-1. **Theme** is **Match system**, **Light** or **Dark**. The theme button in the top bar changes it too.
+1. **Theme** is **Match system**, **Light** or **Dark**. **Appearance** in the user menu changes it too.
 2. **Chart palette** lets charts keep their own light or dark palette, or match the theme.
 3. **Density** is **Comfortable** or **Compact**. Compact fits more rows in tables and lists.
 

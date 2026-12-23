@@ -60,12 +60,11 @@ Product permissions are listed in each product's space.
 | Permission | Allows |
 | --- | --- |
 | `settings:read`, `settings:update` | View settings; set scoped values and the default application |
-| `settings:runtime:manage` | Save runtime settings |
 | `settings:security:manage` | Save the tenant Security Policy |
 | `settings:cross_realm` | Set scoped values for another tenant |
 | `secrets:read`, `secrets:manage` | View, add, rotate and revoke secrets |
 | `crypto:rotate` | Rotate the secret wrapping and attestation keys |
-| `telemetry:read`, `telemetry:manage` | View and manage platform Telemetry routes |
+| `telemetry:read`, `telemetry:manage` | View the syslog servers and what waits for them; add, change, test and delete them |
 | `integrations:catalog:read` | View the integrations **Marketplace** |
 | `integrations:install`, `integrations:configure`, `integrations:disable`, `integrations:test`, `integrations:delete` | Add, edit, disable, test and remove integrations |
 | `smtp:manage`, `integrations:smtp:manage` | Open **Email (SMTP)**; read and save the mail accounts |
