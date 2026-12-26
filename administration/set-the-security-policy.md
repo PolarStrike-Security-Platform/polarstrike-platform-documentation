@@ -2,7 +2,7 @@
 description: "Set the tenant Security Policy: who needs a second sign-in step and which methods count, the allowed sign-in methods, session length, lockout and password rules."
 tags: [Platform, Administration, Security Policy, MFA]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Set the tenant Security Policy
@@ -11,9 +11,9 @@ The tenant Security Policy decides how people sign in to a tenant: who needs a s
 
 ## Before you begin
 
-- The tenant selected in the scope menu. See [Realms and scopes](../concepts/realms-and-scopes.md).
+- The tenant selected in the scope menu. See [Tenants and scopes](../concepts/realms-and-scopes.md).
 - A second sign-in step on your own account, because saving can ask you to confirm who you are. See [Set up multi-factor authentication](../account/set-up-mfa.md).
-- For email codes, a verified mail account that sends sign-in codes. See [Configure email delivery](configure-smtp.md).
+- For email codes, a mail account that is ready and sends sign-in codes. See [Configure email delivery](configure-smtp.md).
 
 ## Change the policy
 
@@ -32,7 +32,7 @@ The other groups:
 
 | Group | Fields |
 | --- | --- |
-| **Sign-in methods** | **Password**, **Passkey alone** (signs in without a password), **OpenID Connect** and **LDAP**. At least one stays on. |
+| **Sign-in methods** | **Password**, **Passkey alone** (signs in without a password), **OpenID Connect**, **LDAP** and **SAML**. At least one stays on. |
 | **Sessions** | **Session length**: minutes before signing in again. **Idle timeout**: minutes without activity; 0 turns it off. |
 | **Lockout** | **Failed sign-ins** before the account locks, and **Lockout**: minutes the account stays locked. |
 | **Passwords** | **Minimum length**, **Expiry** in days (0 is never), **Remembered passwords** that cannot be used again, and **Check for breached passwords**, which looks a new password up online. |
@@ -65,10 +65,12 @@ Passwords always need an uppercase letter, a lowercase letter, a number and a sy
 | You see | Why | What to do |
 | --- | --- | --- |
 | "Keep passkeys, an authenticator app or email codes allowed." | Every second-step method is off while the policy requires one. | Turn on at least one method. |
+| "Keep at least one sign-in method on." | Every way to sign in is off. | Turn on at least one. |
+| "Nobody could sign in to this tenant any more" | **Password** is off and no identity provider of a kind that you allow takes sign-ins. | Turn on an identity provider first. Or sign in with a passkey yourself, keep **Passkey alone** on, and save again. |
 | "Allow passkeys before requiring one." | **Require a passkey** is on but **Passkey** is off. | Turn on **Passkey** first. |
 | "The save was not confirmed" | The Console did not hear back from the Control Plane. | Select **Show the saved policy**, review it and change it again. |
 | The Console asks you to confirm who you are | Changing the policy is a sensitive action. | Complete your second sign-in step, then save again. |
-| **Email code** does not reach people | No verified mail account sends sign-in codes. | Choose **MFA codes** on a verified mail account. See [Configure email delivery](configure-smtp.md). |
+| **Email code** does not reach people | No mail account that is ready sends sign-in codes. | Choose **Sign-in codes** on a mail account that is ready. See [Configure email delivery](configure-smtp.md). |
 
 ## Next steps
 

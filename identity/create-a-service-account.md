@@ -2,7 +2,7 @@
 description: "Create a service account for automation, give it an owner and an expiration, and change, disable or delete it."
 tags: [Platform, Identity, Service accounts]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Create a service account
@@ -11,7 +11,7 @@ A service account is an identity for automation rather than a person: an integra
 
 ## Before you begin
 
-- The tenant the account belongs to, chosen in the scope switcher. See [Switch realm or platform scope](../realms/switch-scope.md).
+- The tenant the account belongs to, chosen in the scope switcher. See [Switch tenant or platform scope](../realms/switch-scope.md).
 - The person who will answer for the account. They must be a user of the tenant.
 
 ## Who can do what
@@ -66,7 +66,7 @@ Use the row actions in the list:
 | --- | --- | --- |
 | **Enter a service-account name.** | **Name** is empty. | Enter a name. |
 | **Choose a valid future expiration.** | **Expiration** is in the past. | Pick a later date, or leave it empty. |
-| **This cannot be done in the current state** with **a service account with this name already exists in this realm** | Another account has that name. | Choose another name. |
+| **A service account with this name already exists in this tenant. Choose a different name.** | Another account has that name. | Choose another name. |
 | **This cannot be done in the current state** with **an expired service account cannot be enabled; update its expiration first** | The account expired. | Select **Edit profile and expiration**, set a later date, then **Enable**. |
 | **This cannot be done in the current state** with **service account is still referenced; detach its workloads before deletion, or disable it** | A workload, such as an LDAP synchronization, still uses the account. | Change that workload first, or disable the account instead. |
 | **Another change to a service account is still running.** | You started another action a moment ago. | Wait for it to finish. |

@@ -2,7 +2,7 @@
 description: "The form of every record the platform writes about itself: its fields, its severities, its codes, the Index it goes to, and how to search for it."
 tags: [Platform, Reference, Events]
 publishedAt: "2026-12-15"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-24"
 ---
 
 # Records of the platform
@@ -85,7 +85,7 @@ The other blocks hold what that event is about, such as `mail`, `index` or `poli
 
 In Atlas Discover, open the record. The sheet shows the record as it was written and, above its fields, what the event means, what usually causes it and what to do. When the record names an error, the sheet explains `error.code` the same way.
 
-These words come from two tables of the pack **Security Platform Essentials**: `platform_events` for `event.code` and `platform_errors` for `error.code`. They are added when a record of `internal` or `audit` is read, so they take no room on the Indexer. Frontier, Keystone and Polaris bring the same table for their own Indexes.
+These words come from two tables of the pack **Security Platform Essentials**: `platform_events` for `event.code` and `platform_errors` for `error.code`. They are added when a record of `internal` or `audit` is read, so they take no room on the Indexer. The pack **Frontier Essentials** brings the same table for the decisions of a gateway in the Index `frontier`.
 
 Without the Console, look the code up here:
 
@@ -106,11 +106,11 @@ Without the Console, look the code up here:
 | Records | Index | Kept for |
 | --- | --- | --- |
 | What components report about themselves | `internal` | 14 days |
-| Measurements | `metrics` | 1 year, from the eighth day on as averages |
+| Measurements | `metrics` | 30 days, every value as it was measured |
 | What people did, changed or were refused | `audit` | 1 year |
 | Who searched which data | `audit`, with the `data_stream` `polarstrike.indexer.access` | 1 year |
 
-What an application finds or decides, alerts and their history included, is kept in no Index. The application shows it, and **Telemetry** can send a copy to your syslog servers.
+What an application finds or decides, alerts and their history included, is kept in no Index. The application shows it, and **Telemetry** can send a copy to your syslog servers. The decisions of a Frontier gateway about its traffic are the exception: the Node writes them, like the traffic log of a firewall, to the Index that its Node Policy names in **Default Index**.
 
 Every record of a search carries the words of its code by itself. After `stats`, the counted rows are new rows, so add the words again with `lookup`.
 

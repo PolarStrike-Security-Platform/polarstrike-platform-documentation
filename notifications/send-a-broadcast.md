@@ -2,7 +2,7 @@
 description: "Write a broadcast notification for everyone in the tenant, chosen users or chosen roles, preview it, send it, and retract it later."
 tags: [Platform, Notifications, Broadcasts]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Send a broadcast
@@ -11,7 +11,7 @@ A broadcast is a notification you write yourself and send to everyone in the ten
 
 ## Before you begin
 
-- The tenant selected in the scope menu. See [Realms and scopes](../concepts/realms-and-scopes.md).
+- The tenant selected in the scope menu. See [Tenants and scopes](../concepts/realms-and-scopes.md).
 
 ## See sent broadcasts
 
@@ -57,7 +57,6 @@ The broadcast appears in **Broadcasts** as **Active**.
 | Roles | Up to 20, reaching at most 1000 people |
 | Expiry | At least 5 minutes and at most 365 days ahead |
 | Images | PNG, JPEG or WebP, up to 2 MB and 4096 pixels per side |
-| Buttons for everyone | Acknowledge, dismiss and snooze are only for chosen users or roles |
 
 ## Retract a broadcast
 

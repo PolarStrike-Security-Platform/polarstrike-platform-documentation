@@ -16,7 +16,7 @@ What people did is on [its own page](atlas-audit.md).
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
 | `ATLAS-1001` | Reading old data stopped (`collector.backfill_stopped`) | High | It goes on after a restart from the same place. A fault in the program. | Restart the Node. Send the code to support. |
-| `ATLAS-1002` | Collecting stopped on this Node (`collector.stopped`) | Critical | No source is read. Nothing is lost while the sources keep their records. The place reached in the sources cannot be read, so going on could lose records or read them twice. | Open the Node and choose how to go on. |
+| `ATLAS-1002` | Collecting stopped on this Node (`collector.stopped`) | Critical | No source is read. Nothing is lost while the sources keep their records. The place reached in the sources cannot be read, so going on could lose records or read them twice. | Do what the error says. |
 | `ATLAS-1003` | This Node has nothing to collect (`collector.idle`) | Info | It waits for its first input. No input is switched on in its policy. | Add an input to the Node Policy. |
 | `ATLAS-1004` | Collecting started (`collector.started`) | Info | The sources are read. The Node started or its policy changed. | Nothing. |
 
@@ -41,8 +41,6 @@ What people did is on [its own page](atlas-audit.md).
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `ATLAS-3001` | A file that should be deleted was already gone (`case.attachment_missing`) | Low | Nothing to do is left. It was removed from the storage by hand. | Nothing. |
-| `ATLAS-3002` | A deleted file of a case is still in the storage (`case.attachment_not_deleted`) | Medium | It is not shown any more. The storage does not answer. | Check the storage. |
 | `ATLAS-3003` | The status of a collector is shown late (`collector.status_delayed`) | Low | Its data is stored. The database did not answer. | Nothing. |
 | `ATLAS-3004` | The records behind an alert could not be read (`alert.records_unreadable`) | Low | The alert itself is complete. The Indexer does not answer, or the records are past their retention. | Check the Indexer. |
 | `ATLAS-3005` | A copy of an Index is built later (`index.copy_delayed`) | Medium | Searches use the other copies. An Indexer is busy or does not answer. | Nothing. If it lasts, check the Indexers of the Index. |
@@ -55,6 +53,14 @@ What people did is on [its own page](atlas-audit.md).
 | `ATLAS-3037` | Source delivers again (`source.delivers_again`) | Info | Data arrives again. The record holds how long nothing came. | Nothing. |
 | `ATLAS-3038` | Source has a problem (`source.problem`) | Medium | Its data may be late, incomplete or not readable. The record holds what is wrong. | Correct what the record names on the source or its sender. |
 | `ATLAS-3039` | Problem of a source is over (`source.problem_over`) | Info | Its data arrives as expected again. | Nothing. |
+| `ATLAS-3040` | A source can be read again (`collector.read_again`) | Info | Reading goes on from the same place. The disk or share is back. | Nothing. |
+| `ATLAS-3041` | Items of a source cannot be read (`collector.item_unreadable`) | Medium | Reading goes on behind them. The evidence journal names each object and message. Lines of a file are collected with replacement characters. They are damaged, or they do not have the format of the input. | Repair them at the source, or correct the format of the input. |
+| `ATLAS-3042` | A store lists objects but does not send them (`collector.object_refused`) | Medium | The input goes on with the next object and asks for these ones again. The evidence journal names each of them. The credential may not read them or not use their encryption key, or they are archived. | Give the credential these rights, or restore the archived objects. |
+| `ATLAS-3043` | Received syslog of another tenant was set aside (`syslog.other_tenant`) | Medium | It is not sent to the tenant that the Node has now. It is deleted after 30 days. The Node belonged to another tenant when the messages came. | Nothing. If you need the messages, let the Node join their tenant again. |
+| `ATLAS-3044` | Syslog messages were lost (`syslog.messages_lost`) | High | The record says how many since the last one. Senders over TCP wait and lose nothing here. The room for waiting logs is used up, or more messages came than the Node can take. | Check that the Indexer can be reached. Give waiting logs more room, or let the senders use TCP. |
+| `ATLAS-3045` | Sources wait because too many logs already wait for their Indexer (`collector.paused`) | Medium | They go on at the same place later. Sources for other Indexers are still read, and syslog is still taken. The Indexer cannot be reached, or it takes less than the Node reads. | Check the Indexer. Keep rotated files until reading goes on. |
+| `ATLAS-3046` | Sources are read again after they waited (`collector.goes_on`) | Info | Reading goes on from the same place. Waiting logs were delivered, so there is room again. | Nothing. |
+| `ATLAS-3047` | Nobody received syslog for a while (`syslog.not_received`) | Medium | What was sent over UDP in this time is lost. The record says from when to when. The Node was stopped or ended by itself. An update keeps the ports open and loses nothing. | Nothing. Where no message may be missing, let the senders use TCP or put a second Node behind the same address. |
 
 ## Room and load
 
@@ -70,23 +76,21 @@ What people did is on [its own page](atlas-audit.md).
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
 | `ATLAS-5001` | A setting of Atlas could not be read (`settings.unreadable`) | Medium | The default is used until it can be read. The database did not answer, or the stored value is damaged. | Open the setting, check it and save it again. |
-| `ATLAS-5002` | Old response targets were not taken over yet (`settings.move_delayed`) | Low | They still apply. A newer draft is open, or the values do not fit. | Publish the settings for incidents once. |
-| `ATLAS-5003` | Old response targets were taken over (`settings.moved`) | Info | They are part of the settings now. Atlas was updated. | Nothing. |
 | `ATLAS-5004` | A rule that is tested in steps could not be judged (`rule.rollout_failed`) | Medium | It stays at its step. The database or the Indexer did not answer. | Open the rule and check its test. |
 | `ATLAS-5005` | An Indexer waits for new settings (`index.settings_held`) | Low | A change is tested on another Indexer first. A change in steps is running. | Finish or withdraw the change. |
-| `ATLAS-5006` | Atlas uses the new built-in roles (`roles.updated`) | Info | Some changes need a new approval. The Control Plane was updated. | Look at the open approvals. |
 | `ATLAS-5007` | New settings for collecting were refused (`collector.settings_refused`) | High | The Node collects with the last good ones. A value does not fit to this Node. | Correct the input named in the record. |
-| `ATLAS-5008` | A setting of an input is wrong (`collector.input_invalid`) | High | This part of the input is left out. Its records are still collected. The pattern or the time zone is written wrongly. | Correct the input in the Console. |
+| `ATLAS-5008` | A setting of an input is wrong (`collector.input_invalid`) | High | This part of the input is left out. Its records are still collected. The pattern or the time zone is written wrongly, or the Control Plane is newer than the Node. | Correct the input in the Console, or update the Node. |
 | `ATLAS-5009` | An input does not fit to this host (`collector.input_unsupported`) | Low | It collects nothing here. Windows logs exist only on Windows. | Remove the input from the policy of this Node. |
 | `ATLAS-5109` | An Indexer gets its new settings later (`indexer.settings_delayed`) | Low | It works with the settings it has. Many changes came at the same time. | Nothing. |
 | `ATLAS-5110` | A rule was switched off because its schedule is wrong (`rule.schedule_invalid`) | High | It finds nothing until it is switched on again. The schedule never comes, for example on 30 February. | Correct the schedule and switch the rule on. |
+| `ATLAS-5111` | An input cannot be used by this Node (`collector.input_held`) | High | It collects nothing and keeps its position. The other inputs go on. The Control Plane is newer than the Node, or a setting is wrong. | Update the Node, or correct the input in the Console. |
 
 ## Access and security
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
 | `ATLAS-6001` | The records behind an alert were not shown (`alert.records_hidden`) | Info | The person may see the alert, but not the Index behind it. The role of the person. | Give the role access to the Index when it is wanted. |
-| `ATLAS-6002` | A stored pipeline or its fields were changed outside Atlas (`pipeline.altered`) | High | It is not used. The database was changed. | Save the pipeline again. Find out who changed the database. |
+| `ATLAS-6002` | A stored pipeline or its fields were changed outside Atlas (`pipeline.altered`) | High | It is not used. The database was changed. | Install the pack of the pipeline again. Find out who changed the database. |
 | `ATLAS-6003` | A stored search was changed outside Atlas (`search.record_altered`) | High | It is not shown. The database was changed. | Find out who changed it. Run the search again. |
 | `ATLAS-6004` | A report was paused (`report.paused`) | High | It is not sent until a person allows it again. Its right to read the data ended. | Open the report and approve it again. |
 | `ATLAS-6005` | A report has no right to read its data and could not be paused (`report.access_lost`) | High | It sends nothing. The database did not answer. | Open the report and pause it. |
@@ -106,21 +110,17 @@ What people did is on [its own page](atlas-audit.md).
 | `ATLAS-7007` | A package of another technology was added (`exchange.received`) | Info | Its rules or hunts can be used. The other technology sent it. | Nothing. |
 | `ATLAS-7008` | A technology took back what it sent (`exchange.recalled`) | Low | The rule or hunt is switched off. The technology found it wrong or too old. | Check if you still need it. |
 | `ATLAS-7009` | A case could not be given to the other technology (`case.handoff_failed`) | Medium | It is tried again. The other technology does not answer. | Check the technology. The case itself is complete. |
-| `ATLAS-7010` | Forecast was not told how an alert ended (`intel.feedback_failed`) | Low | The alert is right. Forecast learns nothing from it. Forecast does not answer, or the rule cannot be read. | Nothing. |
 | `ATLAS-7011` | A notice could not be created (`notice.not_created`) | Medium | The person was not told. The change itself is done. The database did not answer. | Check the database. |
 | `ATLAS-7012` | A directory was read (`directory.synced`) | Info | The record says how many entries came. The regular round. | Nothing. |
 | `ATLAS-7013` | A baseline could not be computed (`baseline.failed`) | Medium | The last one is used. It is tried again. The Indexer or the database did not answer. | Check the Indexer when it repeats. |
-| `ATLAS-7014` | It is not known if a report was delivered (`report.delivery_unknown`) | Medium | The report itself is stored. The database did not answer in time. | Open the report and look at its deliveries. |
 | `ATLAS-7015` | Data could not be fetched from a source (`puller.failed`) | Medium | It is tried again with the next round. Nothing is skipped. The source or the database does not answer. | Open the source and look at its last run. |
 | `ATLAS-7016` | Files were changed after they were read (`puller.object_changed`) | Low | The record says if they were read again. The source writes into old files. | Set the source to write new files. |
 | `ATLAS-7017` | Reading old data waits (`backfill.waits`) | Medium | It goes on by itself. The right to write the Index could not be checked. | Check the database. |
 | `ATLAS-7018` | A pack could not be brought up to date (`pack.reconcile_failed`) | Medium | It works as it is. It is tried again. The database or the Indexer did not answer. | Open the pack when it lasts. |
 | `ATLAS-7019` | A pack was installed (`pack.installed`) | Info | Its dashboards, rules and reports can be used. Atlas brought it or a connector needs it. | Nothing. |
-| `ATLAS-7020` | A pack was brought up to date (`pack.updated`) | Info | Settings a person changed were kept. A newer version is there. | Nothing. |
 | `ATLAS-7021` | The pack of a removed connector was removed (`pack.removed`) | Info | Its data stays. The connector was removed. | Nothing. |
 | `ATLAS-7022` | A pack could not be installed, changed or removed (`pack.failed`) | Medium | Everything is as it was before. See the reason in the record. | Solve the reason and start it again. |
 | `ATLAS-7023` | A pack is installed only in part (`pack.recovery_needed`) | High | Some of its content is there. It is tried again. The database or the Indexer did not answer in the middle. | Open the pack and press Recover. |
-| `ATLAS-7024` | A test of a pipeline with old data ended (`pipeline.replay_done`) | Info | The result is on the page of the pipeline. It was interrupted and went on. | Nothing. |
 | `ATLAS-7025` | A finished search still holds room on an Indexer (`search.cleanup_waits`) | Low | It is freed by itself. The Indexer does not answer. | Nothing. Check the Indexer when it lasts. |
 | `ATLAS-7026` | A search failed (`search.failed`) | Medium | The person sees the reason. The query has a fault, or an Indexer does not answer. | Open the search and read its message. |
 | `ATLAS-7027` | An export ended without a file (`export.failed`) | Medium | Nothing can be downloaded. The search failed, or the storage is full. | Start the export again. |
@@ -160,9 +160,7 @@ What people did is on [its own page](atlas-audit.md).
 | --- | --- | --- | --- | --- |
 | `ATLAS-9010` | A part of Atlas registered itself wrongly (`program.registration_refused`) | High | The wrong entry was left out. A fault in the program. | Send the code and the part to support. |
 | `ATLAS-9011` | Merged hosts or people point at each other in a circle (`entity.chain_broken`) | High | Their page cannot be shown. A fault in the program. | Undo the last merge. Send the code to support. |
-| `ATLAS-9012` | Panels of a delivered dashboard do not work any more (`dashboard.query_outdated`) | Medium | They show an error. The query language changed with an update. | Upgrade the pack of the dashboard. |
 | `ATLAS-9013` | An approval and the change behind it do not fit together (`approval.state_different`) | Medium | The change is not done until they do. The database was not reachable between two steps. | Open the request and decide it again. |
-| `ATLAS-9014` | A test of a pipeline with old data did not finish (`pipeline.replay_failed`) | Medium | The pipeline itself was not changed. The Indexer does not answer or sent a wrong answer. | Start the test again. |
 | `ATLAS-9015` | Received syslog waits for an input that is gone (`syslog.queue_unknown`) | Medium | It stays on the disk. The input was removed while records were waiting. | Add the input again, or remove the waiting records. |
 | `ATLAS-9016` | The list of search commands is damaged (`search.commands_invalid`) | High | The editor suggests nothing and searches cannot be checked. A fault in the program. | Install the Control Plane again. Send the code to support. |
 | `ATLAS-9017` | Collected records could not be given a safe name (`collector.batch_invalid`) | High | The input waits at the same place, so nothing is skipped. A fault in the program. | Send the code and the record to support. |

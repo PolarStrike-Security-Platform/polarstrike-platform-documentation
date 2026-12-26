@@ -1,13 +1,13 @@
 ---
-description: "See every feature that connects two or more PolarStrike products on one platform, what moves between them, and where each product documents its side."
-tags: [Platform, Cross-product, Integration]
+description: "See every feature that connects two or more technologies of the platform, what moves between them, and where each one documents its side."
+tags: [Platform, Technologies, Integration]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-12"
+updatedAt: "2026-12-24"
 ---
 
-# Cross-product features
+# Features across technologies
 
-PolarStrike is one platform with several products. They share one Control Plane, one sign-in, one set of tenants and roles and one Node, and several of them hand work to each other. This page lists every connection that exists today, what moves, and where each product explains its side.
+The PolarStrike Security Platform holds several technologies: Atlas, Forecast, Frontier, Keystone and Polaris. They share one deployment, one sign-in, one set of tenants and roles and one Node, and several of them hand work to each other. This page lists every connection that exists today, what moves, and where each technology explains its side.
 
 1. **Forecast publishes** an indicator, or sends Atlas a Detection Rule built from it.
 2. **Atlas detects.** A Detection Rule matches Telemetry and opens an alert.
@@ -17,30 +17,31 @@ PolarStrike is one platform with several products. They share one Control Plane,
 
 | You want to know about | Read |
 | --- | --- |
-| One host running roles of several products | [One Node for several products](#one-node-for-several-products) |
-| Where each product keeps its data | [Indexers owned by a product](#indexers-owned-by-a-product) |
+| One host running roles of several technologies | [One Node for several technologies](#one-node-for-several-technologies) |
+| Where each technology keeps its data | [Indexers of a technology](#indexers-of-a-technology) |
 | Atlas alerts worked in Polaris | [Atlas alerts in Polaris](#atlas-alerts-in-polaris) |
 | Threat intelligence reaching Atlas | [Forecast intelligence in Atlas](#forecast-intelligence-in-atlas) |
 | Turning findings into Forecast indicators | [Promote into Forecast](#promote-into-forecast) |
 | Blocking known threats on the AI gateway | [Indicators enforced on the gateway](#indicators-enforced-on-the-gateway) |
 | Intelligence and searches during a Polaris investigation | [Forecast and Atlas in Polaris investigations](#forecast-and-atlas-in-polaris-investigations) |
 | Frontier detections in Atlas | [Frontier detection content in Atlas](#frontier-detection-content-in-atlas) |
-| What every product shares | [Shared platform services](#shared-platform-services) |
+| What happens while a technology does not run | [When a technology does not answer](#when-a-technology-does-not-answer) |
+| What every technology shares | [Shared platform services](#shared-platform-services) |
 
-## One Node for several products
+## One Node for several technologies
 
 A Node runs the roles its Node Policy gives it, and the roles come from the products: `collector` (Atlas), `scanner` (Keystone), `gateway` and `engine` (Frontier), and `executor` (Polaris). One host can run the Atlas collector, the Keystone scanner and the three Frontier roles together. Frontier and Polaris cannot share a host.
 
-In the Node Policy editor, each product that the policy includes adds its own tab with the settings of its roles. A role is offered only when its product is licensed.
+In the Node Policy editor, each technology that the policy includes adds its own tab with the settings of its roles. A role is offered only when its technology is licensed.
 
 - Platform: [Create and publish a Node Policy](infrastructure/publish-a-node-policy.md), [Node roles](reference/node-roles.md)
-- Products: [Frontier](/docs/frontier/working-with-other-products.md), [Polaris](/docs/polaris/working-with-other-products.md), [Keystone](/docs/keystone/working-with-other-products.md), [Atlas](/docs/atlas/working-with-other-products.md)
+- Technologies: [Frontier](/docs/frontier/working-with-other-products.md), [Polaris](/docs/polaris/working-with-other-products.md), [Keystone](/docs/keystone/working-with-other-products.md), [Atlas](/docs/atlas/working-with-other-products.md)
 
-## Indexers owned by a product
+## Indexers of a technology
 
-Only Atlas and Forecast own Indexers, and an Indexer belongs to its product for good. Atlas starts with the Indexes `internal`, `metrics` and `audit` for what the platform writes about itself, and each pack adds the Index its integration writes to. Forecast keeps its intelligence, source records, observations, activity and work queue in Indexes of its own.
+Only Atlas and Forecast own Indexers, and an Indexer belongs to one of them for good. Atlas starts with the Indexes `internal`, `metrics` and `audit` for what the platform writes about itself, and each pack adds the Index its integration writes to. Forecast keeps its intelligence, source records, observations, activity and work queue in Indexes of its own.
 
-Every Node writes its own logs and metrics to `internal` and `metrics`. A Frontier Node writes its requests, decisions and audit records, including AI indicators of compromise, to the Atlas Index its Node Policy names in **Default Index**; until one is named, they wait on the Node. Keystone and Polaris write what they found and decided to the Indexes `keystone` and `polaris`, which their packs bring. Every product writes what it did to `internal`. See [Records of the platform](reference/platform-records.md).
+Every Node writes its own logs and metrics to `internal` and `metrics`. A Frontier Node writes its requests, decisions and audit records, including AI indicators of compromise, to the Atlas Index its Node Policy names in **Default Index**; until one is named, they wait on the Node. What Keystone and Polaris found and decided is kept in no Index: each shows it on its own pages. Every technology writes what it did to `internal`. See [Records of the platform](reference/platform-records.md).
 
 - Platform: [Enroll an Indexer](infrastructure/enroll-an-indexer.md), [Manage an Indexer](infrastructure/manage-an-indexer.md)
 
@@ -48,12 +49,12 @@ Every Node writes its own logs and metrics to `internal` and `metrics`. A Fronti
 
 Polaris reads Atlas alerts through its built-in connector **PolarStrike Atlas**:
 
-1. Create an API key with the permission preset **Polaris Atlas connector key**. See [Create an API key](identity/create-an-api-key.md).
+1. Create an API key with the permission preset **Polaris Atlas connector key**. For this you need `alerts:read` and `alerts:manage` yourself. See [Create an API key](identity/create-an-api-key.md).
 2. In Polaris, open **SIEM Connectors**, select **Browse marketplace**, choose **PolarStrike Atlas** and select **Connect**.
 
 Polaris then pulls new alerts in pages of 200 and opens or joins investigations. When an analyst triages an alert in Polaris, Polaris writes the status back to Atlas.
 
-- Products: [Connect Atlas to Polaris](/docs/polaris/siem-connectors/connect-atlas.md), [Polaris](/docs/polaris/working-with-other-products.md)
+- Technologies: [Connect Atlas to Polaris](/docs/polaris/siem-connectors/connect-atlas.md), [Polaris](/docs/polaris/working-with-other-products.md)
 
 ## Forecast intelligence in Atlas
 
@@ -66,9 +67,9 @@ Polaris then pulls new alerts in pages of 200 and opens or joins investigations.
 | Watch Windows accounts | An indicator, **Watch in SIEM**, then **Configure live account SID rule** | An Atlas rule that matches exact Windows account identifiers in Security events |
 | Alert matches | Automatic | **Threat intelligence** on the Atlas alert lists the Forecast indicators that match it |
 
-Atlas can also ask Forecast a question about a value from an alert, a case, an incident or an event in Discover, under **Intelligence requests**. Forecast answers under **Sharing**, **Product requests**.
+Atlas can also ask Forecast a question about a value from an alert, a case, an incident or an event in Discover, under **Intelligence requests**. Forecast answers under **Sharing**, **Intelligence requests**.
 
-- Products: [Forecast and Atlas](/docs/forecast/other-products/atlas.md), [Atlas](/docs/atlas/working-with-other-products.md), [Hunt for threat intelligence indicators in Atlas](/docs/strikeql/guides/hunt-forecast-indicators.md)
+- Technologies: [Forecast and Atlas](/docs/forecast/other-products/atlas.md), [Atlas](/docs/atlas/working-with-other-products.md), [Hunt for threat intelligence indicators in Atlas](/docs/strikeql/guides/hunt-forecast-indicators.md)
 
 ## Promote into Forecast
 
@@ -80,13 +81,13 @@ Atlas can also ask Forecast a question about a value from an alert, a case, an i
 
 When an analyst closes an Atlas alert that a Forecast rule opened, the disposition also reaches Forecast, and alerts from those rules count as sightings of the indicator.
 
-- Products: [Investigate and close an alert](/docs/atlas/security/alerts.md), [Promote an AI IoC to Forecast](/docs/frontier/inspection/promote-an-ai-ioc.md), [Forecast and other products](/docs/forecast/other-products/README.md)
+- Technologies: [Investigate and close an alert](/docs/atlas/security/alerts.md), [Promote an AI IoC to Forecast](/docs/frontier/inspection/promote-an-ai-ioc.md), [Forecast and other technologies](/docs/forecast/other-products/README.md)
 
 ## Indicators enforced on the gateway
 
 In Forecast **Settings**, **Integrations**, **Node push-back** sends up to 5,000 indicators to Nodes with their policy. The Frontier `gateway` role checks traffic against them as it passes. On a match, the Node reports a threat match to Atlas, where playbooks that start **On threat match** run, and Forecast records a sighting.
 
-- Products: [Forecast, Frontier and Polaris](/docs/forecast/other-products/frontier-and-polaris.md), [Frontier](/docs/frontier/working-with-other-products.md)
+- Technologies: [Forecast, Frontier and Polaris](/docs/forecast/other-products/frontier-and-polaris.md), [Frontier](/docs/frontier/working-with-other-products.md)
 
 ## Forecast and Atlas in Polaris investigations
 
@@ -94,7 +95,7 @@ Polaris investigations compare every alert with the published Forecast indicator
 
 Polaris also counts, compares and searches Atlas Telemetry with StrikeQL, and each record of an investigation shows the query it ran. An analyst can hand an Atlas case over to Polaris, and a recommended action that a second person approves can start Atlas playbooks.
 
-- Products: [Polaris](/docs/polaris/working-with-other-products.md), [StrikeQL across products](/docs/strikeql/products.md)
+- Technologies: [Polaris](/docs/polaris/working-with-other-products.md), [StrikeQL across technologies](/docs/strikeql/products.md)
 
 ## Frontier detection content in Atlas
 
@@ -102,22 +103,34 @@ Frontier provides the content pack **AI/LLM Attack Detection Pack**. Atlas insta
 
 - Platform: [Content packs on the platform](administration/content-packs.md)
 
+## When a technology does not answer
+
+The technologies can run on different Control Planes, and one of them can be stopped for an update or a fault. Nothing between them is lost or done twice:
+
+| What | What happens while the other technology does not run |
+| --- | --- |
+| A question, such as a search of Polaris in the events of Atlas | You read which technology does not answer at the moment. An investigation notes it and does not take it for "nothing found". Try again a little later. |
+| A change, such as handing a case over to Polaris | It is done once or not at all. You can press the button again without a second handover. |
+| Verdicts and sightings for Forecast | They wait and arrive when Forecast runs again. Verdicts keep their order. |
+| Matching events against indicators | It goes on, because Atlas and Polaris read the published indicators themselves. |
+| An approved action | It runs, because the leading Control Plane carries it out. |
+
 ## Shared platform services
 
-| Service | What every product shares |
+| Service | What is shared |
 | --- | --- |
-| Sign-in, tenants and roles | One sign-in, one set of users, groups and roles per tenant, one list of permissions. See [Realms and scopes](concepts/realms-and-scopes.md). |
-| Licensing | One License for the deployment, and the same lock screens in every product. See [Licensing states](concepts/licensing-states.md). |
-| Notifications | One bell and one notification center for every product. See [Read and manage notifications](notifications/notification-center.md). |
+| Sign-in, tenants and roles | One sign-in, one set of users, groups and roles per tenant, one list of permissions. See [Tenants and scopes](concepts/realms-and-scopes.md). |
+| Licensing | One License for the deployment, and the same lock screens in every technology. See [Licensing states](concepts/licensing-states.md). |
+| Notifications | One bell and one notification center for every technology. See [Read and manage notifications](notifications/notification-center.md). |
 | Approvals | One inbox for approval requests. See [Approve or reject a request](approvals/decide-a-request.md). |
 | Audit | Every change made in the Console is recorded. See [Review the audit trail](administration/review-the-audit-trail.md). |
-| Search | One search box across pages and records of every product. See [Console layout and navigation](concepts/console-layout.md#search-the-console). |
-| StrikeQL | Atlas Discover, Forecast Explore, Polaris investigations and the Frontier AI IoC search all use StrikeQL. See [StrikeQL across products](/docs/strikeql/products.md). |
-| Vela | The assistant is a click away on every product page. See [Ask Vela from the Console](vela/ask-vela.md). |
+| Search | One search box across pages and records of every technology. See [Console layout and navigation](concepts/console-layout.md#search-the-console). |
+| StrikeQL | Atlas Discover, Forecast Explore, Polaris investigations and the Frontier AI IoC search all use StrikeQL. See [StrikeQL across technologies](/docs/strikeql/products.md). |
+| Vela | The assistant is a click away on every page. See [Ask Vela from the Console](vela/ask-vela.md). |
 
 ## Next steps
 
 - [Getting started](getting-started.md)
 - [Node roles](reference/node-roles.md)
-- [StrikeQL across products](/docs/strikeql/products.md)
-- [Vela across consoles](/docs/vela/vela-across-products.md)
+- [StrikeQL across technologies](/docs/strikeql/products.md)
+- [Vela across technologies](/docs/vela/vela-across-products.md)

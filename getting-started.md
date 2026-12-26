@@ -1,27 +1,27 @@
 ---
-description: "Follow the steps from the first sign-in on a new deployment to a product that shows real data, in the order the platform needs them."
+description: "Follow the steps from the first sign-in on a new deployment to the first search over real data, in the order the platform needs them."
 tags: [Platform, Getting started]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-23"
+updatedAt: "2026-12-24"
 ---
 
 # Getting started
 
 A new deployment has no administrator, no users, no Nodes and no Indexers. Follow these steps in order: each one needs the ones before it, and each links to the page that explains it in full.
 
-Some steps change the deployment itself and happen in **Platform administration**; the others happen inside a tenant. The scope menu at the top right switches between them. See [Switch realm or platform scope](realms/switch-scope.md).
+Some steps change the deployment itself and happen in **Platform administration**; the others happen inside a tenant. The scope menu at the top right switches between them. See [Switch tenant or platform scope](realms/switch-scope.md).
 
 ## Before you begin
 
-- An installed Control Plane, which your browser can reach. See [Download the software](download-software.md) and [Before you begin](before-you-begin.md).
+- An installed Control Plane, which your browser can reach. See [Install the Control Plane](infrastructure/install-the-control-plane.md) and [Before you begin](before-you-begin.md).
 - Access to the host that will run your first Indexer and the host that will run your first Node.
 - The License issued to your organization, or the decision to start on the built-in trial.
 
 ## 1. Create the first administrator
 
-Open the Console address of your Control Plane. On a new deployment it shows **Set up PolarStrike**. Create the administrator account, then sign in with it.
+Open `https://<name of the host>:8443` in your browser. A new deployment shows **Set up PolarStrike**. Enter the setup code, which only an administrator of the host can show, create the administrator account, and sign in with it.
 
-See [Create the first administrator](account/create-the-first-administrator.md) and [Sign in to the Console](account/sign-in.md).
+See [Open the Console](infrastructure/install-the-control-plane.md#open-the-console), [Create the first administrator](account/create-the-first-administrator.md) and [Sign in to the Console](account/sign-in.md).
 
 ## 2. Protect your account
 
@@ -31,7 +31,7 @@ See [Set up multi-factor authentication](account/set-up-mfa.md).
 
 ## 3. Set up email delivery
 
-In **Platform administration**, open **Email (SMTP)**. Save the relay and send a test email. Invitations, password reset links and emailed sign-in codes wait until email delivery works.
+In **Platform administration**, open **Email**. Add your mail server, Amazon SES or Gmail and send a test email. Invitations, password reset links and emailed sign-in codes wait until email delivery works.
 
 See [Configure email delivery](administration/configure-smtp.md).
 
@@ -39,7 +39,7 @@ See [Configure email delivery](administration/configure-smtp.md).
 
 A tenant holds people and their data apart from every other tenant. In **Platform administration**, open **Identity & Access**, **Tenants**, and create the tenants you need. Then switch to a tenant, add users and give them roles. To let people sign in with your company account, add an OIDC, SAML or LDAP provider.
 
-See [Realms and scopes](concepts/realms-and-scopes.md), [Create a tenant](realms/create-a-tenant.md), [Add a user](identity/add-a-user.md), [Assign a role](identity/assign-a-role.md) and [Configure OIDC single sign-on](identity/configure-oidc.md).
+See [Tenants and scopes](concepts/realms-and-scopes.md), [Create a tenant](realms/create-a-tenant.md), [Add a user](identity/add-a-user.md), [Assign a role](identity/assign-a-role.md) and [Configure OIDC single sign-on](identity/configure-oidc.md).
 
 ## 5. Apply the License
 
@@ -49,13 +49,13 @@ See [Licensing states](concepts/licensing-states.md) and [Import a license](admi
 
 ## 6. Publish the installers
 
-In **Platform administration**, open **Software**. **Add Node** and **Add Indexer** offer only releases that are published there and signed by PolarStrike. If none is published yet, publish the Node and Indexer packages of your release.
+In **Platform administration**, open **Software**. **Add Node** and **Add Indexer** offer only releases that are published there and signed by PolarStrike. If none is published yet, publish the packages of your release: the Node, the Atlas Indexer and the Forecast Indexer. Each Indexer has a package of its own.
 
-See [Publish installer artifacts](infrastructure/publish-installers.md).
+A network without a way out needs no more than this: every host gets its package from the Control Plane. See [Publish installer artifacts](infrastructure/publish-installers.md).
 
 ## 7. Enroll an Indexer
 
-Atlas and Forecast keep their data on Indexers. In your tenant, open **Infrastructure**, **Indexers** and select **Add Indexer**. Choose the product that will own it, run the join command on the host and wait until the sheet says it connected.
+Atlas and Forecast keep their data on Indexers. In your tenant, open **Infrastructure**, **Indexers** and select **Add Indexer**. Choose **Atlas Indexer** or **Forecast Indexer**, run the join command on the host and wait until the sheet says it connected. One host can run both. To use both technologies, enroll one of each.
 
 See [Enroll an Indexer](infrastructure/enroll-an-indexer.md).
 
@@ -73,9 +73,15 @@ See [Content packs on the platform](administration/content-packs.md) and the [At
 
 ## 10. Run a first search
 
-Open the product switcher at the top of the navigation and choose Atlas. Open **Discover** and search the Telemetry your Node sends.
+Open the switcher at the top of the navigation and choose Atlas. Open **Discover** and search the Telemetry your Node sends.
 
 See [Console layout and navigation](concepts/console-layout.md) and the [StrikeQL quickstart](/docs/strikeql/guides/getting-started.md).
+
+## 11. Make the first backup
+
+Open **Administration**, **Backup**, name a place outside of this computer and make a recovery code. From then on the Control Plane saves itself every night. Save the keys of your Indexers too, because nobody can make them again.
+
+See [The backup of the Control Plane](infrastructure/backup.md) and [Back up an Indexer](infrastructure/back-up-and-move.md#back-up-an-indexer).
 
 {% hint style="success" %}
 The deployment is ready when **Infrastructure**, **Nodes** shows your Node as healthy with its policy applied, and Discover returns its events.
@@ -83,6 +89,6 @@ The deployment is ready when **Infrastructure**, **Nodes** shows your Node as he
 
 ## Next steps
 
-- [Cross-product features](cross-product-features.md)
+- [Features across technologies](cross-product-features.md)
 - [Run an access review](identity/run-an-access-review.md)
 - [Update Nodes, Indexers and the Control Plane](infrastructure/update-software.md)

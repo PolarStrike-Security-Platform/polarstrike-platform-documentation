@@ -7,7 +7,7 @@ updatedAt: "2026-12-05"
 
 # Review your sessions
 
-Every time a browser, the command line tool, a script or a scanner signs in to your account, it opens a session. The **Sessions** section of your account lists them all, so you can spot one you do not recognize and sign it out.
+Every time a browser, a command line tool, a script or a scanner signs in to your account, it opens a session. The **Sessions** section of your account lists them all, so you can spot one you do not recognize and sign it out.
 
 ## Before you begin
 
@@ -15,7 +15,7 @@ Every time a browser, the command line tool, a script or a scanner signs in to y
 
 ## Read your sessions
 
-<figure><picture><source srcset="../.gitbook/assets/platform-access-account-sessions-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-account-sessions.webp" alt="The Sessions section of the Account page listing this device, another browser, the command line tool and a script, with search and Revoke other sessions"></picture><figcaption><p>Your sessions</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-access-account-sessions-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-access-account-sessions.webp" alt="The Sessions section of the Account page listing this device, another browser, a command line tool and a script, with search and Revoke other sessions"></picture><figcaption><p>Your sessions</p></figcaption></figure>
 
 Open the user menu, select **Account**, then **Sessions** in the list of sections.
 

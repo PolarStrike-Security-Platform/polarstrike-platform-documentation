@@ -20,7 +20,7 @@ Every record of Polaris about what happened, by code. See [Records of the platfo
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
 | `POLARIS-2001` | A connected system is asked again (`connector.retry`) | Low | It was busy or the connection broke. The other system is slow. | Nothing. |
-| `POLARIS-2003` | A verdict could not be written back (`connector.write_failed`) | Medium | It is tried again. The alert in the other system has no verdict yet. The other system does not answer or the key may not write. | Test the connector. |
+| `POLARIS-2003` | A verdict could not be written back (`connector.write_failed`) | Medium | The alert in the other system has no verdict yet. It is sent again when the connector recovers, when its test succeeds or when the alert changes. The other system does not answer or the key may not write. | Test the connector. |
 | `POLARIS-2004` | Threat information could not be saved (`source.not_saved`) | Medium | What the source brought before stays in use. It is read again. The database did not answer. | Check the database. |
 | `POLARIS-2005` | Open investigations could not be fetched (`executor.no_work_list`) | Medium | The Node asks again. Others can do the work. The Control Plane does not answer. | Check the connection to the Control Plane. |
 | `POLARIS-2006` | The Node could not answer a question (`executor.answer_failed`) | Medium | The person can ask again. The model or the Control Plane does not answer. | Check the model server of the Node. |
@@ -28,6 +28,7 @@ Every record of Polaris about what happened, by code. See [Records of the platfo
 | `POLARIS-2008` | Alerts are fetched again (`connector.recovered`) | Info | The connection to the SIEM works again. Alerts of the time between are fetched too. | Nothing. |
 | `POLARIS-2009` | Threat information cannot be read (`source.stopped`) | Low | The source does not answer or refuses the sign-in. What it brought before stays in use. The record holds the reason. | Check the address and the sign-in of the source when it lasts. |
 | `POLARIS-2010` | Threat information is read again (`source.recovered`) | Info | The source works again. | Nothing. |
+| `POLARIS-2011` | An alert could not be read and was left out (`connector.alert_left_out`) | Medium | The alerts after it are read. The history of the connector names it. The other system sent an alert that is very large or no valid JSON. | Look at the alert in the other system. |
 
 ## Data
 
@@ -64,6 +65,7 @@ Every record of Polaris about what happened, by code. See [Records of the platfo
 | `POLARIS-5014` | Known value removed (`polaris.intel_value.removed`) | Info | Polaris does not know this address, name or file any more. | Nothing. |
 | `POLARIS-5015` | Fact about the company added (`polaris_memory.create`) | Info | Polaris uses it in every investigation. | Nothing. |
 | `POLARIS-5016` | Fact about the company removed (`polaris_memory.delete`) | Info | Polaris does not use it any more. | Nothing. |
+| `POLARIS-5017` | Alerts closed, suppressed or reopened (`polaris.siem_alert.status_changed`) | Low | A person decided about these alerts. The SIEM they came from is told too. | Nothing. |
 
 ## Work
 
@@ -72,8 +74,8 @@ Every record of Polaris about what happened, by code. See [Records of the platfo
 | `POLARIS-7001` | An investigation stopped and could not be put back in line (`investigation.stuck`) | High | Nobody works on it. The database did not answer. | Check the database, then start the investigation again. |
 | `POLARIS-7002` | An investigation stopped and waits for its next run (`investigation.interrupted`) | Low | Work already done is kept. The model or a source did not answer. | Nothing. |
 | `POLARIS-7009` | A question about an investigation has no answer (`question.failed`) | Medium | The person was told. The model or the database did not answer. | Ask again. Check the model when it repeats. |
-| `POLARIS-7010` | Forecast was not told about a sighting (`sighting.not_reported`) | Low | The investigation is right. Forecast learns nothing from it. Forecast does not answer. | Nothing. |
 | `POLARIS-7011` | The guide to the query language was added to the knowledge (`knowledge.added`) | Info | Polaris writes better searches. A model for it is there now. | Nothing. |
+| `POLARIS-7012` | A notice could not be created (`notice.not_created`) | Medium | The person was not told. The change itself is done. The database did not answer. | Check the database. |
 | `POLARIS-7013` | The Node works on an investigation (`executor.investigation_started`) | Info | The record names it. It was next in line. | Nothing. |
 | `POLARIS-7014` | The Node gave an investigation back (`executor.investigation_returned`) | Low | Another Node or a later run goes on with it. The model does not answer, or the Node stops. | Nothing. If it repeats, check the model. |
 | `POLARIS-7015` | Investigation started (`polaris.investigation.started`) | Info | Polaris looks into the alerts named in the record. | Nothing. |

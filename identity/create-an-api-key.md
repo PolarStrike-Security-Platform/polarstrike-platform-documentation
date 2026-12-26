@@ -2,12 +2,12 @@
 description: "Create a scoped API key for a script or integration, restrict where it can be used, and rotate, delete or turn it into a honey token."
 tags: [Platform, Identity, API keys]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Create an API key
 
-An API key lets a script, an integration or another product call the Control Plane without a Console session. Each key may do only what its permissions allow, and only from the addresses you allow. **API Keys**, under **Identity & Access** in the navigation menu, lists the keys of the current tenant.
+An API key lets a script, an integration or another program call the Control Plane without a Console session. Each key may do only what its permissions allow, and only from the addresses you allow. **API Keys**, under **Identity & Access** in the navigation menu, lists the keys of the current tenant.
 
 | You want to | Read |
 | --- | --- |
@@ -19,7 +19,7 @@ An API key lets a script, an integration or another product call the Control Pla
 
 ## Before you begin
 
-- The permissions the script or integration needs. A key can only get permissions offered to API keys.
+- The permissions the script or integration needs. A key can only get permissions offered to API keys, and you can give it only what you may do yourself. See [Choose its permissions](#choose-its-permissions).
 - For a long-lived integration that acts as its own identity, consider a service account instead. See [Create a service account](create-a-service-account.md).
 
 ## Who can do what
@@ -27,8 +27,8 @@ An API key lets a script, an integration or another product call the Control Pla
 | Action | Permission |
 | --- | --- |
 | Open **API Keys** | `api_keys:read` |
-| Create a key | `api_keys:create` |
-| Rotate a key | `api_keys:rotate` |
+| Create a key | `api_keys:create`, and the permission for everything the key will do |
+| Rotate a key | `api_keys:rotate`, and the permission for everything the key does |
 | Delete a key or turn it into a honey token | `api_keys:revoke` |
 
 ## Find your API keys
@@ -67,12 +67,20 @@ The page then shows **API key created** with the secret, once. Copy it into the 
 
 Lower on the page, under **Permissions**:
 
-1. **Permission preset** offers the permissions a product or service needs, as one bundle.
+1. **Permission preset** offers the permissions a technology or service needs, as one bundle.
 2. **Include permissions** adds the preset's permissions to the key. A preset adds to what you already included.
 3. **Permissions not in the API key** lists every permission you can add. Find one with **Search permissions**, select its row and choose **Include** with the permission's name.
 4. **Included in the API key** lists what the key will be able to do. Select a row and choose **Remove** to take a permission out.
 
-Include only what the key needs. A key never does more than its creator can do now: if they lose a permission or their account is disabled, the key loses that access too.
+Include only what the key needs. You can give a key only what you may do yourself. When you may not give a preset or a group of permissions, the page names it with the permissions it needs, so you can ask an administrator for them. The presets need these:
+
+| Preset | Permissions you need |
+| --- | --- |
+| **Forecast TAXII subscriber key** | `forecast:share` |
+| **Keystone pipeline key** | `keystone_scans:execute`, `keystone_findings:read` and `keystone_targets:read` |
+| **Polaris Atlas connector key** | `alerts:read` and `alerts:manage` |
+
+A key never does more than its creator can do now: if they lose a permission or their account is disabled, the key loses that access too. When somebody else rotates the key, it depends on that person from then on.
 
 ## Check or rotate a key
 
@@ -82,14 +90,14 @@ Select a key in the list.
 
 1. **Details** shows the key's **Status**, how it **Starts with**, its **Environment**, when it **Expires** and when and from where it was **Last used**.
 2. **Access restrictions** shows the **Allowed IPs** and **Allowed origins**. **Any** means no restriction.
-3. **Rotate** replaces the key: the current one stops working and a new secret is shown once. Confirm with **Rotate**.
+3. **Rotate** gives the key a new secret: the current one stops working and the new one is shown once. Confirm with **Rotate**. You need the permission for everything the key does. What is set up for the key stays, for example a TAXII destination and a trusted circle in Forecast. The list then also shows a revoked key with the same name: it stands for the former secret, and you can turn it into a honey token.
 4. **More actions** offers **Promote to honey token** and **Delete**.
 
 **Delete** stops the key at once, for every service that uses it. It cannot be undone. To delete several keys, tick them in the list and select **Delete selected**.
 
 ## Turn a key into a honey token
 
-A honey token is a key you no longer use but leave in place as a trap. It still looks valid, but every use gets a decoy answer and raises a critical security alert. Use it for a key you think has leaked.
+A honey token is a key you no longer use but leave in place as a trap. It opens nothing any more, and every use is refused like an unknown key and raises a critical security alert. Use it for a key you think has leaked.
 
 Open the key, select **More actions**, then **Promote to honey token**, and confirm. To convert several active keys, tick them in the list and select **Honey token**.
 
@@ -102,6 +110,10 @@ Open the key, select **More actions**, then **Promote to honey token**, and conf
 | **Permissions could not be loaded. Retry before creating a key.** | The list of permissions did not load. | Refresh the page. |
 | **Available permissions changed. Review your selection.** | A permission you included is no longer offered to API keys. | Remove it from **Included in the API key**. |
 | **Create API key** is greyed out | You lack the permission to create keys, or the key has no name or no permission. Point at the button to read why. | Complete the page, or ask an administrator. |
+| **Rotate** is greyed out | You may not rotate keys, or may not do something the key does. Point at the button to read which permission is missing. | Ask an administrator for the permission, or let someone who has it rotate the key. |
+| A key shows **Expired** | Its end has passed. A new secret would not work either, so it cannot be rotated. | Create a new key, then delete this one. |
+| **Verify your identity** | The deployment asks for a fresh proof before a key is created, rotated or deleted. | Confirm with your passkey or authenticator app, then submit the action again. |
+| A script says that the person who made its API key may no longer do this | The creator of the key lost the permission, or their account is disabled. | Let someone who has the permission rotate the key, and store the new secret in the script. |
 
 ## Next steps
 

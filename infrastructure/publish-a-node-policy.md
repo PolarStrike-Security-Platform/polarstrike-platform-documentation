@@ -2,7 +2,7 @@
 description: "Create a Node Policy with the roles a host runs, set each role's settings, and publish it to its Nodes at once or in staged batches."
 tags: [Platform, Infrastructure, Node Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-11"
+updatedAt: "2026-12-24"
 ---
 
 # Create and publish a Node Policy
@@ -17,6 +17,7 @@ A Node Policy is everything a Node runs: its roles and the settings of each role
 | Send a change to the Nodes | [Publish to Nodes](#publish-to-nodes) |
 | Send it to a few Nodes at a time | [Publish in staged batches](#publish-in-staged-batches) |
 | Go back to an earlier revision | [Restore an earlier revision](#restore-an-earlier-revision) |
+| Take a policy out of use | [Switch a policy off](#switch-a-policy-off) |
 
 ## Find a Node Policy
 
@@ -34,19 +35,19 @@ A policy that Nodes use, or the default policy, cannot be deleted. Reassign its 
 
 <figure><picture><source srcset="../.gitbook/assets/platform-ops-node-policy-create-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-node-policy-create.webp" alt="The Create node policy sheet with Frontier included, Polaris marked as not able to share the host, the compatibility matrix button, the policy name and the Create policy button"></picture><figcaption><p>Create a Node Policy</p></figcaption></figure>
 
-1. **Node roles**: tick a role on the card of each product the host serves. Ticking one includes the whole card with all its roles, and the card reads **Included**. A product appears only when the License covers it.
-2. **Compatibility**: opens **Role compatibility**, which shows which products can share one host.
-3. **Not with**: a card that cannot share a host with one you included names the product that blocks it, and cannot be ticked.
-4. **Name**: the policy name, for example `edge-gateways`. **Description**, **Environment** and **Log level** are optional.
+1. **Node roles**: tick a role on the card of each technology the host serves. Ticking one includes the whole card with all its roles, and the card reads **Included**. A technology appears only when the License covers it.
+2. **Compatibility**: opens **Role compatibility**, which shows which technologies can share one host.
+3. **Not with**: a card that cannot share a host with one you included names the one that blocks it, and cannot be ticked.
+4. **Name**: the policy name, for example `edge-gateways`. **Description** and **Log level** are optional.
 5. **Create policy**: creates the policy. Then open it to set what it does.
 
 For one host that collects Atlas Telemetry, scans for Keystone and guards AI traffic, include Atlas, Keystone and Frontier. The policy then runs the collector, scanner, gateway and engine roles. See [Node roles](../reference/node-roles.md).
 
 ## Edit and save a draft
 
-<figure><picture><source srcset="../.gitbook/assets/platform-ops-node-policy-editor-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-node-policy-editor.webp" alt="The Node Policy editor with its sections grouped under Core and each included product, and the Publication reports, Revision history, Staged rollouts, Publish and Save draft buttons"></picture><figcaption><p>The Node Policy editor</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-node-policy-editor-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-node-policy-editor.webp" alt="The Node Policy editor with its sections grouped under Core and each included technology, and the Publication reports, Revision history, Staged rollouts, Publish and Save draft buttons"></picture><figcaption><p>The Node Policy editor</p></figcaption></figure>
 
-1. **Core**: the sections every Node has, at the top of the section list. A group follows for each included product, with the settings of its roles.
+1. **Core**: the sections every Node has, at the top of the section list. A group follows for each included technology, with the settings of its roles.
 2. **Publication reports**: which Nodes report the published revision.
 3. **Revision history**: earlier revisions and their restoration.
 4. **Staged rollouts**: publishes to a few Nodes at a time.
@@ -55,10 +56,10 @@ For one host that collects Atlas Telemetry, scans for Keystone and guards AI tra
 
 | Group | Sections |
 | --- | --- |
-| **Core** | **Information** (name, roles and environment), **Core Runtime** (Telemetry, collection and sync), **Request Limits**, **Updates** (how the Nodes take new versions), **Tamper Protection**, **Usage** (where the policy is assigned) and **History** (its change trail). |
+| **Core** | **Information** (name, roles and description), **Core Runtime** (Telemetry, collection and sync), **Request Limits**, **Updates** (how the Nodes take new versions), **Tamper Protection**, **Usage** (where the policy is assigned) and **History** (its change trail). |
 | **Atlas** | The collector role. |
 | **Keystone** | The scanner role. |
-| **Frontier** | **Gateway Controls** (its **Routes** are the upstream providers every Gateway Node of the policy forwards AI traffic to), **Behavioral Circuit**, **Resilience**, **Engine & Models** and **East-west TLS**. |
+| **Frontier** | **Gateway** (its **Routes** are the upstream providers every Gateway Node of the policy forwards AI traffic to), **Conversations**, **Resilience**, **Engine** and **Detection models**. |
 
 ### Records of the Nodes themselves
 
@@ -72,9 +73,13 @@ Under **Core Runtime**, **Log of the Node** sets what the Nodes report about the
 
 **Collect system metrics** and **Collect process metrics**, above it, choose what the Nodes measure.
 
-In **Updates**, **Mode** decides which new versions the Nodes take by themselves, from none (`manual`) to every one (`latest`), or one **Pinned version**. **Channel**, **Maintenance window**, **Max parallel nodes** and **Drain timeout (s)** shape when and how fast they update. In **Tamper Protection**, **Require an uninstall token to remove assigned Nodes** stops anyone removing the software from a host without an uninstall token.
+In **Updates**, **Channel** says where new versions come from, **Max parallel nodes** how many Nodes update at once, and **Drain timeout (s)** how long a Node may finish its work first.
 
-Values that belong to one host, such as its bind addresses, are set on the Node, never in the policy. Publish and history buttons stay unavailable while you have unsaved changes.
+**Time**, also in **Updates**, says when these Nodes may be updated. At first that is the window of their building. Select **Change time** for computers that must not restart then, and choose the days, when the window opens and closes, and the time zone. The window lasts at least 20 minutes, and an end before the beginning is on the next day. It counts at once, without publishing the policy. See [Update the software](update-software.md).
+
+In **Tamper Protection**, **Require an uninstall token to remove assigned Nodes** stops anyone removing the software from a host without an uninstall token.
+
+Values that belong to one host, such as its addresses and its buffer folder, are set on the page of the Node, never in the policy. Publish and history buttons stay unavailable while you have unsaved changes.
 
 ## Publish to Nodes
 
@@ -103,22 +108,27 @@ After each batch, check the reports, enter the reason and select **Advance one b
 
 Select **Revision history**, choose a revision, select **Review restoration**, then **Restore reviewed draft**. The old revision becomes a new draft. Publish it to send it to the Nodes.
 
+## Switch a policy off
+
+Open an active policy, select **More actions**, then **Switch off**, and confirm. Its Nodes follow the general policy again. The policy stays in the list as **Inactive**, and publishing it again puts it back in use.
+
 ## Who can do what
 
 | You want to | Permission |
 | --- | --- |
 | See Node Policies | `nodes:read` |
 | Create a policy and save drafts | `nodes:manage` |
-| Publish, stage or restore | `policies:activate` |
+| Choose when the Nodes of a policy are updated | `nodes:manage` |
+| Publish, stage, restore or switch off | `policies:activate` |
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| Two products cannot run on the same Node | You included products that cannot share a host. | Remove one card, or use two policies on two hosts. Select **Compatibility** to check. |
+| Two technologies cannot run on the same Node | You included technologies that cannot share a host. | Remove one card, or use two policies on two hosts. Select **Compatibility** to check. |
 | "A newer revision is available. Discard changes to load it, then review before saving." | Someone saved the policy after you opened it. | Select **Discard changes**, then make your change again on the newest revision. |
 | A role cannot change on an active policy | The roles of a policy in use cannot change in place. | Create a new policy with the roles you need and assign it to the Nodes. |
-| A product's sections are read-only | The License keeps that product read-only. | See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
+| The sections of a technology are read-only | The License keeps that technology read-only. | See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
 | A target never reports the new revision | The Node is offline, or could not apply a part of the policy. | Open the Node's **Policy** section. See [Manage a Node](manage-a-node.md). |
 
 ## Next steps

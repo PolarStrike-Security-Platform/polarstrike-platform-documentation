@@ -1,4 +1,4 @@
 # Screenshots for the Platform documentation space. Captured from the seeded stack by
-# scripts/docs/capture_docs_screenshots.py (each entry also produces its -dark twin).
+# polarstrike-tests/scripts/docs/capture_docs_screenshots.py (each entry also produces its -dark twin).
 # The space's figures are declared in screenshots.access.yaml and screenshots.ops.yaml.
 []

@@ -25,7 +25,7 @@ What people did is on [its own page](forecast-audit.md).
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `FORECAST-3001` | A stored document could not be read (`source.document_unreadable`) | Medium | It could not be checked. It is tried again. The storage does not answer. | Check the storage. |
+| `FORECAST-3001` | A stored document could not be read (`source.document_unreadable`) | Medium | It could not be checked. It is tried again. The database did not answer, or the document is missing there. | Check the database. If it repeats, read the source again. |
 | `FORECAST-3002` | The reference data could not be loaded (`reference.load_failed`) | Medium | Names of places and groups can be missing. The database did not answer. | Check the database. |
 | `FORECAST-3033` | Source read (`source.read`) | Info | The record holds how many records came, how many are new and how many were held back or rejected. | Nothing. |
 | `FORECAST-3034` | Source read with gaps (`source.read_incomplete`) | Low | Some records could not be taken over. The record holds how many and why. | Nothing. |
@@ -40,8 +40,9 @@ What people did is on [its own page](forecast-audit.md).
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `FORECAST-4001` | Old export files were removed (`export.files_removed`) | Info | Their time is over. The retention of exports. | Nothing. |
-| `FORECAST-4002` | A file of a deleted tenant is still in the storage (`tenant.file_not_removed`) | Medium | It is tried again. The storage does not answer. | Check the storage. |
+| `FORECAST-4001` | Old files of jobs were removed (`export.files_removed`) | Info | Their time is over: exports, imported tables that a stopped job had left, and uploads that broke off. The retention of these files. | Nothing. |
+| `FORECAST-4003` | A download of a file broke off (`file.not_sent`) | Medium | The person has only a part of the file. The database did not answer, or the file is damaged or was removed meanwhile. | Download the file again. If it repeats, check the database. |
+| `FORECAST-4004` | A table of indicators could not be read (`import.table_unreadable`) | Medium | Its import did not begin. The person can start it again, and the file is not sent again. The disk of this Control Plane did not give back what was written to it a moment before. | Check the disk and its free space. |
 
 ## Settings and policies
 
@@ -55,7 +56,7 @@ What people did is on [its own page](forecast-audit.md).
 | --- | --- | --- | --- | --- |
 | `FORECAST-6001` | An action in Forecast could not be recorded (`audit.write_failed`) | High | The action was refused or undone, because nothing may happen without its record. The database did not answer. | Check the database and repeat the action. |
 | `FORECAST-6002` | An indicator was not sent to outside providers (`enrichment.withheld`) | Info | Its handling mark or a setting forbids it. It is marked as not to be shared. | Nothing. |
-| `FORECAST-6003` | A stored document was changed (`source.document_altered`) | High | It no longer matches what was recorded when it was read. Someone or something changed the file in the storage. | Find out who can write to the storage. Read the source again. |
+| `FORECAST-6003` | A stored document was changed (`source.document_altered`) | High | It no longer matches what was recorded when it was read. Someone or something changed the document in the database. | Find out who can write to the database. Read the source again. |
 | `FORECAST-6004` | Stored documents were checked (`source.documents_checked`) | Info | The record says how many and how many were changed. The regular check. | Nothing. Look at the changed ones when there are some. |
 | `FORECAST-6014` | Subscription stopped (`subscription.not_allowed`) | Medium | The person who made it is not allowed to share this intelligence any more. | Give the subscription to another person. |
 
@@ -66,7 +67,6 @@ What people did is on [its own page](forecast-audit.md).
 | `FORECAST-7001` | A regular task of Forecast did not finish (`task.delayed`) | Medium | It is tried again with the next round. The record names the task. The database or the Indexer did not answer. | Nothing. If it repeats, check both. |
 | `FORECAST-7002` | An automatic rule of Forecast did not run (`automation.failed`) | Medium | Nothing was changed by it. The rule has a fault, or the database did not answer. | Open the rule, check it and save it again. |
 | `FORECAST-7003` | A watch could not be checked or reported (`watch.failed`) | Medium | It is checked again. The database did not answer. | Nothing. If it repeats, check the database. |
-| `FORECAST-7004` | A watch found more changes than it can check at once (`watch.limited`) | Low | The oldest ones were not checked. Very many records changed at the same time. | Make the watch narrower. |
 | `FORECAST-7005` | A change was not passed on to Atlas yet (`handoff.update_delayed`) | Low | It is tried again. Atlas or the database did not answer. | Nothing. |
 | `FORECAST-7006` | Detections in Atlas were brought up to date (`handoff.updated`) | Info | Their indicators changed in Forecast. New facts about them. | Nothing. |
 | `FORECAST-7007` | A notification of Forecast could not be created (`notification.not_created`) | Medium | The person was not told. The database did not answer. | Check the database. |
@@ -75,7 +75,7 @@ What people did is on [its own page](forecast-audit.md).
 | `FORECAST-7010` | Old intelligence could not be removed (`retention.failed`) | Medium | It stays longer than planned. It is tried again. The database did not answer. | Check the database. |
 | `FORECAST-7011` | Intelligence could not be shared (`sharing.failed`) | Medium | The partner does not have it yet. It is tried again. The partner does not answer, refuses the key, or the content may not be shared. | Open the target and test it. |
 | `FORECAST-7012` | Shared intelligence could not be taken back (`sharing.withdrawal_failed`) | High | The partner still has it. It is tried again. The partner or the database does not answer. | Tell the partner when it lasts. |
-| `FORECAST-7013` | It was not stored what a partner has (`sharing.not_recorded`) | Medium | It can be sent twice. The database did not answer. | Check the database. |
+| `FORECAST-7013` | It was not stored what a partner has (`sharing.not_recorded`) | Medium | The next round asks the partner what it has. The database did not answer. | Check the database. |
 | `FORECAST-7014` | Intelligence was sent to a partner (`sharing.sent`) | Info | The record says how much. The regular round. | Nothing. |
 | `FORECAST-7015` | Indicators were scored and the old ones ended (`indicators.aged`) | Info | The record says how many. The regular round. | Nothing. |
 | `FORECAST-7114` | Intelligence delivered (`delivery.finished`) | Info | The destination has it. | Nothing. |
@@ -95,6 +95,7 @@ What people did is on [its own page](forecast-audit.md).
 | `FORECAST-7128` | Subscription served (`subscription.served`) | Info | The new intelligence for it was put together. | Nothing. |
 | `FORECAST-7129` | Intelligence for a subscription chosen (`subscription.matched`) | Info | The entry holds what belongs to it now. | Nothing. |
 | `FORECAST-7130` | Subscription ended (`subscription.expired`) | Low | Its time is over. | Renew it to go on. |
+| `FORECAST-7132` | A handoff that Atlas refused still looks unfinished (`handoff.end_not_recorded`) | Medium | Nothing was changed in Atlas. The handoff stays in progress. The database did not answer. | Start the handoff again. |
 
 ## Findings and decisions
 
@@ -113,4 +114,4 @@ What people did is on [its own page](forecast-audit.md).
 | --- | --- | --- | --- | --- |
 | `FORECAST-9010` | The license was counted only in one tenant (`license.count_unscoped`) | Medium | The count can be too low. A fault in the program. | Send the code to support. |
 | `FORECAST-9011` | A part of Forecast registered itself wrongly (`program.registration_refused`) | High | The wrong entry was left out. A fault in the program. | Send the code and the part to support. |
-| `FORECAST-9012` | An old record could not be taken over (`record.not_migrated`) | Medium | It stays as it is and is tried again. Its content does not have the expected form. | Open the migration page and look at the record. |
+| `FORECAST-9013` | The evidence of a relationship could not be written (`evidence.not_written`) | Medium | The change was not saved. Its content does not have the expected form. | Send the code to support. |

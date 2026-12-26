@@ -1,5 +1,5 @@
-# Screenshots for the Platform space pages about the Console shell, your account, sign-in, realms and
-# Identity & Access. Captured by scripts/docs/capture_docs_screenshots.py (each entry also writes the
+# Screenshots for the Platform space pages about the Console shell, your account, sign-in, tenants and
+# Identity & Access. Captured by polarstrike-tests/scripts/docs/capture_docs_screenshots.py (each entry also writes the
 # -dark twin). Mocks live under .capture/ and answer only the capture browser.
 
 # ---- Console shell -------------------------------------------------------------------------------
@@ -27,12 +27,12 @@
     - wait_for: "role=dialog"
     - wait_ms: 600
   callouts:
-    - {target: "role=button[name=/switch product$/]", side: right}
+    - {target: "role=button[name=/switch technology$/]", side: right}
     - {target: "[aria-label='Filter navigation']", side: right}
     - {target: "role=navigation[name='Primary'] >> text=/^Identity & Access$/", side: right}
     - {target: "role=dialog >> text=/^Account$/ >> nth=0", side: right}
     - {target: "role=dialog >> role=link[name='Documentation']", side: right}
-  alt: "The navigation menu open over the page, with the product switcher, the Jump to box, the section groups, the Account group and the Documentation link"
+  alt: "The navigation menu open over the page, with the switcher, the Jump to box, the section groups, the Account group and the Documentation link"
   caption: "The navigation menu"
 
 - file: platform-access-user-menu.webp
@@ -110,7 +110,7 @@
     - wait_ms: 600
   callouts:
     - {target: "role=option[name=/^Platform administration/]", side: left}
-    - {target: "role=option[name=/^Default Realm/]", side: left}
+    - {target: "role=option[name=/^Default Tenant/]", side: left}
     - {target: "role=button[name=/^Use sign-in default/]", side: left}
   alt: "The scope menu opened in Platform administration, with Platform administration checked, the tenants below it and Use sign-in default at the bottom"
   caption: "Back from Platform administration"
@@ -244,13 +244,13 @@
     - {target: "role=button[name=/^Revoke other sessions/]", side: top}
     - {target: "#sessions >> text=/^This device$/ >> nth=0", side: right}
     - {target: "#sessions >> role=columnheader[name=/^Status/]", side: top}
-  alt: "The Sessions section of the Account page listing this device, another browser, the command line tool and a script, with search and Revoke other sessions"
+  alt: "The Sessions section of the Account page listing this device, another browser, a command line tool and a script, with search and Revoke other sessions"
   caption: "Your sessions"
 
 # ---- Roles ---------------------------------------------------------------------------------------
 - file: platform-access-roles.webp
   route: /console/management/access/roles
-  wait_for: "role=link[name='Realm Owner']"
+  wait_for: "role=link[name='Tenant administrator']"
   callouts:
     - {target: "role=searchbox", side: top}
     - {target: "role=button[name=/^Type/]", side: top}
@@ -260,9 +260,9 @@
 
 - file: platform-access-role-detail.webp
   route: /console/management/access/roles
-  wait_for: "role=link[name='Realm Owner']"
+  wait_for: "role=link[name='Tenant administrator']"
   steps:
-    - click: "role=link[name='Realm Owner']"
+    - click: "role=link[name='Tenant administrator']"
     - wait_for: "text=Assigned by"
     - wait_ms: 1500
   callouts:
@@ -276,9 +276,9 @@
 
 - file: platform-access-assign-role.webp
   route: /console/management/access/roles
-  wait_for: "role=link[name='Security Analyst']"
+  wait_for: "role=link[name='Security analyst']"
   steps:
-    - click: "role=link[name='Security Analyst']"
+    - click: "role=link[name='Security analyst']"
     - wait_for: "text=Assigned by"
     - wait_ms: 1500
     - click: "role=button[name='Assign role']"
@@ -293,7 +293,7 @@
 
 - file: platform-access-new-role.webp
   route: /console/management/access/roles
-  wait_for: "role=link[name='Realm Owner']"
+  wait_for: "role=link[name='Tenant administrator']"
   steps:
     - click: "role=button[name='Create role']"
     - wait_for: "text=New role"
@@ -582,7 +582,7 @@
     - {target: "role=dialog >> role=switch[name='Enabled']", side: left}
     - {target: "role=dialog >> role=switch[name='Show on the sign-in page']", side: left}
     - {target: "role=dialog >> role=switch[name='Default provider']", side: right}
-  alt: "The Add OIDC provider sheet with provider name, issuer URL, client ID, client secret and the Enabled, Show on the sign-in page and Default provider switches"
+  alt: "The Add OIDC provider sheet with the redirect URI and the sign-in address to copy, provider name, issuer URL, client ID, client secret and the Enabled, Show on the sign-in page and Default provider switches"
   caption: "Add an OIDC provider"
 
 - file: platform-access-add-oidc-accounts.webp
@@ -642,7 +642,7 @@
     - {target: "tr:has-text('Partner federation') >> text=/^Partner Analyst$/", side: bottom}
     - {target: "tr:has-text('Partner federation') >> text=/^ACS:/", side: bottom}
     - {target: "[role=menu]", side: right}
-  alt: "The SAML section of Identity Providers with each provider, its status, its default role, the two addresses to give the identity provider, and the row actions"
+  alt: "The SAML section of Identity Providers with each provider, its status, its default role, its addresses and the row actions"
   caption: "SAML providers"
 
 - file: platform-access-add-saml.webp
@@ -658,7 +658,7 @@
     - {target: "role=dialog >> role=textbox[name='Provider name']", side: left}
     - {target: "role=dialog >> role=textbox[name='SP entity ID']", side: left}
     - {target: "role=dialog >> role=textbox[name='IdP metadata XML']", side: left}
-  alt: "The Add SAML provider sheet with provider name, service provider entity ID and the identity provider metadata XML"
+  alt: "The Add SAML provider sheet with the ACS and sign-in addresses to copy, provider name, service provider entity ID and the identity provider metadata XML"
   caption: "Add a SAML provider"
 
 - file: platform-access-ldap-providers.webp

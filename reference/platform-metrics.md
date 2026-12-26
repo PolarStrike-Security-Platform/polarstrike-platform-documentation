@@ -41,20 +41,22 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `collector.batches_emitted` | Groups of records handed to delivery | Amount | Number |
 | `collector.bytes_collected` | Size of the records read | Amount | Bytes |
 | `collector.configured_inputs` | Sources in the Node Policy | State | Number |
+| `collector.drop_oldest` | Whether the oldest waiting records are deleted when their room is used up | State | Yes or no |
 | `collector.enabled_inputs` | Sources that are turned on | State | Number |
 | `collector.inputs.bytes` | Size of the records read from the source | Amount | Bytes |
-| `collector.inputs.continuity` | Gaps in the source and what was decided about them | State | Text |
+| `collector.inputs.cut_records` | Records above the size limit of which only the start was delivered | Amount | Number |
 | `collector.inputs.dataset` | Dataset of its records | State | Text |
 | `collector.inputs.enabled` | Whether the source is turned on | State | Yes or no |
 | `collector.inputs.errors` | Failures of the source | Amount | Number |
 | `collector.inputs.index` | Index its records go to | State | Text |
 | `collector.inputs.input_hash` | Fingerprint of its settings | State | Text |
 | `collector.inputs.issues` | Open failures of the source, by the step that failed | State | Text |
-| `collector.inputs.issues.*.held_until_unix` | Until when the failure stays open | Value now | Time, in seconds since 1970 |
 | `collector.inputs.issues.*.observed_at_unix` | When the failure was last seen | Value now | Time, in seconds since 1970 |
 | `collector.inputs.kind` | Way the source is read | State | Text |
 | `collector.inputs.last_checkpoint_success_unix` | When its position was last saved | Value now | Time, in seconds since 1970 |
 | `collector.inputs.last_custody_success_unix` | When its records were last taken over for delivery | Value now | Time, in seconds since 1970 |
+| `collector.inputs.last_gap.message` | Newest gap in what was collected, and why | State | Text |
+| `collector.inputs.last_gap.observed_at_unix` | When that gap was found | Value now | Time, in seconds since 1970 |
 | `collector.inputs.last_read_success_unix` | When it was last read without a failure | Value now | Time, in seconds since 1970 |
 | `collector.inputs.last_reconciliation_success_unix` | When its position was last compared with what was delivered | Value now | Time, in seconds since 1970 |
 | `collector.inputs.last_unix` | When its newest record was read | Value now | Time, in seconds since 1970 |
@@ -67,31 +69,26 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `collector.inputs.source_version_id` | Version of the source it was set up with | State | Text |
 | `collector.inputs.started_at_unix` | When reading of the source started | State | Time, in seconds since 1970 |
 | `collector.inputs.syslog_receiver.incomplete_or_invalid_frames` | Syslog messages that could not be read | Amount | Number |
-| `collector.inputs.syslog_receiver.prepared_frames` | Syslog messages that wait to be delivered | Value now | Number |
-| `collector.inputs.syslog_receiver.received_frames` | Syslog messages that arrived | Amount | Number |
-| `collector.inputs.syslog_receiver.refused_while_draining` | Syslog messages refused during a stop | Amount | Number |
-| `collector.inputs.syslog_receiver.settled_frames` | Syslog messages that are delivered | Amount | Number |
-| `collector.inputs.syslog_receiver.tcp_connections` | Open syslog connections | Value now | Number |
 | `collector.inputs.syslog_receiver.tls_handshake_failures` | Syslog connections whose encryption failed | Amount | Number |
 | `collector.inputs.syslog_receiver.udp_queue_drops` | Syslog messages lost because too many waited | Amount | Number |
+| `collector.inputs.unavailable_files` | Files whose disk or share cannot be reached | Value now | Number |
+| `collector.inputs.unavailable_since_unix` | Since when the first of these files cannot be reached | Value now | Time, in seconds since 1970 |
+| `collector.inputs.unreadable_items` | Damaged objects and messages that were passed over | Amount | Number |
+| `collector.inputs.waits_for` | Indexers the source waits for, because too many logs already wait for them | State | Text |
 | `collector.last_collect_unix` | When the newest record was read | Value now | Time, in seconds since 1970 |
 | `collector.max_kbps` | Most the collector may send | State | Kilobits a second |
-| `collector.on_spool_full` | What happens when the room for waiting records is used up | State | Text |
-| `collector.paused` | Whether reading waits for room on the disk | State | Yes or no |
+| `collector.paused` | Whether sources wait, because too many logs already wait for their Indexer | State | Yes or no |
 | `collector.read_errors` | Attempts to read a source that failed | Amount | Number |
-| `collector.receipts.bytes` | Room these files take | Value now | Bytes |
-| `collector.receipts.failure` | Last failure of these files | State | Text |
-| `collector.receipts.files` | Files that prove a delivery | Value now | Number |
-| `collector.receipts.limit_bytes` | Most room these files may take | State | Bytes |
-| `collector.receipts.retention` | How the last clean-up of these files ended | State | Text |
-| `collector.receipts.state` | Whether the room these files take is known | State | Text |
+| `collector.receipts.bytes` | Room the proofs of delivery take | Value now | Bytes |
+| `collector.receipts.failed` | Whether the newest proof could not be saved | State | Yes or no |
+| `collector.receipts.limit_bytes` | Most room these proofs may take | State | Bytes |
 | `collector.records_collected` | Records read from the sources | Amount | Number |
 | `collector.running` | Whether the collector runs | State | Yes or no |
 | `collector.spool.bytes_used` | Room the waiting records take | Value now | Bytes |
 | `collector.spool.cap_bytes` | Most room waiting records may take | State | Bytes |
-| `collector.spool.dropped` | Waiting records that were lost | Amount | Number |
+| `collector.spool.dropped` | Batches of records that were lost | Amount | Number |
 | `collector.spool.durable` | Whether waiting records are kept on the disk | State | Yes or no |
-| `collector.spool.entries` | Records that wait to be delivered | Value now | Number |
+| `collector.spool.entries` | Batches of records that wait to be delivered | Value now | Number |
 | `collector.spool.fill_ratio` | Part of that room in use | Value now | Share from 0 to 1 |
 | `collector.spool.high_watermark_bytes` | Most room taken since the start | Value now | Bytes |
 
@@ -108,9 +105,8 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 
 | Field | What it is | Measured | Unit |
 | --- | --- | --- | --- |
-| `control_plane.deployment_mode` | Kind of deployment | State | Text |
 | `control_plane.replica` | Name of this running copy | State | Text |
-| `control_plane.role` | Whether it is the primary or a standby | State | Text |
+| `control_plane.role` | Whether it is the leader, a replica or a federated one | State | Text |
 
 ## Database
 
@@ -124,7 +120,7 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 
 | Field | What it is | Measured | Unit |
 | --- | --- | --- | --- |
-| `detection_models` | Detection models with state and version | State | Text |
+| `detection_models` | Detection models with state, version and what is wrong with them | State | Text |
 
 ## Disks
 
@@ -161,7 +157,6 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `firewall.inspection_us_mean` | Average time of an inspection | Value now | Microseconds |
 | `firewall.inspection_us` | Time spent on inspection | Amount | Microseconds |
 | `firewall.inspections` | Requests and answers inspected | Amount | Number |
-| `firewall.low_confidence_review` | Uncertain decisions sent to a person | Amount | Number |
 | `firewall.memory_poisoned` | Harmful memory writes refused | Amount | Number |
 | `firewall.quarantined` | Requests and answers held back | Amount | Number |
 | `firewall.redacted` | Requests and answers in which values were hidden | Amount | Number |
@@ -230,11 +225,11 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 
 | Field | What it is | Measured | Unit |
 | --- | --- | --- | --- |
-| `indicator_policy.active_value_count` | Values that are looked for now | Value now | Number |
 | `indicator_policy.error` | Why the indicators could not be loaded | State | Text |
+| `indicator_policy.published_indicator_count` | Indicators the Control Plane published | Value now | Number |
 | `indicator_policy.revision` | Revision of the indicators | State | Text |
 | `indicator_policy.state` | Whether the indicators are loaded | State | Text |
-| `indicator_policy.stored_indicator_count` | Indicators on the Node | Value now | Number |
+| `indicator_policy.stored_indicator_count` | Indicators the Node looks for | Value now | Number |
 
 ## Ingest
 
@@ -242,6 +237,7 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | --- | --- | --- | --- |
 | `ingest.dropped` | Records a rule of an Index drops on purpose | Amount | Number |
 | `ingest.in_memory` | Accepted records that are not in their final file yet | Value now | Number |
+| `ingest.partly_parsed` | Records the rules read only in part, stored with what was read | Amount | Number |
 | `ingest.records` | Records stored | Amount | Number |
 | `ingest.recovery_lost` | Accepted records that could not be read after a stop | Amount | Number |
 | `ingest.refused_busy` | Requests refused because too many came at once | Amount | Number |
@@ -249,7 +245,7 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `ingest.refused_quota` | Requests refused because the daily amount is used up | Amount | Number |
 | `ingest.refused_rate` | Requests refused because one sender sent too fast | Amount | Number |
 | `ingest.rerouted` | Records a rule sends to another Index | Amount | Number |
-| `ingest.unreadable` | Records no rule could read, kept apart | Amount | Number |
+| `ingest.unknown_names` | Names from newer senders that this version does not know, left out | Amount | Number |
 | `ingest.waiting` | Requests that store records right now | Value now | Number |
 
 ## Latency
@@ -289,8 +285,8 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | --- | --- | --- | --- |
 | `pipeline.buffer_limit_bytes` | Most room waiting records may take | State | Bytes |
 | `pipeline.buffered_bytes` | Room the waiting records take on the disk | Value now | Bytes |
-| `pipeline.telemetry_buffered` | Records that wait to be delivered | Value now | Number |
-| `pipeline.telemetry_dropped` | Records lost because the room was used up | Amount | Number |
+| `pipeline.telemetry_buffered` | Batches of records that wait to be delivered | Value now | Number |
+| `pipeline.telemetry_dropped` | Batches of records that were lost | Amount | Number |
 
 ## Posture
 
@@ -351,10 +347,14 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 
 | Field | What it is | Measured | Unit |
 | --- | --- | --- | --- |
+| `storage.disk` | The disk the data lies on, as disks.items.name names it | State | Text |
 | `storage.files` | Files with stored records | Value now | Number |
-| `storage.free_bytes` | Free room on the disk of the data | Value now | Bytes |
-| `storage.free_limit_bytes` | Nothing is stored when less room is free | State | Bytes |
 | `storage.indexes` | Indexes on this Indexer | Value now | Number |
+| `storage.left_bytes` | Room left until the Indexer takes no new logs | Value now | Bytes |
+| `storage.size_bytes` | Size of the disk the data lies on | Value now | Bytes |
+| `storage.usable_bytes` | What the Indexer may use of that disk: its size less the reserve | Value now | Bytes |
+| `storage.used_bytes` | What is used of the usable room, by the Indexer and everything else on the disk | Value now | Bytes |
+| `storage.used_percent` | Used part of the usable room. At 100 the Indexer takes no new logs | Value now | Percent |
 
 ## Workers
 

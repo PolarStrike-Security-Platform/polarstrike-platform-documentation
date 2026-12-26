@@ -2,7 +2,7 @@
 description: "Let your identity provider create, change and disable accounts and groups through SCIM 2.0, replace its token, pause it, and bind provisioned people to single sign-on."
 tags: [Platform, Identity, SCIM]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Provision users with SCIM
@@ -72,7 +72,7 @@ Select a client to open its sheet. **More actions** in the sheet holds **Rename*
 
 ## Bind a provisioned user to single sign-on
 
-A provisioned person can sign in only after you bind their account to a sign-in provider. Open the person from **Users**. Under **Authentication bindings**, select **Bind identity provider**, choose the provider and enter the exact subject the provider sends for that person. See [Manage a user account](manage-a-user.md).
+A provisioned person can sign in only after you bind their account to a sign-in provider. Open the person from **Users**. Under **Authentication bindings**, select **Bind identity provider**, choose the provider and enter the exact subject the provider sends for that person. For a SAML provider that is the person's email address, in upper or lower case. See [Manage a user account](manage-a-user.md).
 
 **Revoke**, on a binding, ends the person's sessions and removes the roles and groups that provider gave them. SCIM still owns the account.
 

@@ -19,10 +19,10 @@ Every tenant starts with the Atlas essentials pack installed. The Atlas catalog 
 
 ## Require signed packs
 
-The scoped setting **Require signed packs** decides whether Atlas installs only packs whose publisher signature it verified. It is off by default, and can be set for every tenant or for one tenant. See [Override a setting with Scoped Settings](scoped-settings.md).
+The scoped setting **Require signed packs** decides whether Atlas installs only packs that PolarStrike signed. It is on by default, because every pack in the catalog is signed. It can be set for every tenant or for one tenant. The keys are part of the Control Plane, so nobody can add another one. Packs that a tenant builds itself are never signed and have [their own switch](/docs/atlas/data-ingest/packs.md#choose-which-archives-your-tenant-trusts). See [Override a setting with Scoped Settings](scoped-settings.md).
 
 {% hint style="danger" %}
-Turn on **Require signed packs** in tenants where only publisher-signed content may run. An unsigned pack can add Detection Rules and pipelines that process every event of its source.
+Turn off **Require signed packs** only where you know every archive that is installed. An unsigned pack can add Detection Rules and pipelines that process every event of its source.
 {% endhint %}
 
 ## Rebuild the Detection Rules of packs
@@ -47,11 +47,11 @@ An item that an installed pack manages, such as a Detection Rule or a Data View,
 | You see | Why | What to do |
 | --- | --- | --- |
 | A Detection Rule or Data View refuses your change | An installed pack manages it. | Duplicate it and edit the copy, or change the pack. |
-| A pack cannot be installed in one tenant | **Require signed packs** is on there and the pack is not signed. | Install a signed version, or ask why the setting is on. |
+| A pack cannot be installed in one tenant | **Require signed packs** is on there and the pack is not signed. | Get the signed archive, or install the pack from the catalog. |
 | The Detection Rules of a pack are missing | They were not rebuilt after a change. | Queue **Rematerialize content packs**. |
 
 ## Next steps
 
 - [Atlas documentation](/docs/atlas/README.md)
 - [Getting started](../getting-started.md)
-- [Cross-product features](../cross-product-features.md)
+- [Features across technologies](../cross-product-features.md)

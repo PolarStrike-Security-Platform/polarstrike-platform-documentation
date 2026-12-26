@@ -15,7 +15,6 @@ What happened without a person is on [its own page](atlas.md).
 
 | Code | Event | Severity | What it means |
 | --- | --- | --- | --- |
-| `ATLAS-2012` | Joining of an Indexer started (`indexer_enrollment.start`) | Medium | An Indexer can join with a token that works once. |
 | `ATLAS-2013` | Indexer retired (`indexer.decommissioned`) | Medium | It takes no more records. Its data is on other Indexers. |
 | `ATLAS-2014` | Indexer removed (`indexer.revoked`) | High | It is refused from now on and must join again to come back. |
 | `ATLAS-2015` | Taking of records by an Indexer changed (`indexer.ingest_admission`) | Medium | The Indexer was told to take records or to stop. The record holds how far it is. |
@@ -44,8 +43,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-3024` | Data View added (`data_view.create`) | Low | People can search the Indexes in it under one name. |
 | `ATLAS-3025` | Data View changed (`data_view.update`) | Low | Searches that use it read other Indexes or fields. |
 | `ATLAS-3026` | Data View removed (`data_view.delete`) | Low | Dashboards and searches that used it show an error. |
-| `ATLAS-3027` | Event schema added (`event_schema.create`) | Low | Sources can be mapped to it. |
-| `ATLAS-3028` | Person or device tied to the inventory (`entity.inventory_linked`) | Info | Its owner and importance are known. |
 | `ATLAS-3029` | Other name of a person or device added (`entity.alias_added`) | Info | Events with this name belong to it. |
 | `ATLAS-3030` | Other name of a person or device ended (`entity.alias_closed`) | Info | New events with this name do not belong to it. |
 | `ATLAS-3031` | Two persons or devices merged (`entity.merged`) | Low | They turned out to be the same. |
@@ -91,13 +88,11 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-5041` | Own settings of an Indexer changed (`indexer.configuration.overrides_updated`) | Low | This Indexer differs from its Indexer Policy. |
 | `ATLAS-5042` | Indexer Policy given to an Indexer (`indexer.configuration.policy_assigned`) | Low | The Indexer works with this policy. |
 | `ATLAS-5043` | Indexer follows the general Indexer Policy (`indexer.configuration.policy_inherited`) | Low | It has no policy of its own any more. |
-| `ATLAS-5044` | Technology of an Indexer changed (`indexer.product.assigned`) | Medium | It keeps the data of another technology. |
 | `ATLAS-5045` | Indexer Policy added (`indexer_policy.create`) | Low | Indexers can be given this policy. |
 | `ATLAS-5046` | Indexer Policy changed (`indexer_policy.update`) | Low | Its Indexers follow the new version once it is published. |
 | `ATLAS-5047` | Indexer Policy removed (`indexer_policy.delete`) | Medium | Its Indexers follow the general policy. |
 | `ATLAS-5048` | Indexer Policy published (`indexer_policy.activate`) | Medium | Every Indexer of the policy takes the new settings at its next contact. |
 | `ATLAS-5049` | Indexer Policy switched off (`indexer_policy.deactivate`) | Medium | Its Indexers follow the general policy. |
-| `ATLAS-5050` | Indexer Policy given to Indexers (`indexer_policy.assign`) | Low | The named Indexers work with this policy. |
 | `ATLAS-5051` | Rollout of an Indexer Policy started (`indexer_policy_rollout.create`) | Low | The new settings reach the Indexers step by step. |
 | `ATLAS-5052` | Source added (`source.create`) | Low | Its records are collected once it is switched on. |
 | `ATLAS-5053` | Settings of a source changed (`source.configuration`) | Low | The record holds how far the change is. |
@@ -107,14 +102,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-5057` | Change of a fetched source given up (`puller.configuration.abandoned`) | Low | The old settings stay. |
 | `ATLAS-5058` | Fetched source turned into a source of a Node Policy (`puller.migrated`) | Low | Nodes collect it from now on. |
 | `ATLAS-5059` | Fetched source back to its old form (`puller.migration_rolled_back`) | Low | The Control Plane fetches it again. |
-| `ATLAS-5060` | Pipeline added (`pipeline.create`) | Low | Records can be changed by it before they are stored. |
-| `ATLAS-5061` | Pipeline removed (`pipeline.delete`) | Low | Records are stored without it. |
-| `ATLAS-5062` | Draft of a pipeline discarded (`pipeline.draft_deleted`) | Info | The version in use stays. |
-| `ATLAS-5063` | Pipeline checked (`pipeline.evaluated`) | Info | It ran with sample records. The record holds the result. |
-| `ATLAS-5064` | Rollout of a pipeline started (`pipeline.rollout`) | Medium | Records are changed by the new version on the named Nodes. |
-| `ATLAS-5065` | Rollout of a pipeline cancelled (`pipeline.rollout.cancelled`) | Low | The Nodes keep the version they have. |
-| `ATLAS-5066` | Rollout of a pipeline given up (`pipeline.rollout.abandoned`) | Low | The Nodes keep the version they have. |
-| `ATLAS-5067` | Difference of a pipeline reviewed (`pipeline.drift.reviewed`) | Info | A Node runs another version than planned, and somebody looked at it. |
 | `ATLAS-5068` | Pack installed (`pack.installation`) | Medium | Its dashboards, rules and searches can be used. The record holds how far it is. |
 | `ATLAS-5069` | Pack installed (`pack.install`) | Low | Its dashboards, rules and searches can be used. |
 | `ATLAS-5070` | Pack updated (`pack.upgrade`) | Low | Its dashboards, rules and searches are the ones of the new version. |
@@ -123,15 +110,10 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-5073` | Pack removed (`pack.delete`) | Medium | Its dashboards, rules and searches are gone. |
 | `ATLAS-5074` | Pack imported from a file (`pack.import`) | Low | It can be installed. |
 | `ATLAS-5075` | Part of a pack switched on or off (`pack.asset_state`) | Low | The record names the part. |
-| `ATLAS-5076` | Part taken over by a pack (`pack.definition.adopted`) | Info | The built-in pack takes care of it from now on. |
-| `ATLAS-5077` | Own settings of a pack kept (`pack.authored_settings_reconciled`) | Info | They survived the update of the pack. |
-| `ATLAS-5078` | Indexes of a pack's rules updated (`pack.rule_index_scope_reconciled`) | Info | The rules search the Indexes their data goes to. |
 | `ATLAS-5079` | Rule for own packs changed (`pack.policy.realm_authored`) | Medium | People can or cannot install packs they made themselves. |
 | `ATLAS-5080` | Rollout of a pack started (`pack.rollout.start`) | Low | Tenants get it step by step. |
 | `ATLAS-5081` | Rollout of a pack goes on (`pack.rollout.promote`) | Low | The next tenants get it. |
 | `ATLAS-5082` | Rollout of a pack stopped (`pack.rollout.halt`) | Medium | No further tenant gets it. |
-| `ATLAS-5083` | Maker of packs trusted (`pack_publisher.create`) | Low | Packs signed by this maker can be installed. |
-| `ATLAS-5084` | Maker of packs no longer trusted (`pack_publisher.delete`) | Low | New packs of this maker are refused. |
 | `ATLAS-5085` | Dashboard added (`dashboard.create`) | Info | It can be opened by whoever it is shared with. |
 | `ATLAS-5086` | Dashboard changed (`dashboard.update`) | Info | Everybody who opens it sees the new version. |
 | `ATLAS-5087` | Dashboard removed (`dashboard.deleted`) | Info | Reports made from it stop. |
@@ -149,8 +131,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-5099` | Budget changed (`cost.budget_updated`) | Low | The warning follows the new amount. |
 | `ATLAS-5100` | Budget removed (`cost.budget_deleted`) | Low | No warning comes any more. |
 | `ATLAS-5101` | Sigma rules imported (`sigma.import`) | Low | They are Detection Rules now and do not run until they are enabled. |
-| `ATLAS-5102` | Required data added (`readiness.requirement.created`) | Low | The platform checks that this data arrives. |
-| `ATLAS-5103` | Required data removed (`readiness.requirement.retired`) | Low | The platform does not check it any more. |
 | `ATLAS-5104` | Intelligence source added (`threat_intelligence_source.create`) | Low | Its values are looked for in new events. |
 | `ATLAS-5105` | Intelligence source changed (`threat_intelligence_source.update`) | Low | Its values are fetched with the new settings. |
 | `ATLAS-5106` | Intelligence source removed (`threat_intelligence_source.delete`) | Low | Its values are not looked for any more. |
@@ -195,7 +175,7 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-7056` | Proof added to a step of a playbook (`soar_step.add_evidence`) | Info | The record names it. |
 | `ATLAS-7057` | Playbook goes on (`soar_step.resume`) | Info | The step it waited for is settled. |
 | `ATLAS-7058` | Decision about a step given up (`soar_step.decision_abandoned`) | Low | The step still waits. |
-| `ATLAS-7059` | Maintenance of an Indexer (`indexer.maintenance`) | Low | An Indexer is checked or its data is restored. The record holds how far it is. |
+| `ATLAS-7059` | Maintenance of an Indexer (`indexer.maintenance`) | Low | The files of an Indexer are checked. The record holds how far it is. |
 | `ATLAS-7060` | Maintenance of an Indexer reviewed (`indexer.maintenance_review`) | Low | A person decided what happened after a result that was not clear. |
 | `ATLAS-7061` | Saved search added (`log_saved_search.create`) | Info | It can be run again and on a schedule. |
 | `ATLAS-7062` | Saved search changed (`log_saved_search.update`) | Info | The next run uses the new version. |
@@ -261,11 +241,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-8032` | Response in a case reviewed (`case_response.review`) | Medium | It runs, or it does not. |
 | `ATLAS-8033` | Person informed about a case (`case_stakeholder.create`) | Info | The person gets the updates of this case. |
 | `ATLAS-8034` | Person no longer informed about a case (`case_stakeholder.remove`) | Info | The person gets no more updates of this case. |
-| `ATLAS-8035` | Open work on Detection Rules counted (`detection_rule.debt.reconciled`) | Info | The list of rules that need care is up to date. |
-| `ATLAS-8036` | Open work on a Detection Rule assigned (`detection_rule.debt.assigned`) | Info | The person named in the record takes care of it. |
-| `ATLAS-8037` | Open work on a Detection Rule waived (`detection_rule.debt.waived`) | Low | Somebody decided that it stays as it is. |
-| `ATLAS-8038` | Open work on a Detection Rule reopened (`detection_rule.debt.reopened`) | Info | It needs somebody again. |
-| `ATLAS-8039` | Open work on a Detection Rule tied to a change (`detection_rule.debt.remediation_linked`) | Info | The change is expected to settle it. |
 | `ATLAS-8040` | Hunt added (`hunt.create`) | Info | Its question and its first steps are written down. |
 | `ATLAS-8041` | Hunt changed (`hunt.update`) | Info | Its question or plan is different. |
 | `ATLAS-8042` | Hunt started (`hunt.start`) | Info | Somebody is searching. |
@@ -295,4 +270,5 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-8066` | Risk points reviewed (`risk.contribution_reviewed`) | Info | Somebody agreed or corrected them. |
 | `ATLAS-8067` | Risk acknowledged (`risk.notable_acknowledged`) | Info | Somebody looks at this person or device. |
 | `ATLAS-8068` | Risk closed (`risk.notable_closed`) | Info | Somebody decided what it was. |
-| `ATLAS-8069` | Required data checked (`readiness.assessment.recorded`) | Info | The record holds what is there and what is missing. |
+| `ATLAS-8076` | Old closed alerts deleted (`alert.old_deleted`) | Low | They were closed for longer than the tenant wants to keep them. The record says how many went. |
+| `ATLAS-8077` | Event taken out of a case (`case.event_removed`) | Low | Its copy is gone from the case. The record says who took it out and why. |

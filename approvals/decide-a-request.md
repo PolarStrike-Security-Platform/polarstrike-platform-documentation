@@ -2,12 +2,12 @@
 description: "Find the requests that wait for your decision in Approvals, read what approving runs, approve or reject them, and withdraw a request of your own."
 tags: [Platform, Approvals]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Approve or reject a request
 
-Some actions wait for a person to decide before they run, such as deleting an Index or a change staged by Vela. **Approvals** lists every such request you can see, from every product. Open it from the **Account** group of the navigation.
+Some actions wait for a person to decide before they run, such as deleting an Index or a change staged by Vela. **Approvals** lists every such request you can see, from every technology. Open it from the **Account** group of the navigation.
 
 A request waits under **Needs my decision** for the people who may decide it. When it has all the approvals it needs, the action runs, and the result stays on the request.
 
@@ -52,16 +52,16 @@ Open a request you raised, select **Withdraw** under **More actions**, then **Wi
 
 ## Request kinds
 
-| Kind | Product | Who decides | Permission to decide |
+| Kind | Technology | Who decides | Permission to decide |
 | --- | --- | --- | --- |
 | Change staged by Vela | Platform | Only the person it was made for | `vela:use` |
 | Case change proposed by Vela | Atlas | Anyone with the permission to decide | `cases:update` |
 | Index deletion | Atlas | Someone other than the requester | `indexes:delete:approve` |
-| Realm cryptographic erase | Atlas | Someone other than the requester | `indexes:crypto_erase:approve` |
+| Tenant cryptographic erase | Atlas | Someone other than the requester | `indexes:crypto_erase:approve` |
 | Indicator publication proposed by automation | Forecast | Someone other than the requester | `forecast:publish` |
 | Activate a Forecast event policy | Forecast | Someone other than the requester | `forecast:automation.approve` |
 
-A request needs from one to five approvals, and waits at most 90 days. Index deletion and Realm cryptographic erase are decided from the Atlas Indexes page, and Activate a Forecast event policy from Forecast settings.
+A request needs from one to five approvals, and waits at most 90 days. Index deletion and Tenant cryptographic erase are decided from the Atlas Indexes page, and Activate a Forecast event policy from Forecast settings.
 
 ## Who can do what
 
@@ -72,7 +72,7 @@ Each kind of request names its own permissions: one to see it, and one to decide
 | See a Case change proposed by Vela | `cases:read` |
 | See an Indicator publication or a Forecast event policy request | `forecast:read` |
 | See an Index deletion | `indexes:delete:approve` |
-| See a Realm cryptographic erase | `indexes:crypto_erase:approve` |
+| See a Tenant cryptographic erase | `indexes:crypto_erase:approve` |
 
 ## If something goes wrong
 
@@ -80,6 +80,7 @@ Each kind of request names its own permissions: one to see it, and one to decide
 | --- | --- | --- |
 | "You cannot decide this request." | You raised it and its kind needs someone else, you lack its decide permission, or you already decided. | Ask another approver. |
 | The request is no longer pending | Someone decided, withdrew or applied it, or it expired. | Read its **Result**. |
+| **Withdrawn** after you approved it, with a sentence about the technology that wrote it | The Control Plane that wrote the request does not have the technology that the request belongs to. Nothing was run. | Ask an administrator to look at that Control Plane, then have the request raised again. |
 | "The request was not withdrawn" | Only the requester may withdraw, or it is no longer pending. | Ask the requester, or read its state. |
 | "Give the reason for rejecting." | A rejection needs a reason. | Write what the requester is told. |
 
@@ -87,4 +88,4 @@ Each kind of request names its own permissions: one to see it, and one to decide
 
 - [Read and manage notifications](../notifications/notification-center.md)
 - [Ask Vela from the Console](../vela/ask-vela.md)
-- [Cross-product features](../cross-product-features.md)
+- [Features across technologies](../cross-product-features.md)

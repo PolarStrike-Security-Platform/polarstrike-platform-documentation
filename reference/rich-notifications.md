@@ -7,7 +7,7 @@ updatedAt: "2026-12-05"
 
 # Rich notification content
 
-A rich notification is a short article. The bell shows its summary, and the notification center shows all of it: a hero, content blocks and buttons. Products and broadcasts use the same format.
+A rich notification is a short article. The bell shows its summary, and the notification center shows all of it: a hero, content blocks and buttons. Technologies and broadcasts use the same format.
 
 ## Parts
 
@@ -15,7 +15,7 @@ A rich notification is a short article. The bell shows its summary, and the noti
 | --- | --- | --- |
 | **Summary** | One plain sentence: the preview in the bell and in the email | 1 to 280 characters |
 | **Tone** | **Neutral**, **Information**, **Success**, **Warning** or **Danger** | |
-| **Eyebrow** | Two parts with " \| " between them, for example "Platform \| Maintenance". Without one, the product and category show. | Up to 60 characters |
+| **Eyebrow** | Two parts with " \| " between them, for example "Platform \| Maintenance". Without one, the technology and category show. | Up to 60 characters |
 | **Headline** | The title | 1 to 140 characters |
 | Hero image and key figure | An optional image and an optional figure beside the headline | |
 | Blocks | The body | Up to 40 |
@@ -36,7 +36,7 @@ A rich notification is a short article. The bell shows its summary, and the noti
 | Progress | How far a task has come | |
 | Entities | Chips for a Host, User, IP address, Domain, Hash, Detection Rule, Case, Incident, Alert, Index, Node, Indexer, Source, Pack, Report, File or Item | |
 
-The broadcast composer offers every block except code, progress and entities. Products add those.
+The broadcast composer offers every block except code, progress and entities. Only technologies add those.
 
 An image is always uploaded with its alt text, up to 200 characters. A notification never loads an image from a link, and it has no file attachments.
 
@@ -49,7 +49,7 @@ An image is always uploaded with its alt text, up to 200 characters. A notificat
 | **Acknowledge** | Records that the reader saw it |
 | **Dismiss** | Removes the notification from the reader's feed |
 | **Snooze** | Hides the notification for one of up to four lengths, each from 5 minutes to 7 days |
-| Run an action | Runs an action on the Control Plane, with an optional confirmation and text input. Only products add it. |
+| Run an action | Runs an action on the Control Plane, with an optional confirmation and text input. Only technologies add it. |
 
 Each button has a **Style**: **Primary**, **Secondary**, **Danger** or **Link**, and a label of up to 40 characters. A button that can no longer be used explains why, for example that the notification expired or who already acted on it.
 

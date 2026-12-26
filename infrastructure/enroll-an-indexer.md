@@ -1,31 +1,32 @@
 ---
-description: "Enroll an Indexer for Atlas or Forecast: choose the owning product, run the join command on the host, and wait until the Indexer connects."
+description: "Enroll an Indexer for Atlas or Forecast: choose which one, run the join command on the host, and wait until the Indexer connects."
 tags: [Platform, Infrastructure, Indexers, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-24"
 ---
 
 # Enroll an Indexer
 
-An Indexer stores and searches the Indexes of the product that owns it: Atlas Indexers hold security Telemetry, Security Events and detections, Forecast Indexers hold intelligence sources, observations and activity. **Add Indexer** prepares a one-time token and a join command, and the Indexer exists only once the host connects with that token.
+An Indexer stores and searches the Indexes of one technology: an Atlas Indexer holds security Telemetry, Security Events and detections, a Forecast Indexer holds intelligence sources, observations and activity. The logs, measurements and audit records of the platform itself lie on Atlas Indexers, or on Forecast Indexers in a tenant without Atlas. **Add Indexer** prepares a one-time token and a join command, and the Indexer exists only once the host connects with that token.
 
 ## Before you begin
 
-- A License for the owning product, Atlas or Forecast. See [Licensing states](../concepts/licensing-states.md).
-- A published Indexer package for the host's operating system. See [Publish installer artifacts](publish-installers.md).
-- Root or Administrator access to the host, and a network path from the host to the Control Plane. See [How enrollment works](../concepts/how-enrollment-works.md).
+- A License for Atlas or Forecast. See [Licensing states](../concepts/licensing-states.md).
+- A published package of this Indexer for the host's operating system. The Atlas Indexer and the Forecast Indexer have a package each. See [Publish installer artifacts](publish-installers.md).
+- Root or Administrator access to the host, and a network path from the host to the Control Plane on port 8443 and port 8453. See [How enrollment works](../concepts/how-enrollment-works.md).
+- An open port on the host, because Nodes and the Control Plane connect to the Indexer. Setup opens it in the firewall of Windows. On Linux, open it yourself: [Open the port of the Indexer](#open-the-port-of-the-indexer).
 - A host chosen for it. Each Indexer serves only the tenant whose token it joins with, and a host runs one Indexer of each kind. See [Plan your Indexers](plan-your-indexers.md).
 
-## Choose the owning product
+## Choose Atlas or Forecast
 
-<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-indexer-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-indexer-menu.webp" alt="The Add Indexer menu asking which product will own the Indexer: Atlas Indexer or Forecast Indexer"></picture><figcaption><p>Choose the owning product</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-indexer-menu-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-indexer-menu.webp" alt="The Add Indexer menu with Atlas Indexer and Forecast Indexer"></picture><figcaption><p>Choose the Indexer</p></figcaption></figure>
 
-Open **Infrastructure**, **Indexers** and select **Add Indexer**. Under **Which product will own it?**:
+Open **Infrastructure**, **Indexers** and select **Add Indexer**. Under **Which Indexer?**:
 
 1. **Atlas Indexer**: for security Telemetry, Security Events and detections.
 2. **Forecast Indexer**: for intelligence sources, observations and activity.
 
-When only one product is licensed, the button names it, for example **Add Atlas Indexer**, and opens the sheet at once. The owner is fixed from the Indexer's first connection and cannot change later.
+When the License covers only one of them, the button names it, for example **Add Atlas Indexer**, and opens the sheet at once. This is fixed from the Indexer's first connection and cannot change later.
 
 ## Run the join command and wait
 
@@ -34,18 +35,59 @@ When only one product is licensed, the button names it, for example **Add Atlas 
 The sheet creates the token as soon as it opens: one use, valid for one hour.
 
 1. **Operating system**: Linux or Windows.
-2. **Package**: the package format, such as a DEB package, a tar.gz archive, a ZIP archive or the MSI installer.
+2. **Package**: the package format. Choose DEB for Debian and Ubuntu, RPM for Red Hat, Fedora and SUSE, and the MSI or the ZIP archive for Windows. The tar.gz archive is for a Linux without these package managers.
 3. **Version**: the published version and architecture. The sheet starts at the newest one.
-4. **Copy command**: copies the join command. Run it on the host in a root shell on Linux, or in PowerShell as Administrator on Windows.
-5. **Waiting for Indexer to connect…**: the sheet checks every few seconds until the host connects.
+4. **Copy command**: copies the join command. Run it on the host in a root shell on Linux, or in PowerShell as Administrator on Windows. It downloads the package from the Control Plane, checks its fingerprint, installs it and enrolls the host.
+5. **Waiting for the Atlas Indexer to connect…**: the sheet checks every few seconds until the host connects.
 
-For the MSI installer the sheet shows no command: open the downloaded MSI on the host and complete its enrollment page with the values the sheet shows. Keep the sheet open while it installs.
+Under **Settings of the host**, three more fields are optional. Fill them in before you copy the command, because they are a part of it:
 
-When the Indexer connects, the sheet shows **Indexer connected!** and says it is registered as an Indexer of the product and visible in the Indexers list. Select **Done**.
+| Field | What it sets | When it is empty |
+| --- | --- | --- |
+| **Name** | How this Indexer is named everywhere. | The name of the host with `-atlas` or `-forecast` at its end. |
+| **Public address** | Where the Control Plane, the Nodes and other Indexers reach it. | The full name of the host. |
+| **Data folder** | A folder on a disk of the host, for example `D:\Data` or `/srv/data`. Setup makes its own folder below it. On Windows, look first [how large the drive can become](plan-your-indexers.md#how-large-a-windows-drive-can-become). | The data is in the installation folder. |
+
+{% hint style="warning" %}
+Choose the data folder now. Setup never moves data later.
+{% endhint %}
+
+For the MSI installer, open the downloaded MSI on the host and enter the values that the sheet shows on its page **Connect to the Control Plane**. Or run the command that the sheet shows under the values, in the folder of the MSI. Keep the sheet open while it installs.
+
+When the Indexer connects, the sheet shows **Atlas Indexer connected**. You find it in the Indexers list. Select **Done**.
+
+Only for another port do you install the package yourself. See [Install by hand](install-by-hand.md#choose-more-values).
 
 {% hint style="info" %}
 Closing the sheet before the Indexer connects deletes the unused token. Open **Add Indexer** again for a new one.
 {% endhint %}
+
+## Open the port of the Indexer
+
+| Indexer | Port |
+| --- | --- |
+| Atlas Indexer | 8444 |
+| Forecast Indexer | 8445 |
+
+On Linux, open it with the firewall of the host. The examples are for an Atlas Indexer:
+
+{% tabs %}
+{% tab title="firewalld" %}
+```sh
+sudo firewall-cmd --permanent --add-port=8444/tcp
+sudo firewall-cmd --reload
+```
+{% endtab %}
+{% tab title="ufw" %}
+```sh
+sudo ufw allow 8444/tcp
+```
+{% endtab %}
+{% endtabs %}
+
+Every Node that sends Telemetry, every Control Plane, and the other Indexers that hold copies of the same Indexes must reach this port. Nothing else needs it.
+
+An Atlas Indexer and a Forecast Indexer can run on one host, each with its own port, service and data. Run the join command of each, one after the other.
 
 ## Who can do what
 
@@ -58,14 +100,16 @@ Closing the sheet before the Indexer connects deletes the unused token. Open **A
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| "No installed, licensed product can own an Indexer on this installation." | Neither Atlas nor Forecast is installed and licensed. | Check the License. See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
-| "Licensing status is unavailable, so no product can be chosen for a new Indexer." | The Console could not read the License state. | Try again in a moment. |
-| "Publish an Indexer package first." | No Indexer package is published. | Publish one under **Software**, in Platform administration. See [Publish installer artifacts](publish-installers.md). |
+| "No installed, licensed technology can own an Indexer on this installation." | The License covers neither Atlas nor Forecast. | Check the License. See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
+| "Licensing status is unavailable, so no technology can be chosen for a new Indexer." | The Console could not read the License state. | Try again in a moment. |
+| "Publish a package of the Atlas Indexer first." | No package of this Indexer is published. | Publish one under **Software**, in Platform administration. See [Publish installer artifacts](publish-installers.md). |
 | **Add Indexer** cannot be selected | You lack the permission to add Indexers. The tooltip says so. | Ask an administrator. |
+| The Indexer is in the list, but Nodes cannot send to it | Its port is closed in a firewall. | [Open the port](#open-the-port-of-the-indexer). |
 | **Enrollment needs attention** | The token expired, was revoked or was refused. | Select **New token** and run the new command. See [Troubleshoot enrollment](../troubleshooting/troubleshoot-enrollment.md). |
 
 ## Next steps
 
 - [Manage an Indexer](manage-an-indexer.md)
+- [Back up an Indexer](back-up-and-move.md#back-up-an-indexer)
 - [Publish an Indexer Policy](publish-an-indexer-policy.md)
-- [Manage install and uninstall tokens](manage-tokens.md)
+- [Manage enrollment and uninstall tokens](manage-tokens.md)

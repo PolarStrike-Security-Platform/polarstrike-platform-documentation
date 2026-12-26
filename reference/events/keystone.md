@@ -28,8 +28,8 @@ Every record of Keystone about what happened, by code. See [Records of the platf
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `KEYSTONE-3001` | It is not known of all hosts if they can be reached from outside (`asset.exposure_unknown`) | Low | It is tried again at the next start. The database did not answer. | Nothing. |
 | `KEYSTONE-3002` | The networks of a scanner could not be given a zone (`scanner.zone_unknown`) | Medium | Scans of these networks can go to another scanner. The database did not answer. | Open the zones and check the scanner. |
+| `KEYSTONE-3003` | Old history removed (`keystone.history.removed`) | Info | Its time in the settings of Keystone is over. The record holds what went, how many and how long they are kept. | Nothing. |
 
 ## Settings and policies
 
@@ -38,16 +38,11 @@ Every record of Keystone about what happened, by code. See [Records of the platf
 | `KEYSTONE-5001` | Part of a scan was left out because of the license (`license.limit_reached`) | Medium | The record says what. The license allows no more systems. | Open the Licensing page. |
 | `KEYSTONE-5002` | The plan of a report is wrong (`report.schedule_invalid`) | Medium | The report is not made. The time or the version of the format does not fit. | Correct the plan of the report. |
 | `KEYSTONE-5003` | Own rules are not used because built-in rules cover them (`rules.custom_ignored`) | Medium | The built-in rules decide. Both say different things about the same thing. | Remove the own rules or change what they look for. |
-| `KEYSTONE-5004` | Scanners of the last version are not served any more (`scanner.old_version_ended`) | Info | They must be updated. The time for the change is over. | Update the Nodes with the scanner role. |
-| `KEYSTONE-5005` | Scanners of the last version get no work (`scanner.settings_invalid`) | High | The setting that allows them is wrong. The value has the wrong form. | Correct it and restart the Control Plane. |
 | `KEYSTONE-5006` | The plan of a scan is wrong (`scan.schedule_invalid`) | High | The scan does not start. The time or the time zone does not fit. | Correct the plan of the target. |
-| `KEYSTONE-5007` | The Node knows how fast it may scan (`scanner.limits_set`) | Info | The record names the limits. The Node started. | Nothing. |
+| `KEYSTONE-5007` | The Node knows how fast it may scan (`scanner.limits_set`) | Info | The record names the limits. The Node started, or its Node Policy changed. | Nothing. |
 | `KEYSTONE-5008` | Scan target added (`keystone.scan_target.create`) | Low | It is scanned on its schedule or by hand. | Nothing. |
 | `KEYSTONE-5009` | Scan target changed (`keystone.scan_target.update`) | Low | The next scan uses the new settings. | Nothing. |
 | `KEYSTONE-5010` | Scan target removed (`keystone.scan_target.delete`) | Low | It is not scanned any more. Its findings stay. | Nothing. |
-| `KEYSTONE-5011` | Found system turned into a scan target (`keystone.scan_target.promote_discovered`) | Low | It is scanned from now on. | Nothing. |
-| `KEYSTONE-5012` | Own setting for a rule added (`keystone.rule.override_set`) | Low | The rule judges differently for this tenant. | Nothing. |
-| `KEYSTONE-5013` | Own setting for a rule removed (`keystone.rule.override_reset`) | Low | The rule judges as delivered. | Nothing. |
 | `KEYSTONE-5014` | Exception to a rule added (`keystone.rule.exception_create`) | Medium | The named systems are not judged by it. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `KEYSTONE-5015` | Exception to a rule ended (`keystone.rule.exception_revoke`) | Low | The named systems are judged by it again. | Nothing. |
 | `KEYSTONE-5016` | New rules prepared (`keystone.rule.pack_stage`) | Low | They are checked before they are used. | Nothing. |
@@ -78,7 +73,6 @@ Every record of Keystone about what happened, by code. See [Records of the platf
 | `KEYSTONE-5041` | Import removed (`keystone.import_source.delete`) | Low | Its findings are not updated any more. | Nothing. |
 | `KEYSTONE-5042` | Settings of Keystone changed (`keystone.settings.update`) | Low | The next scan uses them. | Nothing. |
 | `KEYSTONE-5043` | Scan work of a Control Plane changed (`keystone.server_worker_policy.set`) | Low | It runs more or fewer scans at once. | Nothing. |
-| `KEYSTONE-5044` | General settings for scanning changed (`keystone.scanner_default.set`) | Low | They apply to every Node without a setting of its own. | Nothing. |
 | `KEYSTONE-5045` | Scanning by a Control Plane changed (`keystone.server_participation.set`) | Low | It scans itself, or leaves it to the Nodes. | Nothing. |
 
 ## Access and security
@@ -97,6 +91,9 @@ Every record of Keystone about what happened, by code. See [Records of the platf
 | `KEYSTONE-6010` | Certificate authority checked (`keystone.certificate_authority.test`) | Info | It was reached, or the record names why not. | Nothing. |
 | `KEYSTONE-6011` | File of a host read (`keystone.host_file.read`) | Medium | A person looked at a file through a Node. The record names the file and the host. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `KEYSTONE-6012` | Source code read (`keystone.code_source.read`) | Medium | A person looked at a file of a scanned project. The record names it. | Nothing, if it was planned. Otherwise ask the person who did it. |
+| `KEYSTONE-6013` | The process that reads files for scans keeps rights it does not need (`scan.reader_unprotected`) | Medium | Scans work. A harmful file could do more than it should. The record names the right. This version of the operating system cannot take it away. | Update the operating system of the Control Plane, or let a Node scan. |
+| `KEYSTONE-6014` | The process that reads files for scans keeps rights it does not need on this Node (`scanner.reader_unprotected`) | Medium | Scans work. A harmful file could do more than it should. The record names the right. This version of the operating system cannot take it away. | Update the operating system of the Node. |
+| `KEYSTONE-6015` | A step of a change to a key or a certificate did not end well (`lifecycle.step_failed`) | Medium | The change shows what is known about it and what stopped it. The provider, the Node or the database did not answer, or refused the step. | Open the change in Keystone and follow what it says. |
 
 ## Work
 
@@ -124,8 +121,8 @@ Every record of Keystone about what happened, by code. See [Records of the platf
 | `KEYSTONE-7024` | Other names in a certificate were added as targets (`scan.names_added`) | Info | They were scanned too. The setting that adds them is on. | Nothing. |
 | `KEYSTONE-7025` | A planned scan was left out (`scan.skipped`) | Low | The one before still runs. The scan takes longer than its interval. | Choose a longer interval or add a scanner. |
 | `KEYSTONE-7026` | The Node finished some scans (`scanner.batch_done`) | Info | The results are on their way to the Control Plane. Work was there. | Nothing. |
-| `KEYSTONE-7027` | A scan was stopped in the middle (`scanner.job_lost`) | Medium | Another scanner or a later run does it again. The Control Plane did not answer for too long. | Check the connection to the Control Plane. |
-| `KEYSTONE-7028` | The result of a scan could not be sent (`scanner.result_not_sent`) | High | The scan is done again. The certificate of the Node cannot be used, or the Control Plane does not answer. | Check the certificate of the Node and the connection. |
+| `KEYSTONE-7027` | A scan was stopped in the middle (`scanner.job_lost`) | Medium | Another scanner or a later run does it again. The Control Plane did not answer for too long, or the scanner stopped. | Check the connection to the Control Plane. |
+| `KEYSTONE-7028` | The result of a scan could not be sent (`scanner.result_not_sent`) | High | The scan is done again. The certificate of the Node cannot be used, or the Control Plane refused the result. | Check the certificate of the Node and the connection. |
 | `KEYSTONE-7029` | Scan cancelled (`keystone.scan.cancel`) | Low | Findings up to this point stay. | Nothing. |
 | `KEYSTONE-7030` | Action for a finding tried again (`keystone.action_policy.dispatch_retry`) | Low | The first try did not arrive. | Nothing. |
 | `KEYSTONE-7031` | Report made (`keystone.report.generate`) | Info | It can be downloaded. | Nothing. |
@@ -153,6 +150,7 @@ Every record of Keystone about what happened, by code. See [Records of the platf
 | `KEYSTONE-7053` | Report failed (`report.failed`) | Medium | It could not be made after several tries. The record holds why. | Correct the reason and make the report again. |
 | `KEYSTONE-7054` | Changed rules applied (`rules.applied`) | Info | Every asset was judged again after a change of the rules. The record holds what changed. | Nothing. |
 | `KEYSTONE-7055` | Changed rules not applied (`rules.not_applied`) | High | Some assets are still judged by the rules from before. | Open the rules and apply them again. |
+| `KEYSTONE-7056` | The result of a scan waits on the Node (`scanner.result_waits`) | Medium | The Node keeps the result and sends it again. The Control Plane does not answer. | Check the connection to the Control Plane. |
 
 ## Findings and decisions
 

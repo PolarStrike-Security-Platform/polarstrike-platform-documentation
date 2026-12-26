@@ -2,7 +2,7 @@
 description: "Find the cause of a failed sign-in, an ended session, a missing page or a refused action, from the message the Console shows."
 tags: [Platform, Troubleshooting, Sign-in]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Troubleshoot sign-in and access
@@ -12,6 +12,7 @@ Find the message the Console shows, then follow the fix. A refused action shows 
 | You want to | Read |
 | --- | --- |
 | Get past the sign-in page | [Sign-in](#sign-in) |
+| Get back in when no administrator can sign in | [When no administrator can sign in](../account/reset-a-forgotten-password.md#when-no-administrator-can-sign-in) |
 | Understand why you were signed out | [Sessions and connection](#sessions-and-connection) |
 | Open a page or run an action you were refused | [Pages and actions](#pages-and-actions) |
 | Use the right tenant or the platform scope | [Scope](#scope) |
@@ -21,13 +22,15 @@ Find the message the Console shows, then follow the fix. A refused action shows 
 | You see | Why | What to do |
 | --- | --- | --- |
 | "The username or password is incorrect." | The username or the password is wrong. The same message covers an unknown user. | Check both, or reset the password. See [Reset a forgotten password](../account/reset-a-forgotten-password.md). |
-| "Too many failed sign-in attempts." | Failed attempts reached the lockout threshold of the Security Policy. | Wait a few minutes, or ask an administrator to clear the lockout in the **Security** section of your user page. See [Manage a user account](../identity/manage-a-user.md). |
+| "Too many failed sign-in attempts." | Failed attempts for your account reached the lockout threshold of the Security Policy, or very many failed sign-ins came from your network address. | Wait 15 minutes. An administrator can end the lockout of an account at once with **Unlock account** in the **Security** section of your user page. See [Manage a user account](../identity/manage-a-user.md). When the network address is refused, sign in from another network. When you are the only administrator, `password` on the host lifts it too. |
 | "Another sign-in attempt is being checked for this account." | Two sign-ins for one account ran at once, perhaps in two tabs. | Wait a moment and try again. |
 | **Password sign in** is missing, or "Password sign-in is turned off for your organization." | The Security Policy turns off password sign-in. | Use single sign-on or directory sign-in. |
-| **Forgot your password?** is missing | No mail account sends account email yet. | Ask an administrator to add and verify one. See [Configure email delivery](../administration/configure-smtp.md). |
+| Your company's sign-in or directory is not on the page | The page names only the providers that an administrator shows there. | Open the sign-in address that your administrator gave you. |
+| **Forgot your password?** is missing | No mail account sends account email yet. | Ask an administrator to add and test one. See [Configure email delivery](../administration/configure-smtp.md). |
 | "That code is not valid, or has already been used." | The code is wrong, was already used, or expired. | Enter the current code from your authenticator, or use a recovery code. |
-| **No second factor available** | Every second step of the account is turned off by the Security Policy or unavailable. | Ask an administrator to select **Reset all MFA** on your user page. |
+| **No second factor available** | Every second step of the account is turned off by the Security Policy or unavailable. | Ask an administrator to select **Reset all MFA** on your user page. When there is no other administrator, give your account a new password on the host with `--remove-second-factor`. See [When no administrator can sign in](../account/reset-a-forgotten-password.md#when-no-administrator-can-sign-in). |
 | "This account is suspended." | Your tenant is suspended or archived. | Ask a platform administrator to reactivate the tenant. |
+| Nobody knows the password of an administrator, and no email arrives | The Console needs an administrator to reset a password. | Give the account a new password on the host of the Control Plane. See [When no administrator can sign in](../account/reset-a-forgotten-password.md#when-no-administrator-can-sign-in). |
 | **Change temporary password** opens after sign-in | The password is temporary, expired, or must be changed. | Set a new password. |
 
 ## Sessions and connection
@@ -57,11 +60,12 @@ Find the message the Console shows, then follow the fix. A refused action shows 
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| "This is platform administration. Switch to the platform scope to use it." | The action runs only at platform scope. | Choose **Platform administration** in the scope menu. See [Switch realm or platform scope](../realms/switch-scope.md). |
+| "This is platform administration. Switch to the platform scope to use it." | The action runs only at platform scope. | Choose **Platform administration** in the scope menu. See [Switch tenant or platform scope](../realms/switch-scope.md). |
 | "Select a tenant to use this operation." | The action runs inside one tenant. | Choose the tenant in the scope menu. |
 
 ## Next steps
 
 - [Sign in to the Console](../account/sign-in.md)
+- [Reset a forgotten password](../account/reset-a-forgotten-password.md)
 - [Error messages and codes](../reference/error-codes.md)
-- [Realms and scopes](../concepts/realms-and-scopes.md)
+- [Tenants and scopes](../concepts/realms-and-scopes.md)

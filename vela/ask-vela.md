@@ -25,7 +25,7 @@ Select **Ask Vela** in the top bar.
 3. **Ask Vela**: type your question. Enter sends it, and Shift+Enter adds a new line. You can add attachments too.
 4. **Send message**: sends the question. While Vela answers, **Stop response** ends the answer.
 
-Vela also opens from the launcher at the bottom right of every product page, as a compact panel. With the permission to read model pools, the workspace also links to the model assignment of Vela.
+Vela also opens from the launcher at the bottom right of every page, as a compact panel. With the permission to read model pools, the workspace also links to the model assignment of Vela.
 
 ## What Vela can do
 

@@ -11,12 +11,6 @@ Every record of Forecast about what people did, changed or were refused, by code
 
 What happened without a person is on [its own page](forecast.md).
 
-## Start, stop and update
-
-| Code | Event | Severity | What it means |
-| --- | --- | --- | --- |
-| `FORECAST-1001` | Move of the evidence records started (`forecast.ledger_migration.start`) | Medium | Old records are brought to the new form. |
-
 ## Data
 
 | Code | Event | Severity | What it means |
@@ -26,7 +20,7 @@ What happened without a person is on [its own page](forecast.md).
 | `FORECAST-3005` | Indicator revoked (`forecast.indicator.revoke`) | Low | It is not valid any more and raises no matches. |
 | `FORECAST-3006` | Indicator valid again (`forecast.indicator.unrevoke`) | Low | It can be matched again. |
 | `FORECAST-3007` | Indicator removed (`forecast.indicator.delete`) | Low | It is gone, with its history. |
-| `FORECAST-3008` | Indicators imported (`forecast_indicator.import`) | Info | The record holds how many were taken. |
+| `FORECAST-3008` | Import of indicators started (`forecast_indicator.import`) | Info | A background job adds them. The record names the file. |
 | `FORECAST-3009` | Facts about an indicator requested (`forecast_indicator.enrich`) | Info | Other sources are asked what they know about it. |
 | `FORECAST-3010` | Intelligence object added (`forecast.object.create`) | Info | It can be linked and used in reports. |
 | `FORECAST-3011` | Intelligence object changed (`forecast.object.update`) | Info | The earlier version stays readable. |
@@ -36,7 +30,6 @@ What happened without a person is on [its own page](forecast.md).
 | `FORECAST-3015` | Intelligence object removed (`forecast.object.delete`) | Low | Links to it are gone. |
 | `FORECAST-3016` | Link between two intelligence objects added (`forecast.relationship.create`) | Info | The graph shows it. |
 | `FORECAST-3017` | Link between two intelligence objects removed (`forecast.relationship.delete`) | Info | The graph does not show it any more. |
-| `FORECAST-3018` | Intelligence written by hand (`forecast.intelligence.manual.create`) | Info | A person added it, not a source. |
 | `FORECAST-3019` | Intelligence changed (`forecast.intelligence.edit`) | Info | The earlier version stays readable. |
 | `FORECAST-3020` | Statement about intelligence added (`forecast.intelligence.assert`) | Info | The record names who says it and how sure they are. |
 | `FORECAST-3021` | Intelligence linked (`forecast.intelligence.relate`) | Info | The graph shows the link. |
@@ -75,9 +68,6 @@ What happened without a person is on [its own page](forecast.md).
 | `FORECAST-5018` | Sources imported (`forecast.source.import.accept`) | Low | They collect nothing until they are activated. |
 | `FORECAST-5019` | Import of sources looked at (`forecast.source.import.preview`) | Info | Nothing was changed. |
 | `FORECAST-5020` | Intelligence of a source withdrawn (`forecast.source.withdraw`) | Medium | Everything that came only from it is not valid any more. |
-| `FORECAST-5021` | Simple source added (`forecast.source.legacy.create`) | Low | It collects on its schedule. |
-| `FORECAST-5022` | Simple source changed (`forecast.source.legacy.edit`) | Low | The next fetch uses the new settings. |
-| `FORECAST-5023` | Simple source removed (`forecast.source.legacy.delete`) | Low | It collects nothing any more. |
 | `FORECAST-5024` | Enrichment service added (`forecast_enricher.create`) | Low | It can be asked about values. |
 | `FORECAST-5025` | Enrichment service changed (`forecast_enricher.update`) | Low | The next question uses the new settings. |
 | `FORECAST-5026` | Enrichment service removed (`forecast_enricher.delete`) | Low | It is not asked any more. |
@@ -104,7 +94,6 @@ What happened without a person is on [its own page](forecast.md).
 | `FORECAST-5047` | Destination goes on (`forecast.destination.resume`) | Low | Intelligence is sent to it again. |
 | `FORECAST-5048` | Destination retired (`forecast.destination.retire`) | Low | Nothing is sent to it any more. |
 | `FORECAST-5049` | Destination checked (`forecast.destination.test`) | Info | It was reached, or the record names why not. |
-| `FORECAST-5050` | Settings of Forecast changed (`forecast_settings.update`) | Medium | They apply at once. |
 | `FORECAST-5051` | Settings of Forecast exported (`forecast.settings.export`) | Info | They were saved to a file without passwords. |
 | `FORECAST-5052` | Forecast stopped in an emergency (`forecast.settings.emergency_disable`) | High | Nothing is collected or shared until it is started again. |
 | `FORECAST-5053` | Forecast started again after an emergency (`forecast.settings.emergency_recover`) | Medium | Collecting and sharing go on. |
@@ -225,6 +214,7 @@ What happened without a person is on [its own page](forecast.md).
 | `FORECAST-7111` | Subscription renewed (`forecast.dissemination_subscription.renew`) | Low | It lasts until the day in the record. |
 | `FORECAST-7112` | Detection Rule proposed from intelligence (`forecast.detection_candidate.generate`) | Info | Somebody decides whether Atlas uses it. |
 | `FORECAST-7113` | Proposed Detection Rule checked again (`forecast.detection_candidate.recheck`) | Info | The record holds whether it still fits. |
+| `FORECAST-7133` | Delivered file downloaded (`forecast.delivery.download`) | Medium | The record names the person and the file. |
 
 ## Findings and decisions
 

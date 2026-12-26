@@ -2,14 +2,14 @@
 description: "Look up the models Vela and Polaris are known to work with, what any model must do to serve them, and the limits that rule some models out."
 tags: [Platform, Reference, Smart LLM Pools, AI, Vela, Polaris]
 publishedAt: "2026-12-04"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Preferred models
 
 Only two features in PolarStrike send prompts to a model: **Vela**, the platform assistant, and **Polaris**, which investigates alerts. Each runs on the Smart LLM Pool a tenant assigns to it. This page lists the models each one is known to work with, and what any other model must do to serve it.
 
-The same lists open from **Preferred models** at the top right of **Infrastructure**, **Smart LLM Pools**. There, the **In this realm** column also shows **Added** when the tenant already has a model endpoint for the model. See [Check the preferred models](../infrastructure/smart-llm-pools.md#check-the-preferred-models).
+The same lists open from **Preferred models** at the top right of **Infrastructure**, **Smart LLM Pools**. There, the **In this tenant** column also shows **Added** when the tenant already has a model endpoint for the model. See [Check the preferred models](../infrastructure/smart-llm-pools.md#check-the-preferred-models).
 
 ## How to read the lists
 
@@ -25,7 +25,7 @@ A model that is not on a list can still serve Vela or Polaris if it meets every 
 
 ## Vela
 
-Vela answers questions and makes changes across every product. It finds the operation that matches a request, reads the fields it needs, and stages the change for your approval.
+Vela answers questions and makes changes across the whole platform. It finds the operation that matches a request, reads the fields it needs, and stages the change for your approval.
 
 What the model must do:
 

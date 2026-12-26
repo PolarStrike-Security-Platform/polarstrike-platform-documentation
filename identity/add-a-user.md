@@ -2,7 +2,7 @@
 description: "Find the people of a tenant, create a local or single sign-on user, invite one to choose their own password, and make a platform administrator."
 tags: [Platform, Identity, Users]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-08"
+updatedAt: "2026-12-24"
 ---
 
 # Add a user
@@ -19,7 +19,7 @@ updatedAt: "2026-12-08"
 
 ## Before you begin
 
-- The tenant the person belongs to, chosen in the scope menu. See [Switch realm or platform scope](../realms/switch-scope.md).
+- The tenant the person belongs to, chosen in the scope menu. See [Switch tenant or platform scope](../realms/switch-scope.md).
 - For an invitation, working email delivery. See [Configure email delivery](../administration/configure-smtp.md).
 - For a single sign-on user, an OIDC provider. See [Configure OIDC single sign-on](configure-oidc.md).
 
@@ -29,6 +29,7 @@ updatedAt: "2026-12-08"
 | --- | --- |
 | Open **Users** | `users:read` |
 | Create a user | `users:create` |
+| Give a new user groups, or roles | `groups:manage`, or `role_bindings:manage` |
 | Make a platform administrator | `role_bindings:manage`, in Platform administration |
 
 ## Find a user
@@ -39,6 +40,7 @@ updatedAt: "2026-12-08"
 2. **Add user** creates a person's account.
 3. **password reset** marks a person who must choose a new password at the next sign-in.
 4. **locked** marks a person locked out after too many failed sign-ins. The lock ends by itself, or an administrator clears it.
+5. **waits for** marks a person whose account moves to the named provider at the next sign-in through it. The filter **Single sign-on** lists only them. See [Move people to single sign-on](move-people-to-single-sign-on.md).
 
 **Source** says how the person signs in: **local** with a Console password, or through **oidc**, **saml**, **ldap** or **scim**. **Last login** shows **Never** for someone who has not signed in yet. Select a row to open the person. See [Manage a user account](manage-a-user.md).
 
@@ -48,10 +50,12 @@ updatedAt: "2026-12-08"
 
 Select **Add user**. **Create user** opens.
 
-1. **Email** is the person's email address. It receives invitations and password reset links.
-2. **Username** is the name they type to sign in. It must be unique in the tenant.
+1. **Email** is the person's email address. It receives invitations and password reset links, and a local user can sign in with it.
+2. **Username** is the name they type to sign in: 3 to 64 letters, numbers, points, underscores and hyphens.
 3. **Display name** is how they appear to others. **First name**, **Last name** and **Avatar URL** are optional too.
 4. **Create user** creates the account. The person appears in the list.
+
+The username and the email address of a local user exist once in the whole deployment, in all its tenants, because the sign-in page does not ask for the tenant. Upper and lower case and spaces around them make no difference. A disabled user keeps both. Deleting a user frees them at once. A user who signs in with single sign-on or a directory takes no name from a local user of another tenant.
 
 ## Set sign-in and access
 
@@ -90,6 +94,7 @@ To take the role away, select the person in the list, then **Remove** next to th
 | You see | Why | What to do |
 | --- | --- | --- |
 | **Email and username are required.** | One of the two fields is empty. | Fill in both. |
+| **"maria" is taken. Choose another one.** | A local user has this username or email address already. It can be a user of another tenant. | Choose another one. If the name should be free, ask a Platform administrator to look for it under **Users** in Platform administration. |
 | **That password was used recently or appears in a known breach corpus. Choose a different one.** | The initial password is a known leaked password. | Choose a different password. |
 | **You cannot grant roles or permissions you do not hold yourself.** | A role you ticked grants a permission you do not have. | Untick that role, or ask someone who holds it. |
 | **The user was created, but invitation delivery could not be confirmed.** | The account exists, but the invitation email may not have gone out. | Do not create the account again. The person can use **Forgot your password?** on the sign-in page. |

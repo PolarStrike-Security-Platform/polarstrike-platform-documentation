@@ -66,7 +66,7 @@ Select an advisory to open it as an article.
 ## Find out whether you are affected
 
 1. Read **Affected versions**, and note what is affected and in which versions.
-2. Compare them with the versions you run. In the Console, the lists of **Nodes** and **Indexers** under **Infrastructure** show the version of each one. The version of the Control Plane is on the **Cluster instances** tab of **High Availability**, in Platform administration.
+2. Compare them with the versions you run. In the Console, the lists of **Nodes** and **Indexers** under **Infrastructure** show the version of each one. **Administration**, **Control Planes** shows the version of each Control Plane, in Platform administration.
 3. For a file you downloaded and have not installed yet, compare its SHA-256 with the ones under **Check a file you already have**. A file with one of these values is affected. The commands under [Bring a file into a closed network](download-software.md#bring-a-file-into-a-closed-network) print the SHA-256 of a file.
 
 A file that is not in the list can still be affected. Its version under **Affected versions** decides.

@@ -2,7 +2,7 @@
 description: "Download PolarStrike software from PolarStrike Cloud: choose what you need, its version and the file for your system, get it in the browser, with curl or by a link, and check it before you install it."
 tags: [Platform, Downloads, Releases]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-23"
+updatedAt: "2026-12-24"
 ---
 
 # Download the software
@@ -11,7 +11,7 @@ You get PolarStrike software from **Downloads** in PolarStrike Cloud. Choose wha
 
 | You want to | Read |
 | --- | --- |
-| Find the Control Plane, an Indexer, a Node or a technology's files | [Choose what to download](#choose-what-to-download) |
+| Find the Control Plane, an Indexer, a Node, a tool or a technology's files | [Choose what to download](#choose-what-to-download) |
 | Find a pack for a system you collect from | [Find an Atlas pack](#find-an-atlas-pack) |
 | Pick the right version and file | [Choose the version and the file](#choose-the-version-and-the-file) |
 | Download it here, or straight to a server | [Get the file](#get-the-file) |
@@ -32,11 +32,12 @@ Sign in to PolarStrike Cloud and open **Downloads** in the navigation. The two p
 | Download | What it is |
 | --- | --- |
 | **Control Plane** | The server you install first. It holds the Console and manages everything else. |
-| **Indexer** | Stores and searches your data. |
+| **Atlas Indexer** | Stores and searches the data of Atlas. |
+| **Forecast Indexer** | Stores and searches the data of Forecast. |
 | **Node** | Runs on your hosts, where it collects, inspects, scans and responds. |
 | **Atlas packs** | Detection Rules, dashboards and parsers for the systems you collect from. |
 | **Frontier models** | The detection models that read text, images and speech. |
-| **Keystone scanner** | Finds cryptography in your code, on your computer or in a pipeline. |
+| **Keystone Scanner** | Finds cryptography in your code, on your computer or in a pipeline. |
 
 Select one to open its page. Each one is listed as soon as it has a released version.
 
@@ -67,15 +68,15 @@ A page opens on the newest stable version.
 1. **Version**, at the top right: every version, newest first. **Latest** marks the newest stable version, **Beta** marks a beta.
 2. **Model**, beside it on the page of a Frontier model: the other detection models.
 3. **Windows** or **Linux**: the files for each system. A pack and a detection model fit every system, so their pages have no such choice.
-4. The row of the file you need. It names the kind of file, its processor and its size. **x86-64** is for Intel and AMD processors, **ARM64** for Arm.
+4. The row of the file you need. It names the kind of file, its processor and its size. **x86-64** is for Intel and AMD processors.
 
 | File | What it is |
 | --- | --- |
-| **Installer (MSI)** | A Windows installer that you open and follow. |
+| **Installer (MSI)** | A Windows installer that you open and follow. Deployment tools take it too. |
 | **Debian and Ubuntu package (DEB)** | A package for `apt`. |
-| **Red Hat and Fedora package (RPM)** | A package for `dnf`. |
-| **Archive (ZIP)** | On Windows, a folder with an installation script for PowerShell. |
-| **Archive (tar.gz)** | On Linux, a folder with an installation script. The computer needs Python 3. |
+| **Red Hat and Fedora package (RPM)** | A package for `dnf`, and for `zypper` on SUSE. |
+| **Archive (ZIP)** | On Windows, a folder with the program and its setup, for a computer where you want no MSI. |
+| **Archive (tar.gz)** | On Linux, a folder with the program and its setup, for a computer without `apt`, `dnf` or `zypper`. |
 
 An Atlas pack or a Frontier detection model is an archive too, but there is nothing to run: you give it to Atlas or Frontier. See [Install the file](#install-the-file).
 
@@ -123,18 +124,35 @@ When the check fails, download the file again and repeat it. When it fails again
 
 The same details hold the publisher's signature with the command that verifies it, and the software bill of materials with the statements about vulnerabilities, when they were published. **SBOM and VEX** beside the files opens them too.
 
+### The key for RPM packages
+
+Every RPM carries a signature of PolarStrike. `rpm`, `dnf` and `zypper` can check it when the host knows our public key. No package brings the key along, because you decide whom a host trusts. Import it once on each host:
+
+```sh
+curl -fLO https://software.polarstrike.com/cybersecurity/keys/rpm.asc
+gpg --show-keys --with-fingerprint rpm.asc
+sudo rpm --import rpm.asc
+```
+
+Before the last line, compare the fingerprint that the second line prints. PolarStrike publishes the right one here together with the first stable version. When yours is another one, do not import the key: open a case under **Support** in Cloud.
+
+For a host without internet access, load `rpm.asc` on another computer and copy it there. To see whether a package has our signature, run `rpm --checksig` with the name of the file. It ends with `signatures OK`.
+
+A DEB has no signature of its own, and nothing is missing for `apt`: it checks the signature of a package source, never of a single file. For a DEB, the SHA-256 and the publisher's signature above count.
+
 ## Install the file
 
-**After the download**, under the files, says what to do with the files you see.
+**After the download**, under the files, says what to do with the files you see. The pages below hold every command.
 
 | You downloaded | What to do | Read |
 | --- | --- | --- |
-| The Control Plane | Install it on your server with the steps on the page, then open the Console. | [Create the first administrator](account/create-the-first-administrator.md) |
-| A Node or an Indexer | Do not install this file by itself: it would not be connected to anything. **Add Node** and **Add Indexer** in your Control Plane hand out the package and connect the host. | [Enroll a Node](infrastructure/enroll-a-node.md), [Enroll an Indexer](infrastructure/enroll-an-indexer.md) |
-| The Keystone scanner | Install it on the computer that scans, or in the image your pipeline uses. | [Register a repository](/docs/keystone/repositories/register-a-repository.md) |
+| The Control Plane | Install it on your server, open the Console and enter the setup code. | [Install the Control Plane](infrastructure/install-the-control-plane.md) |
+| A Node or an Indexer | Publish it in your Control Plane. **Add Node** and **Add Indexer** then hand it out with a token that connects the host. | [Publish installer artifacts](infrastructure/publish-installers.md), [Enroll a Node](infrastructure/enroll-a-node.md), [Enroll an Indexer](infrastructure/enroll-an-indexer.md) |
+| A Node or an Indexer, for a host that must not download from the Control Plane | Install the file there, with a token from **Add Node** or **Add Indexer**. | [Install a component by hand](infrastructure/install-by-hand.md) |
+| The Keystone Scanner | Install it on the computer that scans, or in the image your pipeline uses. | [Install the Keystone Scanner](/docs/keystone/scanning-fabric/install-the-scanner.md) |
 | An Atlas pack | Import the ZIP file in Atlas. | [Import a pack archive](/docs/atlas/data-ingest/packs.md#import-a-pack-archive) |
 | A Frontier detection model | Upload it in Frontier, then roll it out to your Nodes. Unpack a tar.gz file first and upload its folder. | [Upload and roll out a model](/docs/frontier/detection-models/publish-a-model.md) |
-| A newer Control Plane, Node or Indexer | Update the one you have instead of installing it again. | [Update Nodes, Indexers and the Control Plane](infrastructure/update-software.md) |
+| A newer Control Plane, Node or Indexer | Update the one you have. It keeps its settings, keys and data. | [Update Nodes, Indexers and the Control Plane](infrastructure/update-software.md) |
 
 ## Bring a file into a closed network
 
@@ -181,7 +199,7 @@ Hosts inside the network get their Node and Indexer packages from your Control P
 
 ## Next steps
 
-- [Create the first administrator](account/create-the-first-administrator.md)
+- [Install the Control Plane](infrastructure/install-the-control-plane.md)
 - [Getting started](getting-started.md)
 - [Update Nodes, Indexers and the Control Plane](infrastructure/update-software.md)
 - [Read security advisories](read-security-advisories.md)

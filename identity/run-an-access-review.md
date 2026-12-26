@@ -54,11 +54,13 @@ Select a campaign to open it. A completed or superseded campaign keeps its evide
 Select **Start access review**. A dialog opens.
 
 1. **Name** names the campaign. It starts as **Access review** and today's date.
-2. **Reviewer (optional)** is the one person who may decide the findings. Leave **Any authorized reviewer** to let anyone with `access_review:manage` decide.
+2. **Reviewer (optional)** is the one person who may decide the findings. That person needs `access_review:manage`, from a role or a group. Leave **Any authorized reviewer** to let anyone with `access_review:manage` decide.
 3. **Due date (optional)** is the day decisions are due, at most 365 days away. They are due at the end of that day.
 4. **Start access review** captures the risky access now and opens the new campaign.
 
 Starting a campaign supersedes a campaign that is still open. Its evidence and decisions are kept.
+
+Two things are open to everyone with `access_review:manage`, also when the campaign has a reviewer: the findings about the reviewer, because nobody decides on their own access, and the whole campaign once the reviewer cannot decide any more, for example because the account is disabled.
 
 ## Follow a campaign
 
@@ -116,7 +118,8 @@ The Console then shows **Access decision recorded**. Once every finding has a de
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **You cannot certify your own access.** on the decision buttons | The finding is about you. | Ask another reviewer to decide it. |
+| **You cannot certify your own access.** on the decision buttons | The finding is about you, a role assignment of yours or an API key you made. | Ask another reviewer to decide it. |
+| **This person cannot decide access reviews in this tenant.** when you start a campaign | The reviewer you chose does not have `access_review:manage`. | Choose another person, or give this one a role with the permission. |
 | **Only this campaign's assigned reviewer can record decisions.** | The campaign has a reviewer, and it is not you. | Ask the reviewer, or start a campaign without one. |
 | **Give a reason for any decision other than keep.** | The **Reason** is empty. | Explain the decision. |
 | **This finding already has a recorded decision. Refresh the campaign to see it.** | Someone decided it first. | Refresh the page. |

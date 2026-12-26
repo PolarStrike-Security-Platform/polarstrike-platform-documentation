@@ -11,7 +11,7 @@ Your notification preferences apply to your own account only. They decide which 
 
 ## Before you begin
 
-- For email, a verified address on your account, and a verified mail account on the platform. See [Manage your profile and preferences](../account/manage-your-profile.md) and [Configure email delivery](../administration/configure-smtp.md).
+- For email, a verified address on your account, and a mail account of the platform that is ready. See [Manage your profile and preferences](../account/manage-your-profile.md) and [Configure email delivery](../administration/configure-smtp.md).
 
 ## Choose what is emailed
 
@@ -23,7 +23,7 @@ Open **Account** and go to **Email delivery**, or select **Notification settings
 2. **Minimum severity**: **Info**, **Low**, **Medium**, **Warning**, **High** or **Critical**. A notification below it is not emailed.
 3. **Addresses that receive alerts**: the verified addresses that get the emails. **Manage alert addresses** changes them.
 
-Under **Topics**, choose what you are emailed about, for example **Announcements** from your administrators, **Secrets** that are created, rotated or about to expire, **Email senders** that were verified or fail, and **SMTP relay** test messages and failures. Each product adds its own topics. Save with the **Save changes** bar.
+Under **Topics**, choose what you are emailed about, for example **Announcements** from your administrators, **Components** that work again, **Updates** that can be installed, **Secrets** that are created, rotated or about to expire, and **Mail accounts** that stopped sending. What is urgent, such as a Control Plane that is down, is emailed whatever you choose here. Each technology adds its own topics. Save with the **Save changes** bar.
 
 ## Set quiet hours
 
@@ -44,7 +44,7 @@ Every signed-in person can set their own preferences. No permission is needed.
 | --- | --- | --- |
 | "No verified address receives alerts yet." | Your account has no verified address for alerts. | Select **Manage alert addresses** and verify one. |
 | "Email notifications are off. These choices apply once you turn them on." | **Email notifications** is off. | Turn it on. |
-| No email arrives | No verified mail account sends notifications, or the notification is below your minimum severity. | Ask an administrator to check **Email (SMTP)**, or lower the minimum severity. |
+| No email arrives | No mail account that is ready sends notifications, or the notification is below your minimum severity. | Ask an administrator to check **Email**, or lower the minimum severity. |
 | "Notification preferences are unavailable." | The Console could not read your preferences. | Reload the page. |
 
 ## Next steps

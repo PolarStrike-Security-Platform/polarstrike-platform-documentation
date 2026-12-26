@@ -2,7 +2,7 @@
 description: "Sign in to the Console with a password, a directory account, a passkey or single sign-on, complete the second step, and sign out."
 tags: [Platform, Sign-in, MFA]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Sign in to the Console
@@ -12,8 +12,7 @@ Open the address of your Control Plane in a browser. The sign-in page, **Sign in
 ## Before you begin
 
 - A Console account, created by an administrator, provisioned by your identity provider, or created the first time you sign in with single sign-on. See [Add a user](../identity/add-a-user.md).
-- For single sign-on, an OIDC provider shown on the sign-in page. See [Configure OIDC single sign-on](../identity/configure-oidc.md).
-- For a directory account, an LDAP provider that allows directory sign-in. See [Connect an LDAP directory](../identity/connect-ldap.md).
+- For single sign-on or a directory account, a provider that an administrator set up. When the sign-in page does not show it, you need its sign-in address from your administrator. See [Configure OIDC single sign-on](../identity/configure-oidc.md), [Configure SAML sign-in](../identity/configure-saml.md) and [Connect an LDAP directory](../identity/connect-ldap.md).
 
 ## Sign in with a password or a directory account
 
@@ -25,7 +24,7 @@ Open the address of your Control Plane in a browser. The sign-in page, **Sign in
 4. **Directory** chooses the directory your company account lives in, under **Directory sign in**. Then enter your **Directory username** and **Directory password**.
 5. **Sign in with directory** signs you in with your directory account.
 
-**Password sign in** is hidden when your tenant allows only single sign-on, and **Directory sign in** appears only when a directory allows it.
+**Password sign in** is hidden when your tenant allows only single sign-on, and **Directory sign in** appears only when an administrator shows a directory there, or when you open the sign-in address of your directory. Keep that address as a bookmark, because you need it for every sign-in.
 
 ## Sign in with a passkey or single sign-on
 
@@ -44,7 +43,7 @@ When your account has a second sign-in method, **Verify your identity** opens af
 
 ## Where the Console opens
 
-After you sign in, the Console opens the page you were trying to reach. Otherwise it opens your landing page, or the first product you may use. If your password is temporary or has expired, it first asks you to choose a new one.
+After you sign in, the Console opens the page you were trying to reach. Otherwise it opens your landing page, or the first technology you may use. If your password is temporary or has expired, it first asks you to choose a new one.
 
 To sign out, open the user menu and select **Logout**.
 
@@ -58,7 +57,7 @@ To sign out, open the user menu and select **Logout**.
 | **The directory username or password is incorrect.** | The directory refused your directory account. | Check the **Directory** you chose and your directory password. |
 | **Too many failed sign-in attempts. Wait a few minutes before trying again.** | Several failed attempts in a short time locked the account for a while. | Wait for the lockout to end, or ask an administrator to clear it. See [Manage a user account](../identity/manage-a-user.md). |
 | **Password sign-in is turned off for your organization. Use single sign-on or directory sign-in.** | Your tenant allows only single sign-on or directory sign-in. | Use **Continue with** or **Sign in with directory**. |
-| No **Forgot your password?** link | Email delivery is not set up or not working, or password sign-in is turned off. | Ask an administrator to reset your password. |
+| No **Forgot your password?** link | Email delivery is not set up or not working, or password sign-in is turned off. | Ask an administrator to reset your password. When there is none, see [When no administrator can sign in](reset-a-forgotten-password.md#when-no-administrator-can-sign-in). |
 
 ## Next steps
 

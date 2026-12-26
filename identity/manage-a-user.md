@@ -2,7 +2,7 @@
 description: "Open a user's page to edit the profile, reset the password or MFA, unlock the account, sign out their sessions, change groups, and disable or delete the user."
 tags: [Platform, Identity, Users]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Manage a user account
@@ -19,7 +19,7 @@ Every action on one person's account is on their user page. Open it from **Users
 
 ## Before you begin
 
-- The tenant the person belongs to, chosen in the scope switcher. See [Switch realm or platform scope](../realms/switch-scope.md).
+- The tenant the person belongs to, chosen in the scope switcher. See [Switch tenant or platform scope](../realms/switch-scope.md).
 
 You cannot disable or delete your own account. Manage your own password, MFA and sessions from your account. See [Manage your profile](../account/manage-your-profile.md).
 
@@ -28,10 +28,11 @@ You cannot disable or delete your own account. Manage your own password, MFA and
 | Action | Permission |
 | --- | --- |
 | Open a user | `users:read` |
-| Edit the profile or change groups | `users:update` |
-| Reset the password or MFA, unlock the account, sign out every session, or enable the user | `users:create` |
-| Sign out selected sessions or delete the user | `users:delete` |
+| Edit the profile | `users:update` |
+| Reset the password or MFA, move the account to single sign-on, unlock it, sign out sessions, or enable the user | `users:update` |
+| Change groups | `groups:manage` |
 | Disable the user | `users:disable` |
+| Delete the user | `users:delete` |
 
 ## Open the user
 
@@ -39,7 +40,7 @@ You cannot disable or delete your own account. Manage your own password, MFA and
 
 In **Users**, select the person.
 
-1. **Edit profile** changes the **Email**, **Username**, **Display name**, **First name** and **Last name**. Select **Save changes**.
+1. **Edit profile** changes the **Email**, **Username**, **Display name**, **First name** and **Last name**. Select **Save changes**. The username and the email address of a local user exist once in the whole deployment. See [Create the user](add-a-user.md#create-the-user).
 2. **Disable user** blocks the person from signing in. See [Disable or delete the user](#disable-or-delete-the-user).
 3. **Permissions** counts what the person's roles grant, directly and through groups.
 4. **Active sessions** counts where the person is signed in now.
@@ -59,7 +60,7 @@ Select **Security** in **User sections**.
 4. **Reset all MFA** removes every passkey, authenticator app, email code and recovery code of the person. Confirm with **Reset MFA**. The person sets up a new method at the next sign-in if your Security Policy requires one. The button shows only when the person has a method.
 5. **Revoke all** signs the person out everywhere. Confirm with **Revoke all**. To sign out only some sessions, tick them and select **Revoke selected**.
 
-A person who signs in through single sign-on or a directory has no password here: change it in their identity provider.
+A person who signs in through single sign-on or a directory has no password here: they change it in their identity provider. For them the first button is **Give a password again**, which takes the account away from the provider. **Move to single sign-on** goes the other way. See [Move people to single sign-on](move-people-to-single-sign-on.md).
 
 {% hint style="warning" %}
 Share a temporary password through a separate, trusted channel. It disappears from the page once you leave it.
@@ -76,7 +77,7 @@ Memberships that a directory or SCIM manages stay with their provider. The **Rol
 ## Disable or delete the user
 
 - **Disable user** stops the person from signing in at once. Confirm with **Disable**. **Enable user** lets them in again.
-- **Delete user**, under **Danger zone**, deletes the person with their role assignments, sessions and API keys. Confirm with **Delete user**.
+- **Delete user**, under **Danger zone**, deletes the person with their role assignments, sessions and API keys. Confirm with **Delete user**. Their username and email address are free again at once.
 
 {% hint style="danger" %}
 Deleting a user cannot be undone. Disable the account instead when you may need it again, or while an investigation is open.
@@ -84,18 +85,20 @@ Deleting a user cannot be undone. Disable the account instead when you may need 
 
 ## Review the user's activity
 
-Select **Audit** in **User sections**, then **View audit trail**. The audit trail opens with the actions this person took. See [Review the audit trail](../administration/review-the-audit-trail.md).
+Select **Audit** in **User sections**, then **View audit trail**. The audit trail opens with what this person did. The section is there for whoever may read the audit trail. See [Review the audit trail](../administration/review-the-audit-trail.md).
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
 | **Disable user** or **Delete user** is greyed out | It is your own account, or you lack the permission. Point at the button to read why. | Ask another administrator. |
+| **"maria" is taken. Choose another one.** | A local user has this username or email address already. It can be a user of another tenant. | Choose another one. |
 | **Memberships changed while you were editing.** | Someone else changed the person's groups first. | Select **Show the current memberships**, then make your change again. |
 | **User not found** | The person was deleted, or belongs to another tenant. | Select **Back to users**, or switch tenant. |
 
 ## Next steps
 
+- [Move people to single sign-on](move-people-to-single-sign-on.md)
 - [Assign a role](assign-a-role.md)
 - [Run an access review](run-an-access-review.md)
 - [Review the audit trail](../administration/review-the-audit-trail.md)

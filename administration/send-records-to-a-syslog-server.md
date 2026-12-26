@@ -2,12 +2,12 @@
 description: "Send a copy of the platform's own records, such as the audit trail, alerts and logs, to your SIEM or another syslog server, over UDP, TCP or TLS."
 tags: [Platform, Administration, Syslog]
 publishedAt: "2026-12-15"
-updatedAt: "2026-12-15"
+updatedAt: "2026-12-24"
 ---
 
 # Send records to a syslog server
 
-The platform keeps its own records in an Index: what people did, what the technologies decided, and how every component is doing. A syslog server gets a copy of the records you choose. The Index keeps them either way, and neither waits for the other.
+The platform keeps records about itself in an Index: what people did, and how every component is doing. A syslog server gets a copy of the records you choose. The Index keeps them either way, and neither waits for the other. What a technology found, such as an alert, is kept in no Index: it is on the pages of the technology, and a syslog server can get a copy of it too.
 
 | You want to | Read |
 | --- | --- |
@@ -85,10 +85,10 @@ Every record has a code in `event.code`, for example `CP-6039` for a sign-in. Th
 <109>1 2026-12-15T08:12:40.120Z cp-01 polarstrike-audit - CP-6039 - {"@timestamp":"2026-12-15T08:12:40.120Z","severity":"low","message":"Signed in | refused","event":{"code":"CP-6039","action":"auth.login","outcome":"denied"},"actor":{"name":"anna"}}
 ```
 
-**CEF** is for servers such as ArcSight and QRadar. The complete record stands in `cs1`:
+**CEF** is for servers such as ArcSight and QRadar. The head names the program that sends: `control-plane`, `indexer` or `node`. The complete record stands in `cs1`:
 
 ```text
-<109>Dec 15 08:12:40 cp-01 CEF:0|PolarStrike|Security Platform|1.2.3|CP-6039|Signed in \| refused|3|rt=Dec 15 2026 08:12:40.120 UTC outcome=denied suser=anna msg=Signed in | refused cs1Label=record cs1={…}
+<109>Dec 15 08:12:40 cp-01 CEF:0|PolarStrike|control-plane|1.2.3|CP-6039|Signed in \| refused|3|rt=Dec 15 2026 08:12:40.120 UTC outcome=denied suser=anna msg=Signed in | refused cs1Label=record cs1={…}
 ```
 
 **JSON** sends the record alone, one on each line.
@@ -103,7 +103,7 @@ Every record has a code in `event.code`, for example `CP-6039` for a sign-in. Th
 
 ## When the server does not answer
 
-Each Control Plane, Node and Indexer keeps the records for a server on its own disk until the server takes them, also through a restart. **Room for waiting records on each machine (MB)** sets how much. When it is used up, the oldest records leave first and are counted.
+Each Control Plane, Node and Indexer keeps the records for a server on its own disk until the server takes them, also through a restart. **Room for waiting records on each machine (MB)** sets how much. When it is used up, the oldest records leave first and are counted. When a server gets the records of several tenants, those of each tenant wait by themselves: half of the room is for the audit records of the platform, a quarter for its other records, and a quarter for all tenants in equal parts. Room that nobody needs is lent to the others. The one that is furthest above its part loses records first, and the event **Records for a syslog server were left out** names that tenant. When a machine is lost, the records that wait on it do not reach the server. The audit trail itself is in the database.
 
 **Syslog servers** shows for each server:
 
@@ -136,7 +136,7 @@ Select the row of the server, then **Turn off** or **Delete**. Records that wait
 | --- | --- | --- |
 | The server closed the connection right after the event | It expects another format or another separation of records. | Change **Format** or **Between records**. |
 | The certificate is not trusted | Your own authority signed it. | Paste the certificate of the authority. |
-| "is an address the Control Plane does not connect to" | A tenant's server cannot be the machine of the Control Plane or a link-local address. | Use the address of the server in your network. |
+| "is an address that nothing is sent to" | It is a link-local, multicast or other special address, or the address where a cloud gives a computer its credentials. A tenant's server cannot be the machine of the Control Plane either. | Use the address of the server in your network. |
 | The test works, but the records of a Node are missing | That Node cannot reach the server, or its policy leaves it out. | Check the log of the Node and its policy. |
 
 ## Next steps

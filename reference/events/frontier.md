@@ -46,34 +46,31 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 | `FRONTIER-3006` | A list for the model could not be stored (`model.cache_failed`) | Low | The next start takes longer. The disk is full. | Nothing. |
 | `FRONTIER-3007` | New examples for the model were not used (`model.examples_failed`) | Medium | The model works with the ones it has. The examples do not fit to the model. | Nothing. If it repeats, send the code to support. |
 | `FRONTIER-3008` | The state of a conversation could not be read or stored (`conversation.state_unavailable`) | Medium | What happens with its messages is set in the policy: stopped or judged alone. The Control Plane does not answer. | Check the connection to the Control Plane. |
-| `FRONTIER-3009` | Names in a conversation were not looked for in time (`inspection.names_not_found`) | Low | They can be shown in the inspection. The Node is busy. | Check the load of the Node when it repeats. |
+| `FRONTIER-3009` | Names in inspected conversations are not hidden (`inspection.names_not_found`) | Medium | Whoever reads such a conversation in the Console can read the names of people in it. Each message says so. The Node has no detection model that finds names, or it is too busy to use it. | Activate a model for names on the page Detection Models of the Console, or give the Node more processors. |
 | `FRONTIER-3010` | A message is missing in the inspection (`inspection.lost`) | Medium | It was checked, but the Console does not show it. The Control Plane did not answer. | Check the connection to the Control Plane. |
+| `FRONTIER-3011` | Images, recordings and documents cannot be opened (`file_reader.failed`) | High | Each of them is marked as not read. The Security Policy decides whether it goes on. The Node could not start the process that opens files. The memory is full, or a protection of the host stops it. | Check the memory of the Node and what the host allows it to start. |
 
 ## Room and load
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `FRONTIER-4001` | Old policies were not removed (`policy.cleanup_failed`) | Low | No Node reads them any more. They are removed with the next round. The database did not answer. | Nothing. |
-| `FRONTIER-4002` | Conversations were not tidied up (`inspection.upkeep_failed`) | Low | Old or double entries stay in the list until the next round. The database did not answer. | Nothing. If it repeats, check the database. |
-| `FRONTIER-4003` | The file of a removed model is still on the disk (`model.file_not_removed`) | Low | It takes room. The file is in use. | Nothing. |
 | `FRONTIER-4004` | No copy of the policies could be stored or read (`policy.copy_failed`) | Medium | After a restart the Control Plane must answer before messages are checked. The disk is full or the file is damaged. | Check the disk. |
 | `FRONTIER-4005` | The oldest locked conversation was unlocked on this Node (`conversation.lock_dropped`) | High | There was no room for more locked conversations. Very many conversations are locked. | Release old locks. Look at why so many are locked. |
-| `FRONTIER-4006` | Locked conversations are not safe over a restart (`conversation.lock_not_saved`) | High | They stay locked while the Node runs. The disk is full or the folder cannot be written. | Free some room and check the rights of the folder. |
 | `FRONTIER-4007` | The gateway has too many requests at once (`gateway.busy`) | High | New ones are refused and have to come again. More applications use it than it was set up for, or the models answer slowly. | Add a Node with the gateway role, or raise the limit in the Node Policy. |
+| `FRONTIER-4008` | The traffic counted for the license is not safe over a restart (`license.traffic_not_saved`) | Medium | The Node goes on counting. What the Control Plane was not told yet is lost when the Node stops. The disk is full or the folder cannot be written. | Free some room and check the rights of the folder. |
+| `FRONTIER-4009` | This Node has too little memory for all threat indicators (`indicators.left_out`) | Medium | It looks for the most severe ones only. The list has grown, or the Node runs beside other programs. | Give the Node more memory, or let old indicators expire sooner. |
 
 ## Settings and policies
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `FRONTIER-5001` | A Security Policy could not be read or handed out (`policy.unreadable`) | High | Nodes keep the one they have. It was made by a newer version, or the database was changed. | Open the policy, check it and save it again. |
+| `FRONTIER-5001` | A Security Policy could not be read or handed out (`policy.unreadable`) | High | Nodes keep the one they have. A newer version saved it, or the database was changed. | Update every Control Plane to the same version. |
 | `FRONTIER-5002` | A detection rule was left out (`engine.rule_invalid`) | Medium | All others work. Its pattern is written wrongly. | Correct the rule. |
-| `FRONTIER-5003` | New detection rules were refused (`engine.rules_refused`) | High | The Node uses the ones it has. The file is damaged or made for another version. | Update the Node and the Control Plane to the same version. |
 | `FRONTIER-5004` | New indicators were refused (`indicators.refused`) | Medium | The Node uses the ones it has. One of them does not have a valid form. | Check the newest indicators. |
 | `FRONTIER-5005` | The policy in the file on the host is not used (`policy.local_ignored`) | Medium | The policy of the Control Plane applies. Both exist. | Remove the `[policy]` table from the file. |
 | `FRONTIER-5006` | The policy in the file on the host could not be read (`policy.local_unreadable`) | High | None of its settings apply. The file has a fault. | Correct the file and restart the Node. |
 | `FRONTIER-5007` | A policy could not be used (`policy.refused`) | High | The Node keeps the last good one. A value in it is wrong for this version. | Open the policy, check it and save it again. |
 | `FRONTIER-5008` | The Node works with the last policies it had (`policy.copy_used`) | Low | The Control Plane did not answer yet. The Node started without the Control Plane. | Nothing. Check the connection when it lasts. |
-| `FRONTIER-5009` | A description of an application was left out (`parser.profile_refused`) | Low | Messages of this application are read in the usual way. It is written wrongly. | Correct the description. |
 | `FRONTIER-5010` | Security Policy added (`security_policy.created`) | Low | It protects nothing until it is published and given to a Node Policy. | Nothing. |
 | `FRONTIER-5011` | Security Policy changed (`security_policy.updated`) | Low | Its name or description is different. | Nothing. |
 | `FRONTIER-5012` | Draft of a Security Policy saved (`security_policy.draft_saved`) | Info | The rules in use are still the published ones. | Nothing. |
@@ -83,33 +80,33 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 | `FRONTIER-5016` | Security Policy switched off (`security_policy.disabled`) | High | Conversations it protected are not checked by it any more. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5017` | Order of the Security Policies changed (`security_policy.reordered`) | Medium | The first policy that fits a conversation decides. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5018` | Security Policy removed (`security_policy.deleted`) | Medium | Conversations it protected are checked by the next policy that fits. | Nothing, if it was planned. Otherwise ask the person who did it. |
-| `FRONTIER-5019` | Earlier Security Policy restored (`security_policy.restored`) | Medium | The earlier rules are in use again. | Nothing, if it was planned. Otherwise ask the person who did it. |
+| `FRONTIER-5019` | Earlier version of a Security Policy put into its draft (`security_policy.restored`) | Low | The rules in use are still the published ones, until somebody publishes the draft. | Nothing. |
 | `FRONTIER-5020` | Place of a Security Policy changed (`security_policy.runs_on_changed`) | Medium | It protects the apps on the Node Policies named in the record. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5021` | Data type added (`data_type.created`) | Low | Policies can look for this kind of value. | Nothing. |
 | `FRONTIER-5022` | Data type changed (`data_type.updated`) | Low | Policies find other values than before. | Nothing. |
 | `FRONTIER-5023` | Data type removed (`data_type.deleted`) | Medium | Policies do not look for this kind of value any more. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5024` | Allowed values changed (`data_exceptions.updated`) | Medium | The values named in the record are not protected. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5025` | Detection list added (`detection_library.created`) | Low | Policies can use the patterns on it. | Nothing. |
-| `FRONTIER-5026` | Detection list changed (`detection_library.updated`) | Low | A new version of the patterns waits to be used. | Nothing. |
+| `FRONTIER-5026` | Detection list changed (`detection_library.updated`) | Low | When it is in use, Nodes look for the new patterns within seconds. | Nothing. |
 | `FRONTIER-5027` | Detection list in use (`detection_library.activated`) | Medium | Nodes look for the patterns of this version. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5028` | Detection list out of use (`detection_library.deactivated`) | Medium | Nodes do not look for its patterns any more. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5029` | Detection list removed (`detection_library.deleted`) | Low | Its patterns are gone. | Nothing. |
 | `FRONTIER-5030` | Detection model added (`detection_model.published`) | Low | Nodes can use it once it is activated. | Nothing. |
 | `FRONTIER-5031` | Detection model in use (`detection_model.activated`) | Medium | Nodes fetch it and decide with it. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-5032` | Detection model removed (`detection_model.removed`) | Low | Nodes do not use it any more. | Nothing. |
+| `FRONTIER-5033` | Earlier version of a detection list restored (`detection_library.reverted`) | Low | When it is in use, Nodes look for the earlier patterns within seconds. | Nothing. |
 
 ## Access and security
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `FRONTIER-6001` | A stored message still holds values that should be hidden (`inspection.values_kept`) | High | It is tried again with the next round. The database did not answer, or the message has a form that cannot be changed. | Delete the conversation when the message stays in the records. |
 | `FRONTIER-6002` | A message that needs an approval was stopped (`approval.not_created`) | Medium | The question could not reach the people who decide. The Control Plane does not answer. | Check the connection to the Control Plane. |
-| `FRONTIER-6003` | Conversation read (`inspection.conversation_read`) | Medium | A person opened a stored conversation. Cards, patient data and names are never shown. | Nothing, if it was planned. Otherwise ask the person who did it. |
+| `FRONTIER-6003` | Conversation read (`inspection.conversation_read`) | Medium | The record names the exchanges a person read. Cards, patient data and names are never shown. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-6004` | Conversation watched live (`inspection.conversation_watched`) | Medium | A person followed a conversation while it was going on. Cards, patient data and names are never shown. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-6005` | Stored conversation deleted (`inspection_session.delete`) | Medium | It cannot be read any more. The decisions made in it stay. | Nothing, if it was planned. Otherwise ask the person who did it. |
-| `FRONTIER-6006` | Locked conversations are still locked after the start (`conversation.locks_restored`) | Info | None of them was unlocked by the restart. The Node started. | Nothing. |
 | `FRONTIER-6007` | Messages are not checked on this Node (`gateway.inspection_off`) | Critical | They go to the model and back unread. Inspection is switched off in the policy. | Switch it on when it was not on purpose. |
 | `FRONTIER-6008` | Stored conversation kept (`inspection_session.preserve`) | Low | It is not deleted when its time is over. | Nothing. |
+| `FRONTIER-6009` | The text a policy was tried on was not deleted at once (`security_policy.sample_kept`) | Medium | It is deleted with the finished commands of the Node. The database did not answer. | Nothing. If it repeats, check the database. |
 | `FRONTIER-6101` | A request was let through (`gateway.request.allowed`) | Info | Nothing in it stood out. The model got it as it was. | Nothing. |
 | `FRONTIER-6102` | A request stood out and was let through (`gateway.request.recorded`) | Low | The policy only records such requests. The model got it as it was. | Nothing. |
 | `FRONTIER-6103` | A request was slowed down (`gateway.request.slowed`) | Low | The model got it after a pause. | Nothing. |
@@ -139,7 +136,6 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 | `FRONTIER-6404` | A budget of a policy is used up (`gateway.limit.reached`) | Medium | More requests are refused until the time of the budget is over. | Wait for the next time of the budget, or raise the budget in the policy. |
 | `FRONTIER-6405` | A decoy was given out (`gateway.honeytoken.issued`) | High | Somebody asked for a secret and got a false one. | Look at who asked. Any later use of the false secret shows who it was. |
 | `FRONTIER-6406` | A request without a valid key was refused (`gateway.key.refused`) | Medium | The key is missing, wrong or not for this path. One record a minute stands for all tries of an address. | When it lasts, find the application at that address and give it a valid key. |
-| `FRONTIER-6501` | A person stopped a conversation (`node.session.tripped`) | Medium | Nothing of it reaches the model any more until it is released. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-6502` | A person chose how a conversation is treated (`node.conversation.directive_set`) | Low | It is stopped or watched from now on, whatever the policy says. The record names the choice. | Nothing. |
 | `FRONTIER-6503` | A conversation is treated as usual again (`node.conversation.directive_cleared`) | Info | A person took back the special treatment. The policy decides again. | Nothing. |
 | `FRONTIER-6504` | The risk of a conversation was set to zero (`node.session.reset`) | Info | A person released it. It starts again without its history. | Nothing. |
@@ -151,7 +147,6 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `FRONTIER-7001` | A model was not uploaded completely (`model.upload_interrupted`) | Low | Nothing was added. The connection broke or the person left the page. | Upload it again. |
 | `FRONTIER-7002` | The Node fetches a new model (`model.download_started`) | Info | It uses the old one until then. A new model was chosen. | Nothing. |
 | `FRONTIER-7003` | A new model is installed (`model.installed`) | Info | The Node uses it now. A new model was chosen. | Nothing. |
 | `FRONTIER-7004` | A message waits for a person (`approval.waiting`) | Info | It goes on or is stopped after the decision. A rule asks for an approval. | Open the approvals and decide. |

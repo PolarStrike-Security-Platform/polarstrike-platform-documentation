@@ -25,7 +25,8 @@ A group gives the same roles to several people at once: every member inherits th
 | Action | Permission |
 | --- | --- |
 | Open **Groups** | `groups:read` |
-| Create a group, change its members or roles, or delete it | `groups:manage` |
+| Create a group, change its members, or delete it | `groups:manage` |
+| Change the roles of a group | `role_bindings:manage` |
 
 ## Find a group
 

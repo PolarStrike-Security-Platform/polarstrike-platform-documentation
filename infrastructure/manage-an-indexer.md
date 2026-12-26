@@ -2,7 +2,7 @@
 description: "Find an Indexer, read its health, place Indexes on it, change its policy, drain or resume ingestion, and decommission it."
 tags: [Platform, Infrastructure, Indexers]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2026-12-24"
 ---
 
 # Manage an Indexer
@@ -13,6 +13,7 @@ updatedAt: "2026-12-05"
 | --- | --- |
 | Find an Indexer and read its state | [Find an Indexer](#find-an-indexer) |
 | Read one Indexer's health and identity | [Open an Indexer's page](#open-an-indexers-page) |
+| Know when its disk fills up, and what to do | [When the disk of an Indexer fills up](#when-the-disk-of-an-indexer-fills-up) |
 | Route an Index's data to it | [Place Indexes](#place-indexes) |
 | Change the policy it runs | [Change its policy](#change-its-policy) |
 | Stop or restart ingestion | [Drain or resume ingestion](#drain-or-resume-ingestion) |
@@ -22,38 +23,68 @@ updatedAt: "2026-12-05"
 
 <figure><picture><source srcset="../.gitbook/assets/platform-ops-indexers-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-indexers-list.webp" alt="The Indexers tab with an Atlas and a Forecast Indexer, their URL, status, version, storage, Indexes, ingest rate, query rate and last heartbeat"></picture><figcaption><p>The Indexers list</p></figcaption></figure>
 
-Each row shows the owning **Product**, the Indexer's address, **Status**, **Version**, **Storage**, how many **Indexes** it holds, its **Ingest** and **Query rate**, and its **Last heartbeat**.
+Each row shows the **Type** of the Indexer, its address, **Status**, **Version**, **Storage**, how much of its room is used (**Disk used**), how many **Indexes** it holds, its **Ingest** and **Query rate**, and its **Last heartbeat**.
 
-1. **Product**: shows only the Indexers of Atlas, of Forecast, or those that still need an owner.
+1. **Type**: shows only Atlas Indexers or only Forecast Indexers.
 2. **Status**: shows only Indexers in the states you pick, such as Online, Degraded, Draining, Offline, Revoked or Decommissioned.
 3. **Decommissioned records**: switches to the Indexers you decommissioned. **Active inventory** switches back.
 4. **Add Indexer**: enrolls a new one. See [Enroll an Indexer](enroll-an-indexer.md).
 5. **Indexer name**: opens the Indexer's page.
-
-An Indexer without an owner shows **Needs classification** and **Assign product** in its row. Select it, choose the product in **Assign Indexer product** and confirm. The Indexer keeps its identity and stored data. It cannot be opened until it has an owner.
 
 ## Open an Indexer's page
 
 <figure><picture><source srcset="../.gitbook/assets/platform-ops-indexer-page-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-indexer-page.webp" alt="An Atlas Indexer's page with its health, ingest, query rate, storage, Indexes and heartbeat, the list of its sections and the Indexer actions menu"></picture><figcaption><p>An Indexer's page</p></figcaption></figure>
 
 1. **Indexer actions**: every action on this Indexer. See [Act on an Indexer](#act-on-an-indexer).
-2. **Health**: **Healthy**, **Degraded**, **Unknown** or **Unavailable**. It reads **Degraded** when the host's processor or memory use reaches 75 percent. **Ingest**, **Query rate**, **Storage** and **Indexes** follow.
+2. **Health**: **Healthy**, **Degraded**, **Unknown** or **Unavailable**. It reads **Degraded** when the host's processor or memory use reaches 75 percent. **Ingest**, **Query rate**, **Storage** and **Indexes** follow. Below **Storage** you see the used part of its disk and the room left.
 3. **Heartbeat**: **Live** while the Indexer reports on time, **Not current** when its reports are late, **Never** before the first one.
-4. **Product indexes**: one of the page's sections, listed below.
+4. **All indexes**: one of the page's sections, listed below.
+
+The banner **This Indexer cannot use one of its folders** names the folder and the reason, for example a full disk or a missing right. Repair it on the host. The banner goes away with the next report of the Indexer.
+
+The banner **This Indexer does a part of its work later** names work in the background with which the Indexer ended by itself several times, for example the merging of small files or the deletion of old data. The Indexer takes logs and answers searches meanwhile. It tries the work again after 15 minutes, then after 1 hour, 4 hours and a day, and the banner says when and why it ended. When it ended several times in a row shortly after its start, all of this work waits. A changed Indexer Policy starts it at once. The most frequent reasons are too little memory and a damaged file.
 
 | Section | What it holds |
 | --- | --- |
 | **Indexes** | The Indexes placed on this Indexer, and **Assign an Index**. |
-| **Product indexes** | Every Index of the owning product, and whether it is placed here. |
+| **All indexes** | Every Index of the same technology, Atlas or Forecast, and whether it is placed here. |
 | **Policy** | The one Indexer Policy it runs, whether it applied it, and the ingestion controls. |
 | **Network** | Its network interfaces, and the addresses where it accepts connections. |
-| **Monitoring** | Live runtime and certificate measurements, and maintenance. |
+| **Monitoring** | Live runtime and certificate measurements, the **Share of the host** that the Indexer uses, and maintenance. |
 | **Security** | Enrollment, identity and revocation events. |
 | **Identity** | Its certificate and trust state. |
 
+## When the disk of an Indexer fills up
+
+An Indexer keeps a reserve free on the disk with its data, 512 MB by default. The size of the disk less that reserve is the room it may use. At 100 percent of this room the Indexer takes no new logs. Everything on the disk counts, also the files of other programs. The Console, the notifications, the dashboards and the Detection Rules all show this same number.
+
+| Used room | What you get |
+| --- | --- |
+| 75 percent | A low alert, **Disk of an Indexer fills up** |
+| 90 percent | A medium alert, **Disk of an Indexer is getting full** |
+| 95 percent | A high alert, **Disk of an Indexer is almost full**, a notification of the Control Plane, and a banner on the page of the Indexer |
+| 99 percent | A critical alert, **Disk of an Indexer is full or nearly full**, and a notification of the Control Plane |
+| 100 percent | A notification of the Control Plane that the Indexer takes no new logs |
+
+The alerts come from Detection Rules of **Security Platform Essentials**. These four are on from the start, so you have nothing to switch on. If you switch one off, it stays off, also after an update. You can change the four steps in the settings of the pack. The notification of the Control Plane needs no rule and no search. It reads the number that every Indexer sends with its report, so it also comes when your only Indexer is full.
+
+Do one of these before the disk is full:
+
+- Make the disk of the Indexer larger.
+- Add an Indexer. See [Enroll an Indexer](enroll-an-indexer.md).
+- Keep fewer days of the Indexes that take the most room. See [Track cost and capacity](/docs/atlas/data-management/cost-and-capacity.md).
+
+What a full Indexer does:
+
+| Data | What happens |
+| --- | --- |
+| Stored logs | They stay. Nothing is deleted before its days are over because a disk is full. Searches work as before. |
+| New logs | They are refused, and the sender keeps them and tries again. A Node keeps them on its own disk and deletes none of them. When too many logs wait for this Indexer, the inputs that send to it and can wait stop reading and go on at the same place later. See [When logs wait on a Node](manage-a-node.md#when-logs-wait-on-a-node). |
+| The audit trail and the measurements of the Indexer | They are still stored until half of the reserve is used. |
+
 ## Place Indexes
 
-In **Indexes**, choose one of the owning product's Indexes under **Assign an Index** and select **Assign**. The Index's new data goes to this Indexer. **Product indexes** shows where each Index is placed and its retention.
+In **Indexes**, choose one of its Indexes under **Assign an Index** and select **Assign**. The Index's new data goes to this Indexer. **All indexes** shows where each Index is placed and its retention.
 
 ## Change its policy
 
@@ -75,16 +106,20 @@ Each request is listed with its outcome. **Read receipt** shows what the Indexer
 | Action | What it does |
 | --- | --- |
 | **Rename** | Changes the display name only. Identity, data and policy stay. |
-| **Update…** | Updates the Indexer to a published version. See [Update Nodes, Indexers and the Control Plane](update-software.md). |
+| **Commands on the host** | Shows commands to copy and run on the host yourself: the status, a restart of the service, the newest log lines, and a repair. The Console never runs a command there. |
 | **Ingestion controls** | Opens the drain and resume controls. |
 | **Rotate storage key** | Replaces the key that encrypts the Indexer's stored data. |
 | **View audit in Discover** | Opens the Indexer's audit records in Discover. |
 | **Decommission** | Removes the Indexer from the active inventory. |
 
+The section **Software** shows the version of the Indexer and what comes next. With **Update now** it gets the version of the platform before its window. See [Update one of them now](update-software.md#update-one-of-them-now). **Restart its computer** asks for a turn to restart it. See [Restart a computer](restart-computers.md).
+
 Before you decommission an Indexer, revoke its identity under **Identity**, place its Indexes on another Indexer, and let its commands and policy rollouts finish. Then select **Decommission** and type the Indexer's name to confirm; for several Indexers, type `DECOMMISSION`. Recovery keys, command history and observations are kept.
 
+Records that wait for this Indexer go to the one that gets its Indexes, and none of them is stored twice. While an Indexer is only away, its records wait for it.
+
 {% hint style="warning" %}
-Decommissioning does not stop the host or erase its stored data. Wipe the host yourself when you retire it.
+Decommissioning does not stop the service or erase the data on the host. Remove the software there, then erase what is left. See [Remove software from a host](remove-software.md#erase-what-is-left).
 {% endhint %}
 
 ## Who can do what
@@ -97,21 +132,25 @@ Decommissioning does not stop the host or erase its stored data. Wipe the host y
 | Drain and resume ingestion | `indexers:drain` |
 | Revoke or renew its identity | `indexers:identity:manage` |
 | Rotate the storage key | `indexers:storage_key:rotate` |
-| Request an integrity check or a restore | `indexers:verify`, `indexers:restore` |
+| Request an integrity check | `indexers:verify` |
 | Update it | `updates:manage` |
 
 ## If something goes wrong
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| The Indexer shows **Needs classification** | It enrolled without an owning product. | Select **Assign product** in its row. |
-| "Assign a product to this Indexer before placing an index on it." | The Indexer has no owner yet. | Assign the product first. |
 | **Decommission** cannot be selected | Its identity is not revoked, or its Indexes, commands or rollouts are not settled. The tooltip says which. | Settle them, then try again. |
-| "The indexer has not reported support for durable drain and resume." | The Indexer runs a version without drain and resume. | Update the Indexer. |
+| "The indexer has not reported that it can drain and resume." | The Indexer runs a version without drain and resume. | Update the Indexer. |
+| **Heartbeat** reads **Not current** | The service stopped, or the Indexer cannot reach the Control Plane on port 8453. | Open **Commands on the host** for the status and the log. See [Repair or recover an installation](repair-or-recover-an-installation.md). |
+| The certificate of the Indexer has expired | The host was off for too long to renew it. | Run `recover-identity` on the host and choose its file under **Identity renewal**. See [Renew an expired certificate](../reference/commands.md#renew-an-expired-certificate). |
 | "Switch to this Indexer's tenant to change its storage key." | You opened the Indexer from another tenant. | Switch to its tenant, then rotate the key. |
 
 ## Next steps
 
 - [Publish an Indexer Policy](publish-an-indexer-policy.md)
 - [Update Nodes, Indexers and the Control Plane](update-software.md)
-- [Manage install and uninstall tokens](manage-tokens.md)
+- [Change an installed component](change-an-installation.md)
+- [Back up, restore and move a component](back-up-and-move.md)
+- [Copy, restore and check the stored data](../reference/commands.md#indexers)
+- [Remove software from a host](remove-software.md)
+- [Manage enrollment and uninstall tokens](manage-tokens.md)
