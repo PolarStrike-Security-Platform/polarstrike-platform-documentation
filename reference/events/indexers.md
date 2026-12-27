@@ -41,6 +41,7 @@ Every record of Indexers about what happened, by code. See [Records of the platf
 | `INDEXER-2010` | The Indexer cannot report that it is alive (`heartbeat.failed`) | Medium | The Control Plane shows it as offline after a while. Storing and searching go on. The Control Plane is stopped or not reachable. | Check the connection to the Control Plane. |
 | `INDEXER-2011` | The policy could not be fetched (`policy.fetch_failed`) | Medium | The Indexer works on with the last one. The Control Plane does not answer. | Check the connection to the Control Plane. |
 | `INDEXER-2012` | This Indexer does not help to choose the Control Plane that leads (`control_plane.choice_failed`) | Medium | Another computer helps in its place. Logs and searches are not touched. The files that it keeps for this are damaged, or the disk is full. | Check the disk and the folder in this record, then restart the Indexer. |
+| `INDEXER-2013` | The kept list of Control Planes cannot be read (`control_plane.list_unreadable`) | Low | The Indexer asks the addresses of its settings and keeps the list it gets there. The file is damaged, another version wrote it, or the disk does not give it. | Nothing. If it repeats, delete the file control-planes.json in the identity folder of the Indexer. |
 
 ## Data
 
@@ -81,6 +82,7 @@ Every record of Indexers about what happened, by code. See [Records of the platf
 | `INDEXER-4020` | A table made by a search cannot be read (`search.table_unreadable`) | Medium | A search that reads this table fails. All others go on. The disk is damaged, or someone changed or added the file. | Run the search that makes the table again, or remove the file. |
 | `INDEXER-4021` | A folder for older data or snapshots cannot be used (`storage.folder_refused`) | High | The data stays where it is. The folder is tested again every 5 minutes. The service has no right to the folder, or the disk is full or not there. | Do what the message says. |
 | `INDEXER-4022` | Open searches ended because their saved state cannot be read (`search.view_unreadable`) | Low | Their results cannot be paged any more. New searches work. The Indexer was updated while searches were open, or the disk is damaged. | Run the open searches again. |
+| `INDEXER-4023` | Old data is deleted a little later (`retention.waits`) | Low | It takes room until then. The Indexer tries again within minutes. A search or a writer still uses it. | Nothing. Look at the open searches when it goes on for hours. |
 
 ## Settings and policies
 
