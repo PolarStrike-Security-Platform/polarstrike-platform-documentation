@@ -139,7 +139,6 @@ What happened without a person is on [its own page](control-plane.md).
 | `CP-5044` | Change of the Control Plane settings cancelled (`control_plane.configuration_cancellation`) | Low | The old settings stay. |
 | `CP-5045` | Addresses of the Control Plane changed (`control_plane.listeners.update`) | Medium | It can be reached at the addresses named in the record. |
 | `CP-5047` | Rules for signing in changed (`admin_security_policy.update`) | Medium | Passwords, sessions and second factors follow the new rules. |
-| `CP-5050` | First setup finished (`onboarding.complete`) | Low | The platform can be used. |
 | `CP-5051` | Mail account changed (`email_sender.profile.update`) | Low | The next mail uses the new settings. |
 | `CP-5052` | Mail account checked (`email_sender.profile.test`) | Info | A mail was sent to check the settings. |
 | `CP-5053` | Check of a mail account outdated (`email_sender.profile.test.superseded`) | Info | The settings were changed while the check was running. Check again. |
@@ -371,6 +370,7 @@ What happened without a person is on [its own page](control-plane.md).
 | `CP-6230` | Technologies of a tenant changed (`realm.technologies`) | Medium | The people of the tenant can use other technologies than before. The record names all of them. |
 | `CP-6231` | Tenant put in another place (`realm.move`) | Medium | People of the tenants above it can reach it, and those of its former place cannot any more. |
 | `CP-6232` | Another account has the name of a user (`user.name_taken`) | Medium | Two buildings were joined, and an account of the other one signs in with the same username or email address. This user cannot sign in with it. Give the user another one. |
+| `CP-6233` | Temporary password of the first administrator changed (`onboarding.change_temporary_password`) | Low | The person chose an own password. The first setup is finished. |
 
 ## Work
 
