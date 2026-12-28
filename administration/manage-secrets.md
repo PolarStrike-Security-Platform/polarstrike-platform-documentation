@@ -2,7 +2,7 @@
 description: "Store the encrypted secrets that integrations, identity providers and components use, see who uses each one, rotate or revoke them, and see how they are protected."
 tags: [Platform, Administration, Secrets]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-27"
 ---
 
 # Store and rotate secrets
@@ -56,6 +56,13 @@ Select a row. The sheet shows what is kept beside the value, such as the usernam
 5. **Remind to rotate after (days, optional)**: administrators get a reminder when the value is older than this. The secret keeps working.
 6. **Save secret**: stores the secret.
 
+Two kinds take their value from a file of your computer:
+
+| Kind | How you give the value |
+| --- | --- |
+| **Secret file** | Under **File**, select **Choose a file** and choose it, or drop it there. The sheet shows the name and the size of the file, and the button beside them takes it away again. |
+| **SSH private key** and **Certificate** | Paste the key or the certificate into its field, or select **Choose a file** below the field to read the text from its file. A file that is no text is not taken. |
+
 Administrators also get a notice 14 days before a secret expires. A secret that expired more than 30 days ago is revoked.
 
 A secret picker in any form also offers **Create new secret**, which opens the same sheet. The sheet keeps an unsaved draft in this page only; leaving or reloading the page clears it.
@@ -66,7 +73,7 @@ Open the secret and select **More actions**, **Edit**. You change the **Name**, 
 
 ## Rotate or revoke a secret
 
-To replace the value, open the secret, select **More actions**, **Rotate**, enter the **New material**, and select **Rotate secret**. Every reference keeps working with the new value. A secret that has expired needs a new expiry with it.
+To replace the value, open the secret, select **More actions**, **Rotate**, enter the **New material**, and select **Rotate secret**. A file, a key or a certificate is given as in [Add a secret](#add-a-secret). Every reference keeps working with the new value. A secret that has expired needs a new expiry with it.
 
 To stop a secret from working, select **More actions**, **Revoke**. The question names the technologies that work with it. After you confirm, they lose it at once, and it cannot be brought back.
 

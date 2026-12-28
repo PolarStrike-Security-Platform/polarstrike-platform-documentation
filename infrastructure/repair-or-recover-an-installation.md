@@ -2,7 +2,7 @@
 description: "Find out what is wrong with an installed component, repair it, finish an interrupted installation, go back to an older version, and read what to do when setup refuses."
 tags: [Platform, Infrastructure, Installation, Recovery]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-27"
 ---
 
 # Repair or recover an installation
@@ -162,7 +162,7 @@ A first installation that does not become ready stays switched off, and keeps it
 | RPM with `dnf` | `sudo dnf downgrade ./polarstrike-node-suite-1.0.0-linux-amd64.rpm` |
 | RPM with `zypper` | `sudo zypper install --oldpackage ./polarstrike-node-suite-1.0.0-linux-amd64.rpm`, with [our key](../download-software.md#the-key-for-rpm-packages) on the host |
 
-`rollback` goes to the version that ran before, which is still on the host. For the others, download the older package first.
+`rollback` goes to the version that ran before, which is still on the host. For the others, download the older package first, and on Linux write its version into `/etc/polarstrike/<component>.allow-older` before the command, for example `echo 1.0.0 | sudo install -D -m 600 /dev/stdin /etc/polarstrike/node.allow-older`: without this file the package refuses to go back, and the installation deletes the file, so it counts once.
 
 Every version knows the oldest one that can still read its data. Setup refuses anything older and names that version. To go further back, bring back a [backup](back-up-and-move.md) of the data that is as old as the program.
 

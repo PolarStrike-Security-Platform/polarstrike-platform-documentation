@@ -2,7 +2,7 @@
 description: "Understand how a Node or an Indexer joins the Control Plane with an enrollment token, how one token can enroll many hosts, and why a record exists only once its host connects."
 tags: [Platform, Enrollment, Nodes, Indexers]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # How enrollment works
@@ -32,7 +32,7 @@ The sheet writes the command for the operating system and installer you choose:
 
 - **Linux:** run it in a root shell.
 - **Windows:** run it in PowerShell as Administrator.
-- **Windows installer (MSI):** the sheet lists the values for the page **Connect to the Control Plane** of the installer. Under them it shows a command that installs the MSI without questions.
+- **Windows installer (MSI):** the sheet lists the values for the page **Connect to the Control Plane** of the installer. You type the address and the token there. The file of a private certificate authority is chosen with a button in the dialog of Windows and never typed. Under the values the sheet shows a command that installs the MSI without questions. See [Install an MSI](../infrastructure/install-by-hand.md#install-an-msi).
 
 The join command does the same on both systems. It brings the certificate authority of the Control Plane with it, and the one of your company when the Console has [your own certificate](../infrastructure/install-the-control-plane.md#use-your-own-certificate). So the first connection is already checked. It downloads the package into a folder that only administrators can open, checks that it is the expected file, and lets setup install the package and enroll the host. The token is never a part of the command line of a program, and nothing of it stays on the host. If the package has changed since the command was written, it stops and asks you to copy a new one.
 

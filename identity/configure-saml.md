@@ -2,12 +2,12 @@
 description: "Let people sign in through a SAML identity provider: what it has to send, how to set up Entra ID, Okta, Google Workspace, AD FS, Keycloak and Ping, and what a refusal means."
 tags: [Platform, Identity, SAML, SSO]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Configure SAML sign-in
 
-A SAML provider lets people sign in through an identity provider that speaks SAML 2.0. You give your identity provider the addresses the Console shows, then paste the metadata it publishes into the Console. People sign in at the provider's own address, or with a button on the sign-in page when you show the provider there.
+A SAML provider lets people sign in through an identity provider that speaks SAML 2.0. You give your identity provider the addresses the Console shows, then give the Console the metadata it publishes, as a file or as pasted text. People sign in at the provider's own address, or with a button on the sign-in page when you show the provider there.
 
 | You want to | Read |
 | --- | --- |
@@ -75,7 +75,7 @@ Select **Add SAML provider**. Under **Addresses**, copy **ACS** and enter it in 
 
 1. **Provider name** is how people see the provider.
 2. **SP entity ID** is the name your identity provider knows the Console by. Use the same value in both places.
-3. **IdP metadata XML** takes the metadata your identity provider publishes. Paste the whole document.
+3. **IdP metadata XML** takes the metadata your identity provider publishes. Paste the whole document, or select **Choose a file** below the field to read it from the XML file on your computer. The line beside the button then names the file.
 
 Choose a **Default role** if everyone who signs in should get one.
 
@@ -107,7 +107,7 @@ To replace the key, give the new certificate to the identity provider first. The
 
 ## Change or remove the provider
 
-- **Edit configuration**, in the row actions, changes the **Default role**, **Show on the sign-in page** or the **Signing key**, or replaces the metadata with **Replacement IdP metadata XML**. Leave the metadata empty to keep the current one. Select **Save configuration**. Changing the metadata or the role signs out the people who signed in through the provider.
+- **Edit configuration**, in the row actions, changes the **Default role**, **Show on the sign-in page** or the **Signing key**, or replaces the metadata with **Replacement IdP metadata XML**. Paste the new document there, or select **Choose a file** below it. Leave the metadata empty to keep the current one. Select **Save configuration**. Changing the metadata or the role signs out the people who signed in through the provider.
 - **A new certificate** of the identity provider needs its new metadata. Metadata may hold the old and the new certificate at the same time, and both count. Save them before the provider changes over, and nobody is stopped.
 - **Enable** and **Disable** turn sign-in through the provider on and off.
 - **Delete** stops sign-in through the provider at once. Confirm with **Delete**.
@@ -123,7 +123,8 @@ Every sign-in through the provider is in the audit trail as **Signed in**. A ref
 | **This sign-in was already used** | The browser sent the same answer twice. | Start again from the sign-in page of the Console or from the **Sign-in** address. |
 | **The sign-in provider did not send your email address** | The Name ID is missing or is not an email address. | Set the Name ID as described in [Set up the identity provider](#set-up-the-identity-provider). |
 | **The sign-in provider refused the sign-in** | The person cancelled, or is not assigned to the application at the identity provider. | Assign the person there. |
-| **The metadata of the identity provider cannot be used** | They are incomplete, have ended, or hold a key that is too weak. | Download the current metadata from the identity provider and paste them unchanged. |
+| **The metadata of the identity provider cannot be used** | They are incomplete, have ended, or hold a key that is too weak. | Download the current metadata from the identity provider and give them unchanged, with **Choose a file** or as pasted text. |
+| A file name followed by "is not a .xml file." or "is not a text file." below the metadata | The chosen file is not the XML document of the identity provider. | Choose the metadata file that the identity provider gave you. |
 | **This way to sign in is turned off** | The Security Policy of the tenant does not allow SAML. | Turn on **SAML** under **Sign-in methods**. See [Set the tenant Security Policy](../administration/set-the-security-policy.md). |
 | **The signing key for SAML cannot be used** | The metadata ask for signed requests and no key is set, or the secret does not hold an RSA key and its certificate. | [Set a signing key](#sign-the-requests). |
 | **This feature is not in your license** | The License does not include enterprise authentication. | Add it to your License. See [Licensing states](../concepts/licensing-states.md). |

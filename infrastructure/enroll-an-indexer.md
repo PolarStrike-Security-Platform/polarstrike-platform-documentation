@@ -2,7 +2,7 @@
 description: "Enroll an Indexer for Atlas or Forecast: choose which one, run the join command on the host, and wait until the Indexer connects."
 tags: [Platform, Infrastructure, Indexers, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Enroll an Indexer
@@ -46,13 +46,13 @@ Under **Settings of the host**, three more fields are optional. Fill them in bef
 | --- | --- | --- |
 | **Name** | How this Indexer is named everywhere. | The name of the host with `-atlas` or `-forecast` at its end. |
 | **Public address** | Where the Control Plane, the Nodes and other Indexers reach it. | The full name of the host. |
-| **Data folder** | A folder on a disk of the host, for example `D:\Data` or `/srv/data`. Setup makes its own folder below it. On Windows, look first [how large the drive can become](plan-your-indexers.md#how-large-a-windows-drive-can-become). | The data is in the installation folder. |
+| **Data folder** | A folder on a disk of the host, for example `D:\Data` or `/srv/data`. You type the path, because the folder is on the host of the Indexer and not on your computer. Setup makes its own folder below it. On Windows, look first [how large the drive can become](plan-your-indexers.md#how-large-a-windows-drive-can-become). | The data is in the installation folder. |
 
 {% hint style="warning" %}
 Choose the data folder now. Setup never moves data later.
 {% endhint %}
 
-For the MSI installer, open the downloaded MSI on the host and enter the values that the sheet shows on its page **Connect to the Control Plane**. Or run the command that the sheet shows under the values, in the folder of the MSI. Keep the sheet open while it installs.
+For the MSI installer, open the downloaded MSI on the host and enter the values that the sheet shows on its page **Connect to the Control Plane**. The certificate authority of a Control Plane with a private one is not typed there: select **Choose certificate file...** and choose the file in the dialog of Windows. With only the address or only the token, **Next** opens a small window that says why it does not go on. See [Install an MSI](install-by-hand.md#install-an-msi). Or run the command that the sheet shows under the values, in the folder of the MSI. Keep the sheet open while it installs.
 
 When the Indexer connects, the sheet shows **Atlas Indexer connected**. You find it in the Indexers list. Select **Done**.
 

@@ -2,7 +2,7 @@
 description: "Update the whole platform to a new version: say when it begins, follow each Control Plane, Indexer and Node, stop it, bring everything back, or update by hand on a computer."
 tags: [Platform, Infrastructure, Updates, Releases]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-27"
 ---
 
 # Update Nodes, Indexers and the Control Plane
@@ -20,6 +20,7 @@ The whole platform has one version. When a new one arrives, you say once when it
 | Update one computer before the others | [Update one of them now](#update-one-of-them-now) |
 | Update without internet | [Bring a version as a file](#bring-a-version-as-a-file) |
 | Know what happens meanwhile | [What happens during an update](#what-happens-during-an-update) |
+| Know what a new version does with what an earlier one saved | [What an earlier version saved](#what-an-earlier-version-saved) |
 | Know why a version is not offered any more | [When a version was withdrawn](#when-a-version-was-withdrawn) |
 | Update without the Console | [Update by hand](#update-by-hand) |
 
@@ -97,8 +98,9 @@ You cannot give a single computer another version than the platform has.
 A deployment without internet gets each version as one file with all packages.
 
 1. Open the tab **Versions** and select **Bring a version**.
-2. Choose the file. Its signature is checked before anything is kept.
-3. Begin with the version as described above.
+2. Under **Release file**, select **Choose a file** and choose the file on your computer, or drop it there. The sheet shows its name and its size.
+3. Select **Bring it**. The signature of the file is checked before anything is kept.
+4. Begin with the version as described above.
 
 ## What happens during an update
 
@@ -138,6 +140,16 @@ When a computer is off, the others go on without it. It is updated as soon as it
 While two buildings cannot reach each other, each side updates its own computers and does not wait for the other side. See [Two buildings](two-buildings.md).
 
 The Keystone Scanner has no service, so the Console cannot update it. Install its newer package on that computer, the way it was installed. See [Install the Keystone Scanner](/docs/keystone/scanning-fabric/install-the-scanner.md).
+
+### What an earlier version saved
+
+A new version reads what the version before it saved. Some of it has another form now. None of this stops the platform, and most of it needs nothing from you.
+
+| What was saved | What the new version does | What you do |
+| --- | --- | --- |
+| A Node Policy or an Indexer Policy with a setting that this version no longer has | The Nodes and Indexers get their settings without it. A save of the policy takes it out. | Nothing, until you publish the policy. Then save it once first. See [A policy from an earlier version](publish-a-node-policy.md#a-policy-from-an-earlier-version). |
+| The list of the Control Planes that an Indexer keeps, when the Indexer cannot read it | The Indexer asks the addresses of its settings and keeps the list that it gets there. Its log has the record `INDEXER-2013`, **The kept list of Control Planes cannot be read**. | Nothing. When the record repeats, see [An Indexer cannot read its list of Control Planes](../troubleshooting/troubleshoot-enrollment.md#an-indexer-cannot-read-its-list-of-control-planes). |
+| The file in which an Indexer keeps its finished searches | The Indexer adds what the earlier version did not make, when it opens the file. | Nothing. |
 
 ## When a version was withdrawn
 

@@ -2,7 +2,7 @@
 description: "Install an Indexer or a Node with its package yourself: with an MSI, a DEB, an RPM, a ZIP or a tar.gz, without questions, in an image, or with a deployment tool."
 tags: [Platform, Infrastructure, Installation, Deployment]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-27"
 ---
 
 # Install a component by hand
@@ -60,7 +60,17 @@ Setup never deletes this file. Delete it yourself when the host has joined.
 
 ## Install an MSI
 
-Open the MSI and follow it. The page **Connect to the Control Plane** asks for three values: the **Control Plane address**, the **Enrollment token** and, when the authority is private, the **Certificate authority file**. The Console shows them. When you leave the address and the token empty, the component is installed and joins later. See [Join later](#join-later).
+Open the MSI and follow it. The page **Connect to the Control Plane** asks for three values. The Console shows the first two.
+
+| On the page | What you do |
+| --- | --- |
+| The address of the Control Plane, the first field | Type or paste the address, such as `https://cp.example.com:8443`. Several addresses go into this one field, with commas between them. |
+| **Enrollment token** | Paste the token. The field does not show it. |
+| **Certificate authority file, only for a private one** | Select **Choose certificate file...** below the field and choose the file in the dialog of Windows. The field then shows its whole path. **Clear certificate file** empties it. You cannot type a path here. |
+
+The dialog shows files that end in `.pem`, `.crt` or `.cer` first. When you close it without a choice, the field stays as it was. For a file on a drive letter that leads to another computer, the window writes the name of that computer in place of the letter, because setup knows no drive letter of a person.
+
+When you leave the address and the token empty, the component is installed and joins later. See [Join later](#join-later). With only one of the two, **Next** opens a small window that says "Enter both the Control Plane address and the enrollment token, or neither." Select **OK**, then fill in the other one or empty both.
 
 To install it without questions, in PowerShell as Administrator:
 
@@ -69,6 +79,8 @@ To install it without questions, in PowerShell as Administrator:
 ```
 
 It prints 0 when it is done, or 3010 when it is done and Windows must restart. Every other number is a failure.
+
+An installation without questions shows no window, so it takes the certificate authority as a value: add `CAFILE=` with the full path of the file. See [Choose more values](#choose-more-values).
 
 ### When an MSI fails
 
@@ -156,7 +168,7 @@ Setup finds a value for everything that you leave out. The most useful ones:
 | The address where others reach an Indexer | `--public-address indexer-01.example.com` | `public_address = "indexer-01.example.com"` | `PUBLICADDRESS=indexer-01.example.com` |
 | Another port for an Indexer | `--listen 0.0.0.0:9444` | `listen = "0.0.0.0:9444"` | `LISTEN=0.0.0.0:9444` |
 
-Every value is in [Setup options](../reference/commands.md#setup-options). A path is always the full path. With a space in it, an MSI needs quotation marks: `CAFILE="C:\My Files\authority.pem"`. The MSI reads the file as the system, so it must be on a drive of this computer: Windows Installer does not see a mapped drive of a person. To change a value later, see [Change an installed component](change-an-installation.md).
+Every value is in [Setup options](../reference/commands.md#setup-options). A path is always the full path. With a space in it, an MSI needs quotation marks: `CAFILE="C:\My Files\authority.pem"`. The MSI reads the file as the system, so a path that you give as a value must be on a drive of this computer: Windows Installer does not see a mapped drive of a person. In the windows of the MSI you choose the file with **Choose certificate file...** and give no path. To change a value later, see [Change an installed component](change-an-installation.md).
 
 When you copy a settings file into `<home>/etc` before the first start, for example from another host, your file counts. Setup writes only new addresses and certificates into it, and names every other value that does not count.
 

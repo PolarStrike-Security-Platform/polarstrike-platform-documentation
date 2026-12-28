@@ -2,7 +2,7 @@
 description: "Change what you chose at the installation of a component: the address of the Control Plane, its certificate authority, the certificate of the Console, the account of the service, the firewall, the name and the ports, or join a component again."
 tags: [Platform, Infrastructure, Installation, Configuration]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Change an installed component
@@ -75,6 +75,8 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup install --control
 Always give the whole list, also when you add or remove only one address. `--machine-url` takes several in the same way.
 
 You rarely need this for a host that has joined. The join command names every Control Plane that was running, and a joined Node or Indexer learns the others from them. But a host that was off for more than 7 days asks only the addresses in its settings. So name all of them when a Control Plane is gone for good, or when hosts joined before you added the second one and are often off.
+
+An Indexer keeps the list that it learned in a file. When it cannot read this file, it also asks only the addresses in its settings, keeps the list that it gets there, and writes the record `INDEXER-2013`. See [An Indexer cannot read its list of Control Planes](../troubleshooting/troubleshoot-enrollment.md#an-indexer-cannot-read-its-list-of-control-planes).
 
 In the settings file, the first address stands in `url` and `mtls_url` under `[control_plane]`, and the others in the lists `other_urls` and `other_mtls_urls`. In Kubernetes, the chart `atlas-collector` takes the others in `controlPlane.otherUrls` and `controlPlane.otherMtlsUrls`.
 

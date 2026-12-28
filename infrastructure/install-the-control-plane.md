@@ -2,7 +2,7 @@
 description: "Install the Control Plane on Windows or Linux with an MSI, a ZIP, a DEB, an RPM or a tar.gz, open the Console with the setup code, and use your own name, ports, certificate or PostgreSQL when you want to."
 tags: [Platform, Infrastructure, Installation, Control Plane]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Install the Control Plane
@@ -89,7 +89,7 @@ Some ways of installing ask for the most important values, and every question ca
 | You use | It asks for |
 | --- | --- |
 | The ZIP or the tar.gz, in a terminal | The name of the platform and the folder for the backup. Then it shows the recovery code |
-| The MSI with its windows | The name of the platform and the folder for the backup |
+| The MSI with its windows | The name of the platform and the folder for the backup, on the page **Name and backup of the platform**. You type the name, and you choose the folder with **Choose backup folder...**. See [Choose the place for the backup](#choose-the-place-for-the-backup) |
 | A DEB, an RPM, or an MSI with `/qn` | Nothing. Give the values as under [Choose your own settings](#choose-your-own-settings) |
 
 The first start takes a few minutes, because the Control Plane makes its keys and its database. The installation ends when the Control Plane is ready.
@@ -222,6 +222,8 @@ The daily backup holds the database and the keys of the platform, never its logs
 Two partitions of one disk look like two disks to setup, and they fail together. So take another disk, best in another computer.
 
 The account that writes there is the one of the service `polarstrike-control-plane`. On another computer with Windows, this is the account of the host, such as `EXAMPLE\HOST1$`. Name such a folder with its full path, `\\server\backup`, because a service knows no drive letter of a person. On Linux, mount the folder for the start of the host.
+
+In the windows of the MSI you do not type the folder. Under **Folder for the daily backup of the database and the keys**, select **Choose backup folder...** and choose it in the dialog of Windows. The field then shows the whole path, and **Clear backup folder** empties it. When you close the dialog without a choice, the field stays as it was. For a folder on a drive letter that leads to another computer, the window writes the name of that computer in place of the letter. An installation without questions still takes the folder as a value, `BACKUPDIR=\\server\backup`.
 
 On a terminal, setup shows the recovery code once: eight groups of four letters and digits. It does so without a folder for the backup too, because changing all keys of the platform after a theft needs the same code. Write it down and keep it in a safe place, not on this host. To show that you have it, type its last four characters. Nobody can show it again, and without it a backup cannot be opened.
 

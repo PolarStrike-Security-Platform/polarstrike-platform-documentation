@@ -2,7 +2,7 @@
 description: "Create a Node Policy with the roles a host runs, set each role's settings, and publish it to its Nodes at once or in staged batches."
 tags: [Platform, Infrastructure, Node Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Create and publish a Node Policy
@@ -17,6 +17,7 @@ A Node Policy is everything a Node runs: its roles and the settings of each role
 | Send a change to the Nodes | [Publish to Nodes](#publish-to-nodes) |
 | Send it to a few Nodes at a time | [Publish in staged batches](#publish-in-staged-batches) |
 | Go back to an earlier revision | [Restore an earlier revision](#restore-an-earlier-revision) |
+| Publish a policy that an earlier version of the platform saved | [A policy from an earlier version](#a-policy-from-an-earlier-version) |
 | Take a policy out of use | [Switch a policy off](#switch-a-policy-off) |
 
 ## Find a Node Policy
@@ -108,6 +109,27 @@ After each batch, check the reports, enter the reason and select **Advance one b
 
 Select **Revision history**, choose a revision, select **Review restoration**, then **Restore reviewed draft**. The old revision becomes a new draft. Publish it to send it to the Nodes.
 
+## A policy from an earlier version
+
+A Node Policy that an earlier version of the platform saved can hold a setting that this version no longer has. The same is true for a setting that only a newer version knows.
+
+| What you do | What happens |
+| --- | --- |
+| Nothing | The Nodes get their settings as before. The Control Plane leaves the setting out when it sends them. |
+| Save the policy | The save takes the setting out. Everything else stays as it was. |
+| Publish a saved draft that still holds the setting | The review refuses it and asks you to open the policy and save it again. |
+| Add a setting that no technology here knows | The save refuses it and names it, as before. |
+
+To publish such a policy:
+
+1. Open the policy. A notice above the buttons names the settings that this version no longer has. A name with dots is a setting inside another one.
+2. Select **Save draft**. While the notice shows, you can save without changing anything else. The save takes the named settings out, and the notice goes away.
+3. Select **Publish to** and go on as in [Publish to Nodes](#publish-to-nodes).
+
+A policy without such a setting shows no notice, and **Save draft** can be selected only after a change.
+
+An earlier revision that you restore from **Revision history** is saved without such a setting. A policy that comes back from a [backup](backup.md#bring-one-thing-back) is accepted with it. Save it once before you publish it.
+
 ## Switch a policy off
 
 Open an active policy, select **More actions**, then **Switch off**, and confirm. Its Nodes follow the general policy again. The policy stays in the list as **Inactive**, and publishing it again puts it back in use.
@@ -130,6 +152,8 @@ Open an active policy, select **More actions**, then **Switch off**, and confirm
 | A role cannot change on an active policy | The roles of a policy in use cannot change in place. | Create a new policy with the roles you need and assign it to the Nodes. |
 | The sections of a technology are read-only | The License keeps that technology read-only. | See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
 | A target never reports the new revision | The Node is offline, or could not apply a part of the policy. | Open the Node's **Policy** section. See [Manage a Node](manage-a-node.md). |
+| "These settings of the Node Policy are not known here, or their values are not valid", the names of the settings, and "Open the policy and save it again. That takes out what another version saved, and names what has to be corrected." | You publish a saved draft that holds a setting of another version of the platform. | Open the policy, select **Save draft**, then publish. See [A policy from an earlier version](#a-policy-from-an-earlier-version). |
+| The same first sentence and the names, and "Correct or remove them." when you save | You added a setting that no technology on this Control Plane knows, or one of the named settings has a value that is not valid. | Correct the settings that the message names, or remove them. |
 
 ## Next steps
 

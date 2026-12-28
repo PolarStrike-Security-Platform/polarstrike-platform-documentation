@@ -2,7 +2,7 @@
 description: "Find a Node, read its health and whether it runs its Node Policy, change its policy or roles, run commands, and disable, revoke or remove it."
 tags: [Platform, Infrastructure, Nodes]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-27"
 ---
 
 # Manage a Node
@@ -138,6 +138,7 @@ No action uninstalls the software from the host. See [Remove software from a hos
 | **Node health** banner with nodes offline | Their heartbeat stopped. | Check that the host runs and reaches the Control Plane on port 8453. Open the Node for its last report, and **Commands on the host** for its status and its log. See [Repair or recover an installation](repair-or-recover-an-installation.md). |
 | **Policy application** reads **Degraded** | A part of the policy could not be applied on the Node. | Open the Node's **Policy** section for the part that failed and the reason. Fix the policy and publish it again. |
 | **On the node** reads "Could not apply version …" | The Node refused the configuration. It keeps running the last version that worked, shown under **Runs instead**. | Read the **Error** row, correct the policy, and publish it again. |
+| The log of the Control Plane has the record `CP-3045` for a request of this Node | The Control Plane refused the request as not valid. The Node does not get what it asked for and tries again. Until then it works with what it has. A setting that an earlier version saved in its Node Policy is no reason for this. | Read the sentence in the record and correct what it names. When the versions differ, update the older side. See [When the Control Plane refuses a request](../troubleshooting/troubleshoot-enrollment.md#when-the-control-plane-refuses-a-request). |
 | The page shows **Set aside** | The Node ended again and again with this work. | See [Start work again that a Node set aside](#start-work-again-that-a-node-set-aside). |
 | A certificate badge in **Health** | The Node's identity certificate expired or is overdue for renewal. | Rotate its identity in **Operations**. If it expired, [join the Node again](change-an-installation.md#join-again). |
 | **Revoke and remove** is refused | The Node has commands or updates that have not finished. | Follow them in **Operations** until they finish, then try again. |

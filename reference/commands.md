@@ -2,7 +2,7 @@
 description: "Every command, option, answer and exit code of the programs of the Control Plane, the Indexers, the Node, the installer and the Keystone Scanner, with examples for Linux and Windows."
 tags: [Platform, Reference, Commands, Installation]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-27"
 ---
 
 # Commands and exit codes
@@ -381,7 +381,7 @@ The same value has three names: an option for `polarstrike-setup`, an entry in t
 | `--no-firewall` | Not needed | `FIREWALL=0` | Makes no rule in the firewall of Windows, now and at every update, and takes away the one that setup made |
 | `--firewall` | Not needed | `FIREWALL=1` | Lets setup make its rule again |
 | `--prepare` | `prepare = true` | `PREPARE=1` | Puts the program in place without settings, keys and a running service, for example in an image |
-| `--allow-older` | Ask the package manager | `ALLOWOLDER=1` | Allows an older version |
+| `--allow-older` | Not in the answer file. Write the version into `/etc/polarstrike/<component>.allow-older`, see [Go back to an older version](../infrastructure/repair-or-recover-an-installation.md#go-back-to-an-older-version) | `ALLOWOLDER=1` | Allows an older version |
 | `--again` | Not possible | Not needed | Tries a version again that did not start before. An MSI that you start again does this by itself |
 | `--uninstall-token-file` | `uninstall_token_file` | `UNINSTALLTOKENFILE` | File with the uninstall token, for `uninstall` |
 | `--uninstall-token-stdin` | Not possible | Not possible | The uninstall token itself, for `uninstall` |

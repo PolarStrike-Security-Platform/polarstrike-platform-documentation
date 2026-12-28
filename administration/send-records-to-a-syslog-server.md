@@ -2,7 +2,7 @@
 description: "Send a copy of the platform's own records, such as the audit trail, alerts and logs, to your SIEM or another syslog server, over UDP, TCP or TLS."
 tags: [Platform, Administration, Syslog]
 publishedAt: "2026-12-15"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Send records to a syslog server
@@ -20,7 +20,7 @@ The platform keeps records about itself in an Index: what people did, and how ev
 ## Before you begin
 
 - The address and the port of the server, and whether it takes UDP, TCP or TLS.
-- For TLS with your own certificate authority: its certificate as PEM text.
+- For TLS with your own certificate authority: its certificate as PEM text, in a file or ready to paste.
 - Control Planes, Nodes and Indexers send their records themselves, so each of them must reach the server.
 
 ## Choose the scope
@@ -57,7 +57,7 @@ Each kind has its own lowest severity. **Every record** sends all of them, **Med
 4. Check the **Port**: 6514 is usual for TLS, 514 for TCP and UDP.
 5. Choose the **Format** your server reads. See [Read the records on the server](#read-the-records-on-the-server).
 6. For TCP and TLS, choose what stands **Between records**. **A new line** suits most servers. **The length in front** is the octet counting of RFC 6587.
-7. For TLS, keep **Check the certificate of the server** on. When your own authority signed the certificate, paste the certificate of that authority.
+7. For TLS, keep **Check the certificate of the server** on. When your own authority signed the certificate, give the certificate of that authority under **Certificate of the authority (PEM), when this machine does not know it**. Paste it, or select **Choose a file** below the field to read it from its file.
 8. Under **Records**, choose the kinds and the lowest severity of each.
 9. Select **Send a test event**, then **Add server**.
 
@@ -135,7 +135,7 @@ Select the row of the server, then **Turn off** or **Delete**. Records that wait
 | You see | Why | What to do |
 | --- | --- | --- |
 | The server closed the connection right after the event | It expects another format or another separation of records. | Change **Format** or **Between records**. |
-| The certificate is not trusted | Your own authority signed it. | Paste the certificate of the authority. |
+| The certificate is not trusted | Your own authority signed it. | Paste the certificate of the authority, or choose its file. |
 | "is an address that nothing is sent to" | It is a link-local, multicast or other special address, or the address where a cloud gives a computer its credentials. A tenant's server cannot be the machine of the Control Plane either. | Use the address of the server in your network. |
 | The test works, but the records of a Node are missing | That Node cannot reach the server, or its policy leaves it out. | Check the log of the Node and its policy. |
 

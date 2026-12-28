@@ -2,7 +2,7 @@
 description: "Publish the signed Node and Indexer packages that Add Node and Add Indexer hand out, see which Control Plane instances hold a copy, and withdraw a release you no longer want served."
 tags: [Platform, Infrastructure, Releases]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Publish installer artifacts
@@ -45,6 +45,8 @@ The menu of a Control Plane package also holds **Install on a new host**, which 
 4. **Component**: the component name written in the manifest. See the table below. Enter the **Version** the package carries beside it.
 5. **Format**: the package format. Check **OS**, **Arch** and **Channel** too, and add **Notes (optional)** if you want.
 6. **Publish release**: uploads the package. The Control Plane checks the signature against the manifest before it serves the package. If the connection breaks for longer than two minutes, publish the same file again: only the missing part is sent.
+
+Each of the three files has **Choose a file**, which opens the file dialog of your browser. You can also drop the file on its field. The field then shows the name and the size of the file, and the button beside them takes it away again. A file of the wrong kind or size is not taken, and a sentence under the field says why.
 
 | Package | Component | Who gets it |
 | --- | --- | --- |

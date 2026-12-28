@@ -2,7 +2,7 @@
 description: "Create an Indexer Policy, set storage, tiers and query limits, publish it, and apply it through Indexer groups."
 tags: [Platform, Infrastructure, Indexers, Indexer Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Publish an Indexer Policy
@@ -14,6 +14,7 @@ An Indexer Policy is the whole configuration of the Indexers that run it: storag
 | See every Indexer Policy | [Find an Indexer Policy](#find-an-indexer-policy) |
 | Start a new policy | [Create the policy](#create-the-policy) |
 | Change what a policy sets, and publish it | [Edit, save and publish](#edit-save-and-publish) |
+| Publish a policy that an earlier version of the platform saved | [A policy from an earlier version](#a-policy-from-an-earlier-version) |
 | Apply one policy to many Indexers | [Apply it through a group](#apply-it-through-a-group) |
 
 ## Find an Indexer Policy
@@ -89,6 +90,29 @@ icacls D:\Cold /inheritance:r /grant 'NT SERVICE\polarstrike-atlas-indexer:(OI)(
 
 For a Forecast Indexer, use `polarstrike-forecast-indexer`. Use a new, empty folder: the command for Windows takes the rights of everybody else away.
 
+You type these paths. They are folders on the host of the Indexer, not on your computer, so the Console offers no file dialog for them.
+
+## A policy from an earlier version
+
+An Indexer Policy that an earlier version of the platform saved can hold a setting that this version no longer has.
+
+| What you do | What happens |
+| --- | --- |
+| Nothing | The Indexers get their settings as before. The Control Plane does not read the setting when it sends them. |
+| Save the policy | The save takes the setting out. Everything else stays as it was. |
+| Publish a saved draft that still holds the setting | The review refuses it and asks you to open the policy and save it again. |
+| Add a setting that this version does not know | The save refuses it and names it, as before. |
+
+To publish such a policy:
+
+1. Open the policy. A notice above **Policy controls** names the settings that this version no longer has.
+2. Select **Save draft**. While the notice shows, you can save without changing anything else. The save takes the named settings out, and the notice goes away.
+3. Select **Publish to** and confirm the review.
+
+A policy without such a setting shows no notice, and **Save draft** can be selected only after a change.
+
+An earlier revision that you restore from **Revision history** is saved without such a setting. A policy that comes back from a [backup](backup.md#bring-one-thing-back) is accepted with it. Save it once before you publish it.
+
 ## Apply it through a group
 
 <figure><picture><source srcset="../.gitbook/assets/platform-ops-indexer-groups-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-indexer-groups.webp" alt="The Indexer Groups tab listing the Indexer groups with their technology, default Indexer Policy, priority and members"></picture><figcaption><p>Indexer Groups</p></figcaption></figure>
@@ -119,6 +143,9 @@ When an Indexer belongs to several groups, the group with the higher priority de
 | A setting did not change on the Indexer | It takes effect at the next restart. | Restart the Indexer, or wait for its planned restart. |
 | An Indexer cannot write to a folder of the policy | Its account has no right there, or the folder does not exist on that host. | [Make the folder and give the right](#folders-for-cold-data-and-snapshots). |
 | A target never reports the new revision | The Indexer is offline or could not apply the policy. | Open the Indexer's **Policy** section. |
+| "These settings are not known", the names of the settings, and "Open the policy and save it again. That takes out what another version saved." | You publish a saved draft that holds a setting of another version of the platform. | Open the policy, select **Save draft**, then publish. See [A policy from an earlier version](#a-policy-from-an-earlier-version). |
+| "These settings are not known" and the names of the settings, when you save | You added a setting that this version does not know. | Correct the names, or remove the settings. |
+| "These settings have a value that would be stored differently" and the names of the settings | The value of a named setting is not one that this version keeps as it is. | Correct the values that the message names. |
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 description: "Activate or renew the License of a deployment with a request file and a response file from PolarStrike Cloud, read what it grants, and move it to another host."
 tags: [Platform, Administration, Licensing]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Import a License
@@ -64,7 +64,7 @@ The request file is signed by this installation and holds no secret. In PolarStr
 ## Import the response file
 
 1. Select **Import response**, in **More actions** or under **Pending request**.
-2. Select **Choose response file** and choose the file from Cloud. The sheet verifies its signatures and compares it with this installation.
+2. Under **Response file**, select **Choose a file** and choose the file from Cloud, or drop it there. The sheet shows the name of the file, verifies its signatures and compares it with this installation.
 3. Read **What this response changes**: the License, the signing keys and the revocation list it brings.
 4. Select **Apply**.
 

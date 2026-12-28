@@ -2,7 +2,7 @@
 description: "Enroll a host as a Node: choose its Node Policy and package in Add Node, run the join command on the host, and wait until the Node connects."
 tags: [Platform, Infrastructure, Nodes, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Enroll a Node
@@ -53,7 +53,9 @@ When no Node package is published, the sheet shows **No Node package is publishe
 
 When the download stops halfway, run the same command again: it goes on where it stopped. On a host whose Node has already joined, the command changes nothing and does not use the token. To join such a host again, for example after its access was revoked, see [Join again](change-an-installation.md#join-again). On a host where the Node is installed but has not joined, it only enrolls the Node.
 
-For the MSI installer, open the downloaded MSI on the host and copy the values that the sheet lists into the page **Connect to the Control Plane**: the **Control Plane address** and the **Enrollment token**. When the Control Plane has a private certificate authority, download its file from the sheet, save it on the host and name it under **Certificate authority file**. Or run the command that the sheet shows under the values, in the folder of the MSI: it brings everything itself. Keep the sheet open while it installs.
+For the MSI installer, open the downloaded MSI on the host and copy the values that the sheet lists into the page **Connect to the Control Plane**: the **Control Plane address** and the **Enrollment token**. When the Control Plane has a private certificate authority, download its file from the sheet and save it on the host. Then select **Choose certificate file...** under **Certificate authority file, only for a private one** and choose the file in the dialog of Windows. The field shows the path of the chosen file, and you type no path. With only the address or only the token, **Next** opens a small window that says why it does not go on. See [Install an MSI](install-by-hand.md#install-an-msi).
+
+Or run the command that the sheet shows under the values, in the folder of the MSI: it brings everything itself. Keep the sheet open while it installs.
 
 When the Control Plane has its own address for Nodes and Indexers, the sheet shows only the command, because the window of the MSI does not ask for this address.
 

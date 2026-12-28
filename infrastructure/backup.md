@@ -2,7 +2,7 @@
 description: "Save the Control Plane every night in one sealed file, keep the recovery code, bring one deleted thing back, and bring everything back on a new computer."
 tags: [Platform, Infrastructure, Backup, Recovery]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-25"
+updatedAt: "2026-12-27"
 ---
 
 # The backup of the Control Plane
@@ -69,6 +69,7 @@ The key reaches only this file, and the file is sealed. The Control Plane that m
 
 ### A folder on Windows and on Linux
 
+- You type the folder under **Path**. It is a folder of the host of the Control Plane or of another computer, not of your own computer, so the Console has no dialog to choose it.
 - The account of the Control Plane has to be able to make files there. On another computer with Windows, this is the account of the host, such as `EXAMPLE\HOST1$`. The page names the account when the right is missing.
 - Name a folder on another computer with its full path, `\\server\backup`. A service knows no drive letter of a person.
 - On Linux, take no folder below `/home`, `/root`, `/run/user`, `/usr`, `/etc`, `/boot`, `/tmp` or `/var/tmp`. The service cannot write there. Mount the folder when the host starts.
@@ -137,7 +138,7 @@ Everything that belongs to a thing comes with it: a case with its comments, task
 
 | It comes back | Afterwards |
 | --- | --- |
-| A policy | It is a draft. Look at it, then publish it on its page. It is signed and sent like every other new version, and what works today goes on until then |
+| A policy | It is a draft. Look at it, then publish it on its page. It is signed and sent like every other new version, and what works today goes on until then. A Node Policy or an Indexer Policy with a setting that this version no longer has comes back too. Save it once before you publish it. See [A policy from an earlier version](publish-a-node-policy.md#a-policy-from-an-earlier-version) |
 | What runs or sends by itself, such as a Detection Rule, a playbook, a report schedule or a webhook | It is switched off, until you have looked at it. When one that is still there has to be switched off before it gets its old values, the sheet says so |
 | A user or a sign-in provider | It is switched off. The sheet names the roles and groups of a user, and you give each one again that is still right |
 | A role | Nobody has it. You can bring back only a role that can do no more than you can |
@@ -162,7 +163,7 @@ A tenant comes back piece by piece, and nobody can sign in there before it is wh
 
 - **A night in the list**: select **Bring something back** in its row.
 - **A moment of today**: with a Normal or a Low replica, select **Open a moment**. A Normal replica can show each moment of the last hour, a Low one of the last day. This is the fastest way after a mistake, and the replica goes on when you close it.
-- **An older file**: bring it from its place to your computer, then select **Open a file**. It must be a backup of this platform.
+- **An older file**: bring it from its place to your computer, then select **Open a file**. Under **Backup file**, select **Choose a file** and choose it, or drop it there. Then select **Open**. It must be a backup of this platform.
 
 An opened backup is closed after an hour in which nobody used it. **Close the backup** ends it before.
 

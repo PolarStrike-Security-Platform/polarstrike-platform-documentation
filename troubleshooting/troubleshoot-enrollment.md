@@ -2,7 +2,7 @@
 description: "Find the cause when a Node or an Indexer does not enroll, does not connect, or reports degraded health after enrollment."
 tags: [Platform, Troubleshooting, Enrollment, Nodes, Indexers]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Troubleshoot enrollment
@@ -16,6 +16,7 @@ Find the state or message the Add Node or Add Indexer sheet shows, or the sympto
 | Recover an enrollment that stopped | [Enrollment needs attention](#enrollment-needs-attention) |
 | Understand what the host itself says | [On the host](#on-the-host) |
 | Fix a Node that enrolled but is not healthy | [After enrollment](#after-enrollment) |
+| Read why the Control Plane refused a Node or an Indexer that has joined | [When the Control Plane refuses a request](#when-the-control-plane-refuses-a-request) |
 
 ## Before the sheet creates a token
 
@@ -79,7 +80,8 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup status
 | This Node still waits for the answer to an enrollment with another token | An earlier run reached the Control Plane, but its answer never came back. The Control Plane may already have issued an identity, so the host keeps that attempt. | Run the earlier command again. It finishes the enrollment. |
 | The Control Plane already accepted this Node | The answer came, but the enrollment did not end. | Run the same command again. It finishes. |
 | The license does not allow this Node | The License does not cover a role of its Node Policy. | Extend the License or take the role out of the policy, then run the same command again with the same token. |
-| The certificate is not trusted | The Control Plane has a private authority, and an installation by hand did not name its file. | Name the file with `--ca-file`, with `CAFILE` for an MSI, or with `ca_file` in the answer file. The join command brings it by itself. |
+| The certificate is not trusted | The Control Plane has a private authority, and an installation by hand did not name its file. | Name the file with `--ca-file`, with `CAFILE` for an MSI without questions, or with `ca_file` in the answer file. In the windows of the MSI, select **Choose certificate file...** on the page **Connect to the Control Plane** and choose it. The join command brings it by itself. |
+| A small window of the MSI says "Enter both the Control Plane address and the enrollment token, or neither." | On the page **Connect to the Control Plane**, only the address or only the token is filled in. **Next** does not go on with one of the two. | Select **OK**. Then enter both values, or empty both to install now and join later. |
 | The certificate is not valid at this moment | The clock of the host or of the Control Plane is wrong. | Set the date and the time on both, then run the command again. |
 | The Control Plane cannot be reached | A firewall or a proxy is in between, or the name of the Control Plane is not known on the host. With several Control Planes, none of them answered, and the host gives the reason for each. | Open ports 8443 and 8453 from the host to every Control Plane, and check the names. |
 | The address of the Indexer is local | The Indexer would tell the others an address that only its own host can reach. | Give the address that Nodes and the Control Plane use, with `--public-address`, with `PUBLICADDRESS` for an MSI, or with `public_address` in the answer file. |
@@ -101,6 +103,30 @@ When a component is installed but has not joined, its service is off. Enroll it 
 | **Policy application** reads **Awaiting policy** | The Node has not loaded every part of its policy yet. | Select **Reload config** in the Node's **Operations** section. |
 | A **Node health** banner above the list | Nodes are offline, degraded, of unknown health, drifted, or have certificate problems. | Sort the list by **Health** to find them, then open each one. |
 | The Node's identity is revoked | Its access was revoked. | [Join the host again](../infrastructure/change-an-installation.md#join-again) with a new token. |
+
+## When the Control Plane refuses a request
+
+A Node or an Indexer that has joined keeps asking the Control Plane, for example for its settings. When the Control Plane refuses a request as not valid, the component does not get what it asked for and tries again. Until then it works with what it has.
+
+The reason is written down in two places:
+
+- **On the Control Plane**: the record `CP-3045`, **A request of a Node, an Indexer or another Control Plane was refused as not valid**. The sentence in the record gives the reason.
+- **On an Indexer**: its log has the refusal with the sentence that the Control Plane wrote, and not its status alone.
+
+| The sentence names | What to do |
+| --- | --- |
+| Another version on one of the two sides | Update the older side. See [Update Nodes, Indexers and the Control Plane](../infrastructure/update-software.md). |
+| Something that is saved on the Control Plane for the component and cannot be used | Correct what the sentence names. |
+
+A setting of an earlier version in a saved Node Policy or Indexer Policy is no such reason. The Control Plane leaves it out when it sends the settings. See [A policy from an earlier version](../infrastructure/publish-a-node-policy.md#a-policy-from-an-earlier-version).
+
+To search for a record by its code, see [Find a code](../reference/platform-records.md#find-a-code).
+
+### An Indexer cannot read its list of Control Planes
+
+An Indexer keeps the list of the Control Planes in a file on its disk. When it cannot read the file, it writes the record `INDEXER-2013`, **The kept list of Control Planes cannot be read**. The file is damaged, another version wrote it, or the disk does not give it. The Indexer then asks the addresses of its settings and keeps the list that it gets there, so it stays connected.
+
+You have nothing to do. When the record repeats, delete the file `control-planes.json` in the folder `<home>/var/lib/identity` on the host of the Indexer. The Indexer fetches the list again.
 
 ## Next steps
 

@@ -2,7 +2,7 @@
 description: "Find an Indexer, read its health, place Indexes on it, change its policy, drain or resume ingestion, and decommission it."
 tags: [Platform, Infrastructure, Indexers]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2026-12-27"
 ---
 
 # Manage an Indexer
@@ -142,7 +142,10 @@ Decommissioning does not stop the service or erase the data on the host. Remove 
 | **Decommission** cannot be selected | Its identity is not revoked, or its Indexes, commands or rollouts are not settled. The tooltip says which. | Settle them, then try again. |
 | "The indexer has not reported that it can drain and resume." | The Indexer runs a version without drain and resume. | Update the Indexer. |
 | **Heartbeat** reads **Not current** | The service stopped, or the Indexer cannot reach the Control Plane on port 8453. | Open **Commands on the host** for the status and the log. See [Repair or recover an installation](repair-or-recover-an-installation.md). |
-| The certificate of the Indexer has expired | The host was off for too long to renew it. | Run `recover-identity` on the host and choose its file under **Identity renewal**. See [Renew an expired certificate](../reference/commands.md#renew-an-expired-certificate). |
+| The log of the Indexer says that the Control Plane refused a request | The Control Plane did not accept what the Indexer asked for. The log of the Indexer has the sentence that the Control Plane wrote. The Control Plane writes the record `CP-3045` with the reason. | Correct what the sentence names. See [When the Control Plane refuses a request](../troubleshooting/troubleshoot-enrollment.md#when-the-control-plane-refuses-a-request). |
+| The record `INDEXER-2013`, **The kept list of Control Planes cannot be read** | The Indexer keeps the list of the Control Planes in a file. The file is damaged, another version wrote it, or the disk does not give it. The Indexer then asks the addresses of its settings and keeps the list that it gets there. | Nothing. When the record repeats, delete the file `control-planes.json` in the folder `<home>/var/lib/identity` on the host. The Indexer fetches the list again. |
+| The record `INDEXER-4023`, **Old data is deleted a little later** | A search or a writer still uses data whose days are over. The data takes room until then. The Indexer tries again after one, five and fifteen minutes. | Nothing. When it goes on for hours, look at the open searches. |
+| The certificate of the Indexer has expired | The host was off for too long to renew it. | Run `recover-identity` on the host. Under **Identity renewal**, go to **Public recovery request**, select **Choose a file** and choose the file that the command wrote, or drop it there. See [Renew an expired certificate](../reference/commands.md#renew-an-expired-certificate). |
 | "Switch to this Indexer's tenant to change its storage key." | You opened the Indexer from another tenant. | Switch to its tenant, then rotate the key. |
 
 ## Next steps
