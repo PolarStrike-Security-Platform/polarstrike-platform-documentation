@@ -32,9 +32,9 @@ The Control Plane, Nodes, Indexers and every technology of the platform write ab
 
 | Field | What it holds |
 | --- | --- |
-| `@timestamp` | When it happened, in UTC. |
-| `severity` | `info`, `low`, `medium`, `high` or `critical`. See [Severities](#severities). In a search it is `_severity`. |
-| `message` | What happened, in one short sentence. It is the same for every record with this code. In a search it is `_message`. |
+| `@timestamp` | When it happened, in UTC. In a search it is `_time`. |
+| `severity` | `info`, `low`, `medium`, `high` or `critical`. See [Severities](#severities). |
+| `message` | What happened, in one short sentence. It is the same for every record with this code. |
 | `event.code` | The code. Use it in filters and rules. |
 | `event.action` | The name of the event, for example `mail.inbox_failed`. |
 | `event.kind` | `log`, `audit`, `security`, `alert` or `metric`. |
@@ -108,18 +108,18 @@ Without the Console, look the code up here:
 | What components report about themselves | `internal` | 14 days |
 | Measurements | `metrics` | 30 days, every value as it was measured |
 | What people did, changed or were refused | `audit` | 1 year |
-| Who searched which data | `audit`, with the `data_stream` `polarstrike.indexer.access` | 1 year |
+| Who searched which data | `audit`, with `_labels.data_stream = "polarstrike.indexer.access"` | 1 year |
 
 What an application finds or decides, alerts and their history included, is kept in no Index. The application shows it, and **Telemetry** can send a copy to your syslog servers. The decisions of a Frontier gateway about its traffic are the exception: the Node writes them, like the traffic log of a firewall, to the Index that its Node Policy names in **Default Index**.
 
-Every record of a search carries the words of its code by itself. After `stats`, the counted rows are new rows, so add the words again with `lookup`.
+Atlas shows the words of a code beside each record. To use them in a search, add them with `lookup`.
 
 What went wrong in the chosen time, the most frequent first, with what to do:
 
 {% code title="Platform Logs Data View | warnings by code, with what to do" %}
 ```strikeql
-_index = "internal" AND _severity IN ("medium", "high", "critical")
-| stats count BY event.code, _message
+_index = "internal" AND severity IN ("medium", "high", "critical")
+| stats count BY event.code, message
 | lookup platform_events event.code OUTPUT event_meaning, event_what_to_do
 | sort -count
 ```

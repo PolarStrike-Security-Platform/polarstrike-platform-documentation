@@ -148,6 +148,10 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-6011` | Identity of an Indexer renewed (`indexer.identity.renewal`) | Low | It gets a new key and certificate. The record holds how far it is. |
 | `ATLAS-6012` | Storage key of an Indexer replaced (`indexer.storage_key.rotate`) | Medium | New data is encrypted with the new key. |
 | `ATLAS-6013` | Password of a source replaced (`source_http_push_credential.rotate`) | Medium | Whoever sends records needs the new one. |
+| `ATLAS-6201` | Data was searched (`data.searched`) | Info | The record names who searched, in which Indexes and with which search. |
+| `ATLAS-6202` | Data was exported (`data.exported`) | Low | Records left the platform as a file. The record names who took them and how many. |
+| `ATLAS-6203` | A search was refused (`data.search_refused`) | Medium | Somebody asked for data they may not read. |
+| `ATLAS-6204` | The platform searched for its own work (`data.platform_searches`) | Info | Detection rules, schedules and checks read data without a person. They are counted, not listed. |
 
 ## Work
 

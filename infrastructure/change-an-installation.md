@@ -218,7 +218,7 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup enroll --control-
 
 The component works with its old identity until the Control Plane has given the new one. A refused token or a lost network changes nothing. An Indexer keeps its data. The Console then shows a new Node or Indexer: remove the old one from the list.
 
-Telemetry that still waits on a Node is not lost. In the same tenant it is sent under the new identity, with its old time, and `_ps_evidence.previous_node_id` names the old Node. When the Node goes to another tenant, the Telemetry of the old tenant stays on the Node for 30 days and is never sent to the new one. It is sent when the Node joins the old tenant again in this time.
+Telemetry that still waits on a Node is not lost. In the same tenant it is sent under the new identity, with its old time, and `_labels.node_id` still names the old Node. When the Node goes to another tenant, the Telemetry of the old tenant stays on the Node for 30 days and is never sent to the new one. It is sent when the Node joins the old tenant again in this time.
 
 ### Nodes in Kubernetes
 

@@ -26,13 +26,6 @@ Each component writes two kinds of records. `event.action` tells them apart:
 
 A `*` in a name stands for one name of your installation, such as a disk or a detection model.
 
-## Access
-
-| Field | What it is | Measured | Unit |
-| --- | --- | --- | --- |
-| `access.lost` | Reads missing in that record because too many waited | Amount | Number |
-| `access.recorded` | Reads noted in the record of who searched which data | Amount | Number |
-
 ## Collector
 
 | Field | What it is | Measured | Unit |
@@ -54,11 +47,10 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `collector.inputs.issues.*.observed_at_unix` | When the failure was last seen | Value now | Time, in seconds since 1970 |
 | `collector.inputs.kind` | Way the source is read | State | Text |
 | `collector.inputs.last_checkpoint_success_unix` | When its position was last saved | Value now | Time, in seconds since 1970 |
-| `collector.inputs.last_custody_success_unix` | When its records were last taken over for delivery | Value now | Time, in seconds since 1970 |
+| `collector.inputs.last_custody_success_unix` | When the Node last took records of it to send them | Value now | Time, in seconds since 1970 |
 | `collector.inputs.last_gap.message` | Newest gap in what was collected, and why | State | Text |
 | `collector.inputs.last_gap.observed_at_unix` | When that gap was found | Value now | Time, in seconds since 1970 |
 | `collector.inputs.last_read_success_unix` | When it was last read without a failure | Value now | Time, in seconds since 1970 |
-| `collector.inputs.last_reconciliation_success_unix` | When its position was last compared with what was delivered | Value now | Time, in seconds since 1970 |
 | `collector.inputs.last_unix` | When its newest record was read | Value now | Time, in seconds since 1970 |
 | `collector.inputs.name` | Name of the source in the Node Policy | State | Text |
 | `collector.inputs.policy_revision` | Revision of the Node Policy it runs with | State | Number |
@@ -79,18 +71,8 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `collector.max_kbps` | Most the collector may send | State | Kilobits a second |
 | `collector.paused` | Whether sources wait, because too many logs already wait for their Indexer | State | Yes or no |
 | `collector.read_errors` | Attempts to read a source that failed | Amount | Number |
-| `collector.receipts.bytes` | Room the proofs of delivery take | Value now | Bytes |
-| `collector.receipts.failed` | Whether the newest proof could not be saved | State | Yes or no |
-| `collector.receipts.limit_bytes` | Most room these proofs may take | State | Bytes |
 | `collector.records_collected` | Records read from the sources | Amount | Number |
 | `collector.running` | Whether the collector runs | State | Yes or no |
-| `collector.spool.bytes_used` | Room the waiting records take | Value now | Bytes |
-| `collector.spool.cap_bytes` | Most room waiting records may take | State | Bytes |
-| `collector.spool.dropped` | Batches of records that were lost | Amount | Number |
-| `collector.spool.durable` | Whether waiting records are kept on the disk | State | Yes or no |
-| `collector.spool.entries` | Batches of records that wait to be delivered | Value now | Number |
-| `collector.spool.fill_ratio` | Part of that room in use | Value now | Share from 0 to 1 |
-| `collector.spool.high_watermark_bytes` | Most room taken since the start | Value now | Bytes |
 
 ## Compute
 
@@ -235,18 +217,16 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 
 | Field | What it is | Measured | Unit |
 | --- | --- | --- | --- |
+| `ingest.bytes` | Size of the records stored, before they are packed | Amount | Bytes |
+| `ingest.deliveries` | Deliveries stored | Amount | Number |
 | `ingest.dropped` | Records a rule of an Index drops on purpose | Amount | Number |
-| `ingest.in_memory` | Accepted records that are not in their final file yet | Value now | Number |
+| `ingest.memory_bytes` | Memory promised to records on their way in | Value now | Bytes |
+| `ingest.not_parsed` | Records the rules could not read, stored as they came | Amount | Number |
 | `ingest.partly_parsed` | Records the rules read only in part, stored with what was read | Amount | Number |
 | `ingest.records` | Records stored | Amount | Number |
-| `ingest.recovery_lost` | Accepted records that could not be read after a stop | Amount | Number |
-| `ingest.refused_busy` | Requests refused because too many came at once | Amount | Number |
-| `ingest.refused_disk` | Requests refused because the disk is almost full | Amount | Number |
-| `ingest.refused_quota` | Requests refused because the daily amount is used up | Amount | Number |
-| `ingest.refused_rate` | Requests refused because one sender sent too fast | Amount | Number |
-| `ingest.rerouted` | Records a rule sends to another Index | Amount | Number |
-| `ingest.unknown_names` | Names from newer senders that this version does not know, left out | Amount | Number |
-| `ingest.waiting` | Requests that store records right now | Value now | Number |
+| `ingest.refused` | Deliveries refused | Amount | Number |
+| `ingest.repeated` | Deliveries that came again and were here already | Amount | Number |
+| `ingest.waits_told` | How often a sender was told to wait | Amount | Number |
 
 ## Latency
 
@@ -285,8 +265,11 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | --- | --- | --- | --- |
 | `pipeline.buffer_limit_bytes` | Most room waiting records may take | State | Bytes |
 | `pipeline.buffered_bytes` | Room the waiting records take on the disk | Value now | Bytes |
-| `pipeline.telemetry_buffered` | Batches of records that wait to be delivered | Value now | Number |
-| `pipeline.telemetry_dropped` | Batches of records that were lost | Amount | Number |
+| `pipeline.refused` | Files with records that every Indexer refused | Value now | Number |
+| `pipeline.telemetry_buffered` | Deliveries that wait for an Indexer | Value now | Number |
+| `pipeline.telemetry_dropped` | Records that were lost, because there was no room for them | Amount | Number |
+| `pipeline.trouble` | Why nothing can be kept on the disk now | State | Text |
+| `pipeline.without_index` | Deliveries that wait until an Index is chosen for them | Value now | Number |
 
 ## Posture
 
@@ -305,29 +288,14 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 
 | Field | What it is | Measured | Unit |
 | --- | --- | --- | --- |
-| `query.cache_hits` | File reads answered from memory | Amount | Number |
-| `query.cache_misses` | File reads that went to the disk | Amount | Number |
 | `query.count` | Searches answered | Amount | Number |
+| `query.failed` | Searches that ended without their answer | Amount | Number |
 | `query.longest_ms` | The longest search of this minute | Value now | Milliseconds |
-| `query.longest_wait_ms` | How long the longest waiting search has waited | Value now | Milliseconds |
 | `query.memory_bytes` | Memory the searches use | Value now | Bytes |
 | `query.memory_limit_bytes` | Memory the searches may use | State | Bytes |
-| `query.refused` | Searches and live views refused because the Indexer was full | Amount | Number |
 | `query.running` | Searches that run right now | Value now | Number |
 | `query.slow` | Searches slower than the limit in query.slow_limit_ms | Amount | Number |
 | `query.slow_limit_ms` | From when on a search counts as slow | State | Milliseconds |
-| `query.timed_out` | Searches that ended at their time limit | Amount | Number |
-| `query.very_slow` | Searches far slower than that | Amount | Number |
-| `query.waiting` | Searches that wait for their turn | Value now | Number |
-| `query.waiting_for_memory` | Running searches that wait for memory | Value now | Number |
-
-## Replication
-
-| Field | What it is | Measured | Unit |
-| --- | --- | --- | --- |
-| `replication.sent` | Files sent to the copies on other Indexers | Amount | Number |
-| `replication.unconfirmed` | Times not enough copies confirmed a file | Amount | Number |
-| `replication.waiting` | Files that wait to be sent to a copy | Value now | Number |
 
 ## Runtime
 
@@ -352,6 +320,7 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `storage.indexes` | Indexes on this Indexer | Value now | Number |
 | `storage.left_bytes` | Room left until the Indexer takes no new logs | Value now | Bytes |
 | `storage.size_bytes` | Size of the disk the data lies on | Value now | Bytes |
+| `storage.tenants` | Tenants with records on this Indexer | Value now | Number |
 | `storage.usable_bytes` | What the Indexer may use of that disk: its size less the reserve | Value now | Bytes |
 | `storage.used_bytes` | What is used of the usable room, by the Indexer and everything else on the disk | Value now | Bytes |
 | `storage.used_percent` | Used part of the usable room. At 100 the Indexer takes no new logs | Value now | Percent |
