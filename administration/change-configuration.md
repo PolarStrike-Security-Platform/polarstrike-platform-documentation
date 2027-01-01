@@ -70,14 +70,18 @@ In Platform administration, **Telemetry** holds the records the Control Plane ma
 | **Logs on this machine** | From which severity the log is written, as text or JSON, whether it is kept in files, and for how many days and megabytes. |
 | **Logs in the Index** | Whether the log is also sent to the Index `internal` of the platform space, and from which severity. |
 | **Metrics** | Whether and how often the Control Plane measures itself, how long it keeps the values, and whether they go to the Index `metrics` of the platform space. |
-| **Waiting for the Index** | How much room records have while no Indexer takes them, and what waits now. |
+| **Waiting for an Indexer** | How much room records have on each Control Plane while no Indexer stores them, and what waits now. |
 | **Audit trail** | Always recorded, in the database of the Control Plane. |
 
 **Syslog servers** beside a part names the servers that get a copy. Each target stands alone: a server can get the logs while the Index does not.
 
-The room for waiting records is shared by all tenants, but no tenant can use up the part of another: half of it is kept apart for them in equal parts. When there is no room for a record of a tenant, it is refused and its Node or its sender keeps it. **No room to wait** names the tenant and says how often that happened in the last seven days.
+Records that no Indexer has stored yet wait on the disk of the Control Plane that took them, and are sent by themselves as soon as an Indexer answers. **Waiting for an Indexer** shows for each tenant and technology how much waits, on which Control Plane, since when, and why. The last tenth of the room is only for the records of the Control Plane itself. When there is no room, new records are refused and their Node or their sender keeps them.
 
-Records of tenants that wait lie in the database, and any Control Plane sends them. The logs and metrics of a Control Plane itself wait on its own disk: they are lost with that computer while no Indexer takes them.
+Records that wait are lost with the disk they wait on. What is also in the database, such as the audit trail, is sent again from there.
+
+Records that wait for an Index in the bin wait until the Index is restored. When the Index is deleted for good, they are deleted a day later.
+
+**Refused by an Indexer** counts files with records that an Indexer could not take. They are laid aside and are not sent again. The event `CP-3017` says which ones and why.
 
 The logs of Nodes and Indexers are set in their policies, in the same words.
 

@@ -309,7 +309,7 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | Field | What it is | Measured | Unit |
 | --- | --- | --- | --- |
 | `spool.bytes` | Telemetry that waits on the disk | Value now | Bytes |
-| `spool.files` | Files that hold it | Value now | Number |
+| `spool.deliveries` | Deliveries in it | Value now | Number |
 
 ## Storage
 

@@ -25,7 +25,6 @@ What people did is on [its own page](atlas-audit.md).
 | --- | --- | --- | --- | --- |
 | `ATLAS-2001` | A directory could not be read (`directory.sync_failed`) | Medium | People and hosts in Atlas stay as they were. The directory does not answer or refuses the sign-in. | Check the directory with its test. |
 | `ATLAS-2002` | A live view was interrupted (`live.interrupted`) | Low | The page goes on by itself from the last record. The Indexer does not answer, or the connection broke. | Nothing. If it repeats, check the Indexer. |
-| `ATLAS-2004` | A pipeline could not be checked on an Indexer (`pipeline.check_failed`) | Medium | It was not published. The Indexer does not answer or has another version. | Check the Indexer, then publish again. |
 | `ATLAS-2005` | The list of fields could not be read (`search.fields_unavailable`) | Medium | The editor suggests nothing. Searches work. The Indexer does not answer. | Check the Indexer. |
 | `ATLAS-2007` | A source of threat intelligence could not be read (`intel.source_failed`) | Medium | The indicators it brought before stay in use. It is tried again. The source does not answer, refuses the key, or sent something unreadable. | Open the source and test it. |
 | `ATLAS-2008` | Syslog cannot be received on an address (`syslog.listener_failed`) | High | Senders to this address reach nobody. The port is in use or not allowed. | Free the port or change the input. |
