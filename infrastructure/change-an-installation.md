@@ -2,7 +2,7 @@
 description: "Change what you chose at the installation of a component: the address of the Control Plane, its certificate authority, the certificate of the Console, the account of the service, the firewall, the name and the ports, or join a component again."
 tags: [Platform, Infrastructure, Installation, Configuration]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Change an installed component
@@ -11,7 +11,7 @@ Most settings are in the Console. This page is for the few values that a host ne
 
 | You want to | Read |
 | --- | --- |
-| Lead a Node or an Indexer to another address of the same Control Plane | [Change the address of the Control Plane](#change-the-address-of-the-control-plane) |
+| Lead a Node to another address of the same Control Plane | [Change the address of the Control Plane](#change-the-address-of-the-control-plane) |
 | Give a host the addresses of several Control Planes | [Name several Control Planes](#name-several-control-planes) |
 | Use your own certificate for the Console, or a new one | [Use your own certificate](install-the-control-plane.md#use-your-own-certificate) |
 | Renew the certificate for your own PostgreSQL, or change its address | [Use your own PostgreSQL](install-the-control-plane.md#use-your-own-postgresql) |
@@ -31,7 +31,7 @@ The examples are for a Node. For another component, change the folder. See [Fold
 
 ## Change the address of the Control Plane
 
-Use this when the same Control Plane has a new address. The identity and the data stay, and no token is needed.
+Use this on a Node when the same Control Plane has a new address. The identity and the data stay, and no token is needed. An Indexer that has joined needs nothing: the Control Plane calls it.
 
 {% tabs %}
 {% tab title="Linux" %}
@@ -48,16 +48,16 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup install --control
 
 | Also true | Add |
 | --- | --- |
-| Nodes and Indexers reach the Control Plane under another name or another port than 8453 | `--machine-url https://nodes.example.com:9453` |
+| Nodes reach the Control Plane under another name or another port than 8453 | `--machine-url https://nodes.example.com:9453` |
 | The Control Plane has a new certificate authority that the host does not trust | `--ca-file` with the full path of its file |
 
 For a deployment tool: start the MSI of the installed version again with `CONTROLPLANEURL`, `MACHINEURL` or `CAFILE`. Only an administrator may give values to an installed component.
 
-With this command, a component stays in the deployment that it joined. To go to another deployment, [join again](#join-again).
+With this command, a Node stays in the deployment that it joined. To go to another deployment, [join again](#join-again).
 
 ### Name several Control Planes
 
-When your deployment has [several Control Planes](control-planes.md), a host can know all of them. It asks them in the order you give, and goes on to the next one when one does not answer. Put all addresses into one value, with commas between them and in quotation marks:
+When your deployment has [several Control Planes](control-planes.md), a Node can know all of them. It asks them in the order you give, and goes on to the next one when one does not answer. Put all addresses into one value, with commas between them and in quotation marks:
 
 {% tabs %}
 {% tab title="Linux" %}
@@ -74,9 +74,9 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup install --control
 
 Always give the whole list, also when you add or remove only one address. `--machine-url` takes several in the same way.
 
-You rarely need this for a host that has joined. The join command names every Control Plane that was running, and a joined Node or Indexer learns the others from them. But a host that was off for more than 7 days asks only the addresses in its settings. So name all of them when a Control Plane is gone for good, or when hosts joined before you added the second one and are often off.
+You rarely need this for a host that has joined. The join command names every Control Plane that was running, and a joined Node learns the others from them. But a host that was off for more than 7 days asks only the addresses in its settings. So name all of them when a Control Plane is gone for good, or when hosts joined before you added the second one and are often off.
 
-An Indexer keeps the list that it learned in a file. When it cannot read this file, it also asks only the addresses in its settings, keeps the list that it gets there, and writes the record `INDEXER-2013`. See [An Indexer cannot read its list of Control Planes](../troubleshooting/troubleshoot-enrollment.md#an-indexer-cannot-read-its-list-of-control-planes).
+An Indexer has one address in its settings, and it needs it only to join. Of several addresses setup gives it the first one that answers. Afterwards every Control Plane of the deployment calls the Indexer.
 
 In the settings file, the first address stands in `url` and `mtls_url` under `[control_plane]`, and the others in the lists `other_urls` and `other_mtls_urls`. In Kubernetes, the chart `atlas-collector` takes the others in `controlPlane.otherUrls` and `controlPlane.otherMtlsUrls`.
 
@@ -115,8 +115,8 @@ Setup writes these values only at the first installation. Later you change them 
 
 | Component | You want to change | Setting |
 | --- | --- | --- |
-| Atlas Indexer, Forecast Indexer | The address where others reach it | `public_base_url` under `[indexer]` |
-| Atlas Indexer, Forecast Indexer | Its port | `mtls_listen_addr` under `[indexer]`, and the port in `public_base_url` |
+| Atlas Indexer, Forecast Indexer | The address where others reach it | `address` under `[indexer]`, as name and port, such as `indexer-01.example.com:8444` |
+| Atlas Indexer, Forecast Indexer | Its port | `listen` under `[indexer]`, and the port in `address` |
 | Node | The port for health checks | `listen_addr` under `[server]` |
 | Control Plane | Its name and its two ports | See [Rename the Control Plane](#rename-the-control-plane) |
 | Control Plane | Its two ports on the computer itself | `listen_addr` under `[server]`, and `port` under `[frontend]` |
@@ -163,7 +163,7 @@ Restart-Service polarstrike-atlas-indexer
 New-NetFirewallRule -DisplayName 'PolarStrike Atlas Indexer 9444' -Direction Inbound -Protocol TCP -LocalPort 9444 -Service polarstrike-atlas-indexer -Action Allow
 ```
 
-After a new address of an Indexer, [join it again](#join-again): its certificate holds the old name. The data stays.
+After a new address or a new port of an Indexer, [join it again](#join-again): it says at the join where the others reach it. The data stays.
 
 ## Rename the Control Plane
 

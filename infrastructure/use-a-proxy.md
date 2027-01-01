@@ -2,7 +2,7 @@
 description: "Let the Control Plane, a Node or an Indexer reach addresses on the internet through the proxy of your network, and choose which addresses are asked directly."
 tags: [Platform, Infrastructure, Proxy]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-01"
 ---
 
 # Use a proxy
@@ -39,7 +39,7 @@ The component still looks up each name itself. An address where a cloud gives a 
 ## Set the proxy
 
 1. Open the settings file of the component. See [Services, folders and ports](../reference/services-folders-and-ports.md).
-2. Write the address of the proxy under `[network]`. The part is there already, and its lines begin with `#`:
+2. Write the address of the proxy under `[network]`. In the file of a Control Plane and of a Node the part is there already, and its lines begin with `#`. In the file of an Indexer, add it at the end:
 
 ```toml
 [network]

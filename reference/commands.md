@@ -2,7 +2,7 @@
 description: "Every command, option, answer and exit code of the programs of the Control Plane, the Indexers, the Node, the installer and the Keystone Scanner, with examples for Linux and Windows."
 tags: [Platform, Reference, Commands, Installation]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Commands and exit codes
@@ -93,13 +93,13 @@ With `--json` you get one object with the entries `state`, `reason`, `version`, 
 
 ### Find a Control Plane again
 
-The Node, the Indexers and the Control Plane have one more command, for the day on which [all addresses changed at once](../infrastructure/when-a-control-plane-is-down.md#when-all-addresses-change-at-once):
+The Node and the Control Plane have one more command, for the day on which [all addresses changed at once](../infrastructure/when-a-control-plane-is-down.md#when-all-addresses-change-at-once):
 
 | Command | What it does |
 | --- | --- |
 | `find <address>` | Tells the running service where one Control Plane is, for example `find cp-1.example.com`. Its key proves who answers there, and it says where the others are. |
 
-Without a port the command takes the usual one: 8453 for a Node and an Indexer, 8454 for a Control Plane. On the leader you do not need it. It waits until the Control Plane answered, for about a minute at most. When nobody answers, a Node and an Indexer go on trying this address.
+Without a port the command takes the usual one: 8453 for a Node, 8454 for a Control Plane. On the leader you do not need it. It waits until the Control Plane answered, for about a minute at most. When nobody answers, a Node goes on trying this address. An Indexer has no such command, because the Control Plane calls it.
 
 ## Control Plane
 
@@ -346,8 +346,9 @@ The same value has three names: an option for `polarstrike-setup`, an entry in t
 | Option | Answer file | MSI property | What it sets |
 | --- | --- | --- | --- |
 | `--control-plane-url` | `control_plane_url` | `CONTROLPLANEURL` | Address of the Control Plane, for example `https://cp.example.com:8443`. With several, see [Several Control Planes](#several-control-planes) |
-| `--machine-url` | `machine_url` | `MACHINEURL` | Only when the Control Plane has another address for joined Nodes and Indexers than the same host with port 8453 |
-| `--ca-file` | `ca_file` | `CAFILE` | File with the certificate authority of the Control Plane. Leave it out only when the Console has a certificate of a public authority |
+| `--authority-sha256` | `authority_sha256` | `AUTHORITYSHA256` | Fingerprint of the Control Plane, 64 digits. An Indexer proves with it who answers at the address. The sheet **Add Indexer** shows it with the token |
+| `--machine-url` | `machine_url` | `MACHINEURL` | Only when the Control Plane has another address for joined Nodes than the same host with port 8453 |
+| `--ca-file` | `ca_file` | `CAFILE` | File with the certificate authority of the Control Plane. Leave it out only when the Console has a certificate of a public authority. An Indexer takes the fingerprint in its place |
 | `--token-file` | `token_file` | `TOKENFILE` | File with the enrollment token |
 | `--token-stdin` | Not possible | `TOKEN` | The enrollment token itself. The MSI keeps it out of its log |
 | `--name` | `name` | `NAME` | Name in the Console. Without it: the name of the computer, for an Indexer with `-atlas` or `-forecast` behind it |
@@ -373,19 +374,19 @@ The same value has three names: an option for `polarstrike-setup`, an entry in t
 | --- | --- |
 | Control Plane | `--listen`, `--machine-listen`, `--public-address`, `--https-certificate-file`, `--https-key-file`, `--database-url-file`, `--data-dir`, `--backup-dir` |
 | Control Plane that joins others | `--control-plane-url`, `--machine-url`, `--ca-file`, the token, `--listen`, `--machine-listen`, `--public-address`, `--database-url-file`, `--data-dir`. The page **Control Planes** gives it its name and its technologies |
-| Atlas Indexer and Forecast Indexer | `--control-plane-url`, `--machine-url`, `--ca-file`, the token, `--name`, `--listen`, `--public-address`, `--data-dir` |
+| Atlas Indexer and Forecast Indexer | `--control-plane-url`, `--authority-sha256`, the token, `--name`, `--listen`, `--public-address`, `--data-dir` |
 | Node | `--control-plane-url`, `--machine-url`, `--ca-file`, the token, `--name`, `--listen` |
 | Keystone Scanner | None. Its packages only copy files |
 
 The other options work for every component with a service. A value that a component does not know is refused. The token decides which Node Policy a Node gets, and which kind of Control Plane a further one becomes.
 
-Some values can be given again later, to `install` or to the MSI: `--control-plane-url`, `--machine-url`, `--ca-file`, `--https-certificate-file` with `--https-key-file`, `--service-account`, `--firewall` and `--no-firewall`. A Control Plane that has joined others knows them by itself, so `--control-plane-url`, `--machine-url` and `--ca-file` do not count there any more. The name, the ports and the public address are changed in the settings file, and the data folder stays. See [Change an installed component](../infrastructure/change-an-installation.md).
+Some values can be given again later, to `install` or to the MSI: `--control-plane-url`, `--authority-sha256`, `--machine-url`, `--ca-file`, `--https-certificate-file` with `--https-key-file`, `--service-account`, `--firewall` and `--no-firewall`. A Control Plane that has joined others knows them by itself, so `--control-plane-url`, `--machine-url` and `--ca-file` do not count there any more. The name, the ports and the public address are changed in the settings file, and the data folder stays. See [Change an installed component](../infrastructure/change-an-installation.md).
 
 Setup uses every value that you give, or it names the ones that do not count and the file where you change them. A component that has joined before does not use a token of `install`: `enroll` joins it again. One command takes one token.
 
 ### Several Control Planes
 
-`--control-plane-url` and `--machine-url` take the addresses of all [Control Planes of one deployment](../infrastructure/control-planes.md) in one value, with commas between them. The component asks them in this order, and the next one when one does not answer. Setup needs an answer from one of them, and names the ones before it that were silent.
+`--control-plane-url` and `--machine-url` take the addresses of all [Control Planes of one deployment](../infrastructure/control-planes.md) in one value, with commas between them. The component asks them in this order, and the next one when one does not answer. Setup needs an answer from one of them, and names the ones before it that were silent. An Indexer needs a Control Plane only to join. Of several addresses setup gives it the first one that answers.
 
 | Where | How it looks |
 | --- | --- |

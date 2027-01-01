@@ -2,7 +2,7 @@
 description: "Update the whole platform to a new version: say when it begins, follow each Control Plane, Indexer and Node, stop it, bring everything back, or update by hand on a computer."
 tags: [Platform, Infrastructure, Updates, Releases]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Update Nodes, Indexers and the Control Plane
@@ -148,8 +148,6 @@ A new version reads what the version before it saved. Some of it has another for
 | What was saved | What the new version does | What you do |
 | --- | --- | --- |
 | A Node Policy or an Indexer Policy with a setting that this version no longer has | The Nodes and Indexers get their settings without it. A save of the policy takes it out. | Nothing, until you publish the policy. Then save it once first. See [A policy from an earlier version](publish-a-node-policy.md#a-policy-from-an-earlier-version). |
-| The list of the Control Planes that an Indexer keeps, when the Indexer cannot read it | The Indexer asks the addresses of its settings and keeps the list that it gets there. Its log has the record `INDEXER-2013`, **The kept list of Control Planes cannot be read**. | Nothing. When the record repeats, see [An Indexer cannot read its list of Control Planes](../troubleshooting/troubleshoot-enrollment.md#an-indexer-cannot-read-its-list-of-control-planes). |
-| The file in which an Indexer keeps its finished searches | The Indexer adds what the earlier version did not make, when it opens the file. | Nothing. |
 
 ## When a version was withdrawn
 

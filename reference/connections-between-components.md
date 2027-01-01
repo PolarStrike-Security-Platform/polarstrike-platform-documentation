@@ -2,7 +2,7 @@
 description: "Every connection between the Control Plane, the Indexers, the Nodes and the database of the PolarStrike Security Platform, how each side proves who it is, and how fast a withdrawn certificate stops counting."
 tags: [Platform, Reference, Security, Network]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-01"
 ---
 
 # Connections between components
@@ -21,12 +21,11 @@ The ports are the ones a new installation has. See [Services, folders and ports]
 | Who connects | To | Port | What the certificate of the caller opens |
 | --- | --- | --- | --- |
 | Node | Control Plane | 8453 | The requests about this Node itself, and those of the [roles](node-roles.md) that the Control Plane gave it |
-| Indexer | Control Plane | 8453 | The requests about this Indexer itself |
-| Control Plane | Another Control Plane of the deployment | 8453 | Passing on the requests of people, programs, Nodes and Indexers, each with a [pass](#a-request-between-two-control-planes), and the files that both keep |
+| Control Plane | Another Control Plane of the deployment | 8453 | Passing on the requests of people, programs and Nodes, each with a [pass](#a-request-between-two-control-planes), and the files that both keep |
 | Linked deployment | Main deployment | 8453 | The record of this deployment |
 | Node | Atlas Indexer, Forecast Indexer | 8444, 8445 | Sending Telemetry of its own tenant. It cannot search, change or delete anything |
 | Indexer | Another Indexer | 8444, 8445 | Copying the Indexes that both hold |
-| Control Plane | Atlas Indexer, Forecast Indexer | 8444, 8445 | Searches and management |
+| Control Plane | Atlas Indexer, Forecast Indexer | 8444, 8445 | Settings, orders, searches, health and updates. An Indexer calls the Control Plane only once, [to join](#what-needs-no-client-certificate) |
 | Node with the role `gateway` | Node with the role `engine` | 8081 | Asking for a verdict, as long as the caller has the role `gateway` |
 | Control Plane | Its database service | 5433 | The database. Only on this computer |
 | Database service | Its database server | 5434 | The database. Only on this computer |
@@ -81,11 +80,11 @@ An Indexer that no Control Plane can reach goes on with the last list it has, so
 
 | Who asks | Where | Why |
 | --- | --- | --- |
-| A computer that joins | Control Plane, 8443 | It has no certificate yet. The join command names the authority of the Control Plane, so the computer knows whom it asks, and an [enrollment token](../concepts/how-enrollment-works.md) proves what it may become. It gets a certificate and nothing else |
-| A Node or an Indexer whose certificate ended while it was switched off | Control Plane, 8443 | It proves itself with a key that it registered while its certificate was valid. It gets its new certificate and nothing else |
+| A computer that joins | Control Plane, 8443 | It has no certificate yet. The join command names the authority of the Control Plane or its fingerprint, so the computer knows whom it asks, and an [enrollment token](../concepts/how-enrollment-works.md) proves what it may become. It gets a certificate and nothing else |
+| A Node whose certificate ended while it was switched off | Control Plane, 8443 | It proves itself with a key that it registered while its certificate was valid. It gets its new certificate and nothing else. An Indexer gets a new one when the Control Plane calls it, which knows it by its key |
 | A Node or an Indexer that is being removed | Control Plane, 8443 | It asks whether the uninstall token is right, and the answer is yes or no |
 | A new computer that takes over the license of an old one | The old Control Plane, 8443 | The license names the authority of the old computer and the key of the new one, and both are checked |
-| A load balancer or a health check | `/healthz` and `/readyz` of a Control Plane, a Node or an Indexer | The answer is one word: ready or not. The one of an Indexer still needs a certificate |
+| A load balancer or a health check | `/healthz` and `/readyz` of a Control Plane or a Node | The answer is one word: ready or not. An Indexer has no such address. Ask `status` on its computer |
 | Setup and the update service | On the same computer | They use a pipe or a socket of the operating system, which says which account asks |
 | People, API programs and the Keystone Scanner | Control Plane, 8443 | They are not components. They use HTTPS and sign in, or have an API key |
 

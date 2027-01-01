@@ -2,7 +2,7 @@
 description: "Install an Indexer or a Node with its package yourself: with an MSI, a DEB, an RPM, a ZIP or a tar.gz, without questions, in an image, or with a deployment tool."
 tags: [Platform, Infrastructure, Installation, Deployment]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Install a component by hand
@@ -27,9 +27,10 @@ updatedAt: "2026-12-27"
 - A host that meets the [requirements](../before-you-begin.md#the-hosts), and Administrator or `root` rights on it.
 - The package for its system. See [Download the software](../download-software.md) and check the file there.
 - For a Node or an Indexer: the address of the Control Plane and an enrollment token from **Add Node** or **Add Indexer**. An Atlas Indexer needs the package `atlas-indexer` and a token from **Add Atlas Indexer**, and a Forecast Indexer the same for Forecast. A token of the other kind is refused and stays unused.
-- The certificate authority of the Control Plane as a file, when the host does not trust its certificate. The sheet of an MSI offers it as **Download this Control Plane's certificate authority**.
+- For an Indexer: the fingerprint of the Control Plane. It has 64 digits and proves who answers at the address. The sheet **Add Indexer** shows it with the token: for an MSI beside the other values, and for the other packages under **Show enrollment token and fingerprint**.
+- For a Node: the certificate authority of the Control Plane as a file, when the host does not trust its certificate. The sheet of an MSI offers it as **Download this Control Plane's certificate authority**.
 
-The examples install an Atlas Indexer, version `1.0.0`. For another component, change the names. See [Components and packages](../reference/services-folders-and-ports.md#components-and-packages).
+The examples install an Atlas Indexer, version `1.0.0`. Write your fingerprint in the place of `FINGERPRINT`. For another component, change the names. See [Components and packages](../reference/services-folders-and-ports.md#components-and-packages).
 
 The same command installs and updates. You can run it again at any time: on a host that has joined, it does not use the token, and puts right only what is missing.
 
@@ -60,7 +61,22 @@ Setup never deletes this file. Delete it yourself when the host has joined.
 
 ## Install an MSI
 
-Open the MSI and follow it. The page **Connect to the Control Plane** asks for three values. The Console shows the first two.
+Open the MSI and follow it. The page **Connect to the Control Plane** asks for three values.
+
+{% tabs %}
+{% tab title="Indexer" %}
+The Console shows all three. Copy each of them.
+
+| On the page | What you do |
+| --- | --- |
+| The address of the Control Plane, the first field | Paste the address, such as `https://cp.example.com:8443`. Several addresses go into this one field, with commas between them. |
+| **Fingerprint of the Control Plane, 64 digits** | Paste the fingerprint. |
+| **Enrollment token** | Paste the token. The field does not show it. |
+
+When you leave all three empty, the Indexer is installed and joins later. See [Join later](#join-later). When one or two are missing, **Next** opens a small window that says "Enter the Control Plane address, the fingerprint and the enrollment token, or leave all three empty." Select **OK**, then fill in the rest or empty all.
+{% endtab %}
+{% tab title="Node" %}
+The Console shows the first two.
 
 | On the page | What you do |
 | --- | --- |
@@ -70,17 +86,19 @@ Open the MSI and follow it. The page **Connect to the Control Plane** asks for t
 
 The dialog shows files that end in `.pem`, `.crt` or `.cer` first. When you close it without a choice, the field stays as it was. For a file on a drive letter that leads to another computer, the window writes the name of that computer in place of the letter, because setup knows no drive letter of a person.
 
-When you leave the address and the token empty, the component is installed and joins later. See [Join later](#join-later). With only one of the two, **Next** opens a small window that says "Enter both the Control Plane address and the enrollment token, or neither." Select **OK**, then fill in the other one or empty both.
+When you leave the address and the token empty, the Node is installed and joins later. See [Join later](#join-later). With only one of the two, **Next** opens a small window that says "Enter both the Control Plane address and the enrollment token, or neither." Select **OK**, then fill in the other one or empty both.
+{% endtab %}
+{% endtabs %}
 
 To install it without questions, in PowerShell as Administrator:
 
 ```powershell
-(Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i polarstrike-atlas-indexer-suite-1.0.0-windows-amd64.msi /qn /norestart CONTROLPLANEURL=https://cp.example.com:8443 TOKENFILE="C:\Program Files\PolarStrike\Enrollment\token"').ExitCode
+(Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i polarstrike-atlas-indexer-suite-1.0.0-windows-amd64.msi /qn /norestart CONTROLPLANEURL=https://cp.example.com:8443 AUTHORITYSHA256=FINGERPRINT TOKENFILE="C:\Program Files\PolarStrike\Enrollment\token"').ExitCode
 ```
 
 It prints 0 when it is done, or 3010 when it is done and Windows must restart. Every other number is a failure.
 
-An installation without questions shows no window, so it takes the certificate authority as a value: add `CAFILE=` with the full path of the file. See [Choose more values](#choose-more-values).
+For a Node, leave `AUTHORITYSHA256` out. When its host does not trust the certificate of the Control Plane, add `CAFILE=` with the full path of the certificate authority. See [Choose more values](#choose-more-values).
 
 ### When an MSI fails
 
@@ -101,6 +119,7 @@ sudo install -d -m 0755 /etc/polarstrike
 sudo install -m 0600 /dev/null /etc/polarstrike/atlas-indexer.install
 sudo tee /etc/polarstrike/atlas-indexer.install > /dev/null <<'END'
 control_plane_url = "https://cp.example.com:8443"
+authority_sha256 = "FINGERPRINT"
 token_file = "/root/polarstrike-token"
 END
 ```
@@ -139,7 +158,7 @@ A ZIP or a tar.gz holds the same files and the same setup program as the other p
 {% tab title="Linux" %}
 ```sh
 sudo tar -xzf polarstrike-atlas-indexer-suite-1.0.0-linux-amd64.tar.gz -C /root --no-same-owner
-sudo /root/polarstrike/setup.sh install --control-plane-url https://cp.example.com:8443 --token-file /root/polarstrike-token
+sudo /root/polarstrike/setup.sh install --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT --token-file /root/polarstrike-token
 sudo rm -rf /root/polarstrike
 ```
 {% endtab %}
@@ -147,7 +166,7 @@ sudo rm -rf /root/polarstrike
 ```powershell
 $folder = "$env:ProgramFiles\PolarStrike\.setup"
 Expand-Archive .\polarstrike-atlas-indexer-suite-1.0.0-windows-amd64.zip -DestinationPath $folder -Force
-& "$folder\polarstrike\setup.cmd" install --control-plane-url https://cp.example.com:8443 --token-file "$env:ProgramFiles\PolarStrike\Enrollment\token"
+& "$folder\polarstrike\setup.cmd" install --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT --token-file "$env:ProgramFiles\PolarStrike\Enrollment\token"
 Remove-Item -LiteralPath $folder -Recurse -Force
 ```
 {% endtab %}
@@ -163,7 +182,8 @@ Setup finds a value for everything that you leave out. The most useful ones:
 | --- | --- | --- | --- |
 | Another name in the Console | `--name web-01` | `name = "web-01"` | `NAME=web-01` |
 | [Several Control Planes](control-planes.md), asked in this order | `--control-plane-url "https://cp-01.example.com:8443,https://cp-02.example.com:8443"` | `control_plane_url = "https://cp-01.example.com:8443,https://cp-02.example.com:8443"` | `CONTROLPLANEURL="https://cp-01.example.com:8443,https://cp-02.example.com:8443"` |
-| The authority of the Control Plane, when this host does not trust it | `--ca-file /root/authority.pem` | `ca_file = "/root/authority.pem"` | `CAFILE=C:\Secure\authority.pem` |
+| The fingerprint of the Control Plane, for an Indexer | `--authority-sha256 FINGERPRINT` | `authority_sha256 = "FINGERPRINT"` | `AUTHORITYSHA256=FINGERPRINT` |
+| The authority of the Control Plane, when the host of a Node does not trust it | `--ca-file /root/authority.pem` | `ca_file = "/root/authority.pem"` | `CAFILE=C:\Secure\authority.pem` |
 | The data of an Indexer on another drive | `--data-dir /srv/data` | `data_dir = "/srv/data"` | `DATADIR=D:\Data` |
 | The address where others reach an Indexer | `--public-address indexer-01.example.com` | `public_address = "indexer-01.example.com"` | `PUBLICADDRESS=indexer-01.example.com` |
 | Another port for an Indexer | `--listen 0.0.0.0:9444` | `listen = "0.0.0.0:9444"` | `LISTEN=0.0.0.0:9444` |
@@ -183,7 +203,7 @@ sudo install -d -m 0755 /etc/polarstrike
 sudo install -m 0600 /dev/null /etc/polarstrike/atlas-indexer.install
 sudo tee /etc/polarstrike/atlas-indexer.install > /dev/null <<'END'
 control_plane_url = "https://cp.example.com:8443"
-ca_file = "/root/authority.pem"
+authority_sha256 = "FINGERPRINT"
 token_file = "/root/polarstrike-token"
 name = "indexer-01"
 public_address = "indexer-01.example.com"
@@ -195,19 +215,19 @@ END
 [Unpack it](#install-an-archive), then:
 
 ```sh
-sudo /root/polarstrike/setup.sh install --control-plane-url https://cp.example.com:8443 --ca-file /root/authority.pem --token-file /root/polarstrike-token --name indexer-01 --public-address indexer-01.example.com --data-dir /srv/data
+sudo /root/polarstrike/setup.sh install --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT --token-file /root/polarstrike-token --name indexer-01 --public-address indexer-01.example.com --data-dir /srv/data
 ```
 {% endtab %}
 {% tab title="MSI" %}
 ```powershell
-(Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i polarstrike-atlas-indexer-suite-1.0.0-windows-amd64.msi /qn /norestart CONTROLPLANEURL=https://cp.example.com:8443 CAFILE=C:\Secure\authority.pem TOKENFILE="C:\Program Files\PolarStrike\Enrollment\token" NAME=indexer-01 PUBLICADDRESS=indexer-01.example.com DATADIR=D:\Data').ExitCode
+(Start-Process msiexec.exe -Wait -PassThru -ArgumentList '/i polarstrike-atlas-indexer-suite-1.0.0-windows-amd64.msi /qn /norestart CONTROLPLANEURL=https://cp.example.com:8443 AUTHORITYSHA256=FINGERPRINT TOKENFILE="C:\Program Files\PolarStrike\Enrollment\token" NAME=indexer-01 PUBLICADDRESS=indexer-01.example.com DATADIR=D:\Data').ExitCode
 ```
 {% endtab %}
 {% tab title="ZIP" %}
 [Unpack it](#install-an-archive), then:
 
 ```powershell
-& "$folder\polarstrike\setup.cmd" install --control-plane-url https://cp.example.com:8443 --ca-file C:\Secure\authority.pem --token-file "$env:ProgramFiles\PolarStrike\Enrollment\token" --name indexer-01 --public-address indexer-01.example.com --data-dir D:\Data
+& "$folder\polarstrike\setup.cmd" install --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT --token-file "$env:ProgramFiles\PolarStrike\Enrollment\token" --name indexer-01 --public-address indexer-01.example.com --data-dir D:\Data
 ```
 {% endtab %}
 {% endtabs %}
@@ -233,17 +253,17 @@ A component without a token is installed, but it does not start. Join it when yo
 {% tabs %}
 {% tab title="Linux" %}
 ```sh
-sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-setup enroll --control-plane-url https://cp.example.com:8443 --token-file /root/polarstrike-token
+sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-setup enroll --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT --token-file /root/polarstrike-token
 ```
 {% endtab %}
 {% tab title="Windows, PowerShell as Administrator" %}
 ```powershell
-& "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer\current\bin\polarstrike-setup.exe" enroll --control-plane-url https://cp.example.com:8443 --token-file "$env:ProgramFiles\PolarStrike\Enrollment\token"
+& "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer\current\bin\polarstrike-setup.exe" enroll --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT --token-file "$env:ProgramFiles\PolarStrike\Enrollment\token"
 ```
 {% endtab %}
 {% endtabs %}
 
-Use the same command after a wrong address or an expired token. For a component that has joined before, see [Join again](change-an-installation.md#join-again).
+A Node takes no fingerprint, so leave `--authority-sha256` out there. Use the same command after a wrong address or an expired token. For a component that has joined before, see [Join again](change-an-installation.md#join-again).
 
 ## Use a deployment tool
 
@@ -402,9 +422,9 @@ At the first start of each copy, run one command: `polarstrike-setup enroll` wit
 | You see | Why | What to do |
 | --- | --- | --- |
 | Setup refuses before it changes anything | A check failed. | Follow the sentence, then run the same command again. See [When setup refuses](repair-or-recover-an-installation.md#when-setup-refuses). |
-| The page of the MSI does not go on | It has the address or the token, but not both. | Enter both, or leave both empty and [join later](#join-later). |
+| The page of the MSI does not go on | A value is missing: the address, the token or, for an Indexer, the fingerprint. | Enter all of them, or leave all empty and [join later](#join-later). |
 | `dnf` does not install the file, because it has no signature or the key is missing | Your system asks for a signature for local files too, and does not know our key. | [Import our key](../download-software.md#the-key-for-rpm-packages), then run the command again. |
-| Setup cannot reach the Control Plane | The address or the port is wrong, or a firewall is in between. With several addresses, none of them answered, and setup gives the reason for each. | Correct the address, or open ports 8443 and 8453 to the Control Plane. The token is not used yet. |
+| Setup cannot reach the Control Plane | The address or the port is wrong, or a firewall is in between. With several addresses, none of them answered, and setup gives the reason for each. | Correct the address, or open port 8443 to the Control Plane, and for a Node also port 8453. The token is not used yet. |
 | The component is installed, but not joined | No token was given, or the Control Plane refused it. | Follow the sentence. Then [join it](#join-later). |
 | Windows says only that the installation failed | An MSI without its window shows no reason. | [Show the reason](#when-an-msi-fails) and do what it says. |
 | Setup says that the answer file has a mistake, and names a line | A text has no quotation marks, or an entry stands twice. | Correct the line, then run the command that is shown. See [The answer file](../reference/commands.md#the-answer-file). |

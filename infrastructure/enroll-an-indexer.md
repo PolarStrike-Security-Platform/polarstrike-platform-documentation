@@ -13,7 +13,7 @@ An Indexer stores and searches the Indexes of one technology: an Atlas Indexer h
 
 - A License for Atlas or Forecast. See [Licensing states](../concepts/licensing-states.md).
 - A published package of this Indexer for the host's operating system. The Atlas Indexer and the Forecast Indexer have a package each. See [Publish installer artifacts](publish-installers.md).
-- Root or Administrator access to the host, and a network path from the host to the Control Plane on port 8443 and port 8453. See [How enrollment works](../concepts/how-enrollment-works.md).
+- Root or Administrator access to the host, and a network path from the host to the Control Plane on port 8443. The host needs it to download the package and to join. See [How enrollment works](../concepts/how-enrollment-works.md).
 - An open port on the host, because Nodes and the Control Plane connect to the Indexer. Setup opens it in the firewall of Windows. On Linux, open it yourself: [Open the port of the Indexer](#open-the-port-of-the-indexer).
 - A host chosen for it. Each Indexer serves only the tenant whose token it joins with, and a host runs one Indexer of each kind. See [Plan your Indexers](plan-your-indexers.md).
 
@@ -69,11 +69,11 @@ Under **Settings of the host**, three more fields are optional. Fill them in bef
 Choose the data folder now. Setup never moves data later.
 {% endhint %}
 
-For the MSI installer, open the downloaded MSI on the host and enter the values that the sheet shows on its page **Connect to the Control Plane**. The certificate authority of a Control Plane with a private one is not typed there: select **Choose certificate file...** and choose the file in the dialog of Windows. With only the address or only the token, **Next** opens a small window that says why it does not go on. See [Install an MSI](install-by-hand.md#install-an-msi). Or run the command that the sheet shows under the values, in the folder of the MSI. Keep the sheet open while it installs.
+For the MSI installer, open the downloaded MSI on the host and copy the three values that the sheet shows to its page **Connect to the Control Plane**: the address, the fingerprint of the Control Plane and the token. The fingerprint proves to the Indexer who answers at the address. When one of the three is missing, **Next** opens a small window that says why it does not go on. See [Install an MSI](install-by-hand.md#install-an-msi). Or run the command that the sheet shows under the values, in the folder of the MSI. Keep the sheet open while it installs.
 
 When the Indexer connects, the sheet shows **Atlas Indexer connected**. You find it in the Indexers list. Select **Done**.
 
-Only for another port do you install the package yourself. See [Install by hand](install-by-hand.md#choose-more-values).
+Only for another port do you install the package yourself. See [Install by hand](install-by-hand.md#choose-more-values). The fingerprint that it needs is under **Show enrollment token and fingerprint**.
 
 {% hint style="info" %}
 Closing the sheet before the Indexer connects deletes the unused token. Open **Add Indexer** again for a new one.
