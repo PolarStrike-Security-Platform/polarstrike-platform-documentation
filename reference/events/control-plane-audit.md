@@ -114,8 +114,6 @@ What happened without a person is on [its own page](control-plane.md).
 | `CP-3026` | Old picture of a notification deleted (`notification.asset.retention_delete`) | Info | No message uses it any more. |
 | `CP-3027` | Use numbers exported (`license.usage_report_exported`) | Info | The numbers for the license were saved to a file. |
 | `CP-3028` | Version for Nodes published (`node_release.published`) | Low | Nodes can be updated to it. |
-| `CP-3029` | Change of records requested (`index.document.mutation.submit`) | Low | Records in an Index are being changed or deleted. The record names the search that finds them. |
-| `CP-3030` | Change of records cancelled (`index.document.mutation.cancel`) | Low | Records that were already changed stay changed. |
 | `CP-3037` | Tenant brought back (`realm.brought_back`) | High | It has everything it had, and its people can sign in again. |
 
 ## Settings and policies
