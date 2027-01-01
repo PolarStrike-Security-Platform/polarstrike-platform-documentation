@@ -137,6 +137,7 @@ What people did is on [its own page](control-plane-audit.md).
 | `CP-3044` | This Control Plane could not take back what only it had (`database.not_wound_back`) | Medium | Nothing is lost. It copies all data of the leader instead, and it cannot take the lead before that is done. PostgreSQL could not repair the data after a crash, or the leader does not have the old part of its log any more. The record says which one. | Nothing when the copy finishes. When this comes again and again, check the disk of this computer. |
 | `CP-3045` | A request of a Node, an Indexer or another Control Plane was refused as not valid (`component.request_refused`) | Medium | The component does not get what it asked for and tries again. Until then it works with what it has. It has another version than this Control Plane, or something that is saved here for it cannot be used. The sentence in this record says which. | Correct what the sentence in this record names. If the versions differ, update the older side. |
 | `CP-3046` | Records cannot be stored (`telemetry.line_refused`) | Medium | They were left out. The others were taken. A record is too large, or nests too deep. | Read the reason and correct the sender. |
+| `CP-3047` | An update of an Indexer does not go on (`indexer.update_waits`) | Medium | The Control Plane tries it again. The Indexer works on with the version that it has. The Indexer does not answer, its computer has no room, or the Control Plane has no whole package. | Read the reason and remove the cause. Nothing else is needed. |
 
 ## Room and load
 
