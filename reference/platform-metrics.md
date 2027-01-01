@@ -269,6 +269,7 @@ A `*` in a name stands for one name of your installation, such as a disk or a de
 | `pipeline.telemetry_buffered` | Deliveries that wait for an Indexer | Value now | Number |
 | `pipeline.telemetry_dropped` | Records that were lost, because there was no room for them | Amount | Number |
 | `pipeline.trouble` | Why nothing can be kept on the disk now | State | Text |
+| `pipeline.waits_why` | Why no Indexer stores what waits now | State | Text |
 | `pipeline.without_index` | Deliveries that wait until an Index is chosen for them | Value now | Number |
 
 ## Posture
