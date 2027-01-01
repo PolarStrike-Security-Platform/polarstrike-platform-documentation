@@ -13,7 +13,7 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
-| `FRONTIER-1001` | A message could not be checked and was stopped (`engine.failed`) | Critical | The person got an answer that says so. The part that checks messages broke or is overloaded. | Check the load of the Node. Restart it when it repeats. |
+| `FRONTIER-1001` | A message could not be checked and was stopped (`engine.failed`) | Critical | The person got an answer that says so. The part that checks messages broke or is overloaded. | Check the load of this computer. Restart the program when it repeats. |
 
 ## Connection
 
@@ -21,11 +21,11 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 | --- | --- | --- | --- | --- |
 | `FRONTIER-2001` | A live view of a conversation ended (`inspection.live_ended`) | Low | The person can open it again. The connection broke, or the person may not see it any more. | Nothing. |
 | `FRONTIER-2002` | A model could not be fetched (`model.download_failed`) | Medium | The Node uses the old one. It tries again. The Control Plane does not answer, or the disk is full. | Check the connection and the free room. |
-| `FRONTIER-2003` | No engine checks the messages of this gateway (`engine.unreachable`) | High | What happens with messages is set in the policy: stopped or let through. The engines are stopped or not reachable. | Check the Nodes with the engine role. |
+| `FRONTIER-2003` | No engine checks the messages of this gateway (`engine.unreachable`) | High | What happens with messages is set in the policy: stopped or let through. The engines are stopped or not reachable. | Check the engines that this gateway asks. |
 | `FRONTIER-2004` | An engine was not used (`engine.skipped`) | Medium | The next one is asked. It did not answer, or its entry is not valid. | Check the engine when it repeats. |
 | `FRONTIER-2005` | Changes of the policies could not be fetched (`policy.fetch_failed`) | Medium | The Node works with the ones it has. It asks again. The Control Plane does not answer. | Check the connection to the Control Plane. |
 | `FRONTIER-2006` | The gateway stopped answering and starts again (`gateway.stopped`) | High | Applications get no answer from models until then. A fault in the program, or the port was taken. | Check that it answers again. Send the code to support when it repeats. |
-| `FRONTIER-2007` | The gateway answers on an address (`gateway.opened`) | Info | Applications can use it. The Node started or the address was changed. | Nothing. |
+| `FRONTIER-2007` | The gateway answers on an address (`gateway.opened`) | Info | Applications can use it. The gateway started or its address was changed. | Nothing. |
 | `FRONTIER-2008` | The gateway could not open its address (`gateway.address_failed`) | High | Applications cannot reach it there. Another program uses the port, or the address is not on this host. | Free the port or choose another address. |
 | `FRONTIER-2009` | A model sends its answers packed (`gateway.answer_unreadable`) | Low | They cannot be checked while they are written. The model server does not respect the request. | Switch off compression on the model server. |
 | `FRONTIER-2010` | The answer of a model broke off (`gateway.answer_cut`) | Medium | The person got only the first part. The model server stopped or the network broke. | Nothing. If it repeats, check the model server. |
@@ -33,30 +33,34 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 | `FRONTIER-2012` | The list of model servers could not be renewed (`gateway.routes_outdated`) | Low | The last list is used. The Control Plane does not answer. | Check the connection to the Control Plane. |
 | `FRONTIER-2013` | A model server or engine is not asked for a while (`upstream.paused`) | Medium | Others are used when there are some. It is tried again soon. It failed several times in a row. | Check the server the record names. |
 | `FRONTIER-2014` | A model server or engine is asked again (`upstream.resumed`) | Info | It answers as before. It recovered. | Nothing. |
+| `FRONTIER-2015` | The engine answers gateways on an address (`engine.opened`) | Info | Gateways on other computers can use it. The engine started or its address was changed. | Nothing. |
+| `FRONTIER-2016` | The engine could not open its address for gateways (`engine.address_failed`) | High | Gateways on other computers cannot reach it there. Another program uses the port, the address is not on this host, or a certificate could not be read. | Free the port, choose another address, or correct the files that the record names. |
+| `FRONTIER-2017` | The engine stopped answering gateways and starts again (`engine.stopped`) | High | Gateways on other computers ask another engine until then, or stop their messages. A fault in the program. | Check that it answers again. Send the code to support when it repeats. |
+| `FRONTIER-2018` | New certificate files could not be read (`engine.certificates_unreadable`) | Medium | Gateways and engines know each other by the certificate that was read before, until it ends. The files are damaged, or they are being replaced at this moment. | Check the files that the record names when it repeats. |
 
 ## Data
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
 | `FRONTIER-3001` | The model state of a Node was not stored (`model.report_failed`) | Low | Its page shows the last state. The database did not answer. | Nothing. |
-| `FRONTIER-3002` | A model is loaded (`model.loaded`) | Info | The Node can use it. The record names the model and its version. The Node started or a new model arrived. | Nothing. |
-| `FRONTIER-3003` | A model could not read a part of a message (`model.run_failed`) | Medium | The rules still checked it. The model did not. The part has an unusual form, or the memory is full. | Nothing. If it repeats, check the memory of the Node. |
-| `FRONTIER-3004` | The Node checks messages without its model (`model.missing`) | High | The fixed rules still work. Attacks in new words can be missed. No model is installed, or it could not be loaded. | Check the model of the Node on the Detection Models page. |
-| `FRONTIER-3005` | A model could not be loaded (`model.load_failed`) | High | The Node keeps the one it uses. The file is damaged, or the memory is too small. | Check the memory of the Node, then install the model again. |
+| `FRONTIER-3002` | A model is loaded (`model.loaded`) | Info | The engine can use it. The record names the model and its version. The engine started or a new model arrived. | Nothing. |
+| `FRONTIER-3003` | A model could not read a part of a message (`model.run_failed`) | Medium | The rules still checked it. The model did not. The part has an unusual form, or the memory is full. | Nothing. If it repeats, check the memory of this computer. |
+| `FRONTIER-3004` | Messages are checked without the model for them (`model.missing`) | High | The fixed rules still work. Attacks in new words can be missed. No model is installed, or it could not be loaded. | Install the model. In the Console this is done on the page Detection Models. |
+| `FRONTIER-3005` | A model could not be loaded (`model.load_failed`) | High | The engine keeps the one it uses. The file is damaged, or the memory is too small. | Check the memory of this computer, then install the model again. |
 | `FRONTIER-3006` | A list for the model could not be stored (`model.cache_failed`) | Low | The next start takes longer. The disk is full. | Nothing. |
 | `FRONTIER-3007` | New examples for the model were not used (`model.examples_failed`) | Medium | The model works with the ones it has. The examples do not fit to the model. | Nothing. If it repeats, send the code to support. |
-| `FRONTIER-3008` | The state of a conversation could not be read or stored (`conversation.state_unavailable`) | Medium | What happens with its messages is set in the policy: stopped or judged alone. The Control Plane does not answer. | Check the connection to the Control Plane. |
-| `FRONTIER-3009` | Names in inspected conversations are not hidden (`inspection.names_not_found`) | Medium | Whoever reads such a conversation in the Console can read the names of people in it. Each message says so. The Node has no detection model that finds names, or it is too busy to use it. | Activate a model for names on the page Detection Models of the Console, or give the Node more processors. |
-| `FRONTIER-3010` | A message is missing in the inspection (`inspection.lost`) | Medium | It was checked, but the Console does not show it. The Control Plane did not answer. | Check the connection to the Control Plane. |
-| `FRONTIER-3011` | Images, recordings and documents cannot be opened (`file_reader.failed`) | High | Each of them is marked as not read. The Security Policy decides whether it goes on. The Node could not start the process that opens files. The memory is full, or a protection of the host stops it. | Check the memory of the Node and what the host allows it to start. |
+| `FRONTIER-3008` | The state of a conversation could not be read or stored (`conversation.state_unavailable`) | Medium | What happens with its messages is set in the policy: stopped or judged alone. The place that keeps the conversations of several gateways does not answer. | Check the connection of this computer to the platform. |
+| `FRONTIER-3009` | Names in inspected conversations are not hidden (`inspection.names_not_found`) | Medium | Whoever reads along in such a conversation can read the names of people in it. Each message says so. The engine has no detection model that finds names, or it is too busy to use it. | Install a model for names, in the Console on the page Detection Models, or give the engine more processors. |
+| `FRONTIER-3010` | A message is missing in the inspection (`inspection.lost`) | Medium | It was checked, but the person who reads along does not see it. The place that shows it did not answer. | Check the connection of this computer to the platform. |
+| `FRONTIER-3011` | Images, recordings and documents cannot be opened (`file_reader.failed`) | High | Each of them is marked as not read. The Security Policy decides whether it goes on. The engine could not start the process that opens files. The memory is full, or a protection of the host stops it. | Check the memory of this computer and what it allows the program to start. |
 
 ## Room and load
 
 | Code | Event | Severity | What it means | What to do |
 | --- | --- | --- | --- | --- |
 | `FRONTIER-4004` | No copy of the policies could be stored or read (`policy.copy_failed`) | Medium | After a restart the Control Plane must answer before messages are checked. The disk is full or the file is damaged. | Check the disk. |
-| `FRONTIER-4005` | The oldest locked conversation was unlocked on this Node (`conversation.lock_dropped`) | High | There was no room for more locked conversations. Very many conversations are locked. | Release old locks. Look at why so many are locked. |
-| `FRONTIER-4007` | The gateway has too many requests at once (`gateway.busy`) | High | New ones are refused and have to come again. More applications use it than it was set up for, or the models answer slowly. | Add a Node with the gateway role, or raise the limit in the Node Policy. |
+| `FRONTIER-4005` | The oldest locked conversation was unlocked on this gateway (`conversation.lock_dropped`) | High | There was no room for more locked conversations. Very many conversations are locked. | Release old locks. Look at why so many are locked. |
+| `FRONTIER-4007` | The gateway has too many requests at once (`gateway.busy`) | High | New ones are refused and have to come again. More applications use it than it was set up for, or the models answer slowly. | Add another gateway, or raise the limit in the settings. |
 | `FRONTIER-4008` | The traffic counted for the license is not safe over a restart (`license.traffic_not_saved`) | Medium | The Node goes on counting. What the Control Plane was not told yet is lost when the Node stops. The disk is full or the folder cannot be written. | Free some room and check the rights of the folder. |
 | `FRONTIER-4009` | This Node has too little memory for all threat indicators (`indicators.left_out`) | Medium | It looks for the most severe ones only. The list has grown, or the Node runs beside other programs. | Give the Node more memory, or let old indicators expire sooner. |
 
@@ -104,9 +108,10 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 | `FRONTIER-6003` | Conversation read (`inspection.conversation_read`) | Medium | The record names the exchanges a person read. Cards, patient data and names are never shown. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-6004` | Conversation watched live (`inspection.conversation_watched`) | Medium | A person followed a conversation while it was going on. Cards, patient data and names are never shown. | Nothing, if it was planned. Otherwise ask the person who did it. |
 | `FRONTIER-6005` | Stored conversation deleted (`inspection_session.delete`) | Medium | It cannot be read any more. The decisions made in it stay. | Nothing, if it was planned. Otherwise ask the person who did it. |
-| `FRONTIER-6007` | Messages are not checked on this Node (`gateway.inspection_off`) | Critical | They go to the model and back unread. Inspection is switched off in the policy. | Switch it on when it was not on purpose. |
+| `FRONTIER-6007` | Messages are not checked by this gateway (`gateway.inspection_off`) | Critical | They go to the model and back unread. Inspection is switched off in the settings. | Switch it on when it was not on purpose. |
 | `FRONTIER-6008` | Stored conversation kept (`inspection_session.preserve`) | Low | It is not deleted when its time is over. | Nothing. |
 | `FRONTIER-6009` | The text a policy was tried on was not deleted at once (`security_policy.sample_kept`) | Medium | It is deleted with the finished commands of the Node. The database did not answer. | Nothing. If it repeats, check the database. |
+| `FRONTIER-6010` | The gateway decided about a message or found something (`security.event`) | Medium | The record says what it was. It stands in the log because this program has no other place for it. A program without a platform runs the engine. | Read the code and the sentence in the record. |
 | `FRONTIER-6101` | A request was let through (`gateway.request.allowed`) | Info | Nothing in it stood out. The model got it as it was. | Nothing. |
 | `FRONTIER-6102` | A request stood out and was let through (`gateway.request.recorded`) | Low | The policy only records such requests. The model got it as it was. | Nothing. |
 | `FRONTIER-6103` | A request was slowed down (`gateway.request.slowed`) | Low | The model got it after a pause. | Nothing. |
@@ -132,7 +137,7 @@ Every record of Frontier about what happened, by code. See [Records of the platf
 | `FRONTIER-6303` | A conversation turned towards something harmful (`gateway.session.goal_drift`) | High | Its messages lead away from how it began, step by step. | Read the conversation and decide whether it is an attack. |
 | `FRONTIER-6401` | A known indicator was seen in AI traffic (`gateway.ioc.match`) | High | A message holds an address, a domain or a file that is known to be harmful. | Find who sent the message and check that host for the indicator. |
 | `FRONTIER-6402` | An attack on a model was seen (`gateway.ai_ioc.observed`) | High | A message tries to make the model do what it must not do. The record holds its fingerprint, not its text. | Look at who sent it. When it repeats, block the address or the key. |
-| `FRONTIER-6403` | A message was refused because it could not be checked (`gateway.inspection.unavailable`) | High | The part that checks messages did not answer. | Check the Nodes with the engine role. |
+| `FRONTIER-6403` | A message was refused because it could not be checked (`gateway.inspection.unavailable`) | High | The part that checks messages did not answer. | Look at the health of the engine that reads the texts, and at its log. |
 | `FRONTIER-6404` | A budget of a policy is used up (`gateway.limit.reached`) | Medium | More requests are refused until the time of the budget is over. | Wait for the next time of the budget, or raise the budget in the policy. |
 | `FRONTIER-6405` | A decoy was given out (`gateway.honeytoken.issued`) | High | Somebody asked for a secret and got a false one. | Look at who asked. Any later use of the false secret shows who it was. |
 | `FRONTIER-6406` | A request without a valid key was refused (`gateway.key.refused`) | Medium | The key is missing, wrong or not for this path. One record a minute stands for all tries of an address. | When it lasts, find the application at that address and give it a valid key. |
