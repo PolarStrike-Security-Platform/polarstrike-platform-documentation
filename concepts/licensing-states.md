@@ -72,7 +72,7 @@ A License limits only what is billed:
 
 | Technology | Measured | What counts |
 | --- | --- | --- |
-| Atlas | Data taken in per day | The raw size of the records that reach the Indexers, before they are parsed or indexed, for every Index that is not built in. The built-in Indexes `internal`, `metrics` and `audit`, where the platform writes about itself, are never counted. A record counts once, when it arrives, however many copies are kept. A GB is 1,000,000,000 bytes. |
+| Atlas | Data taken in per day | The raw size of the records that reach the Indexers, before they are parsed or indexed, for every Index that is not built in. The built-in Indexes `internal`, `metrics` and `audit`, where the platform writes about itself, are never counted. A record counts once, when it is stored, however many copies are kept and whatever a parser does with it. Rows that a search writes into an Index do not count. A GB is 1,000,000,000 bytes. |
 | Frontier | AI traffic inspected per day | The prompts, answers and attachments that Frontier inspected, by their size as they passed through the gateway, added up over all Nodes. Each message counts once, also when a policy refuses it. Traffic that passes without inspection does not count, and neither does a sample in **Try it**. A Node with an older version does not report what it inspected; the figure is then what the other Nodes reported. An MB is 1,000,000 bytes. |
 | Forecast | Indicators | Active indicators only, counted once however many feeds bring them. An indicator stops counting once its validity ends or its confidence decays below use. |
 | Forecast | Feeds | External sources that are actively collecting. A paused, retired or never-activated source, and a file or text import, do not count. |
