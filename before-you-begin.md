@@ -15,7 +15,7 @@ Check your hosts and make a few decisions before you install the Control Plane a
 | --- | --- | --- |
 | A Control Plane | Everything else is managed from it. Download it from PolarStrike Cloud, check the file and install it. | [Download the software](download-software.md), [Install the Control Plane](infrastructure/install-the-control-plane.md) |
 | A browser that reaches the Control Plane | The Console, the API and the API reference are all served from the Control Plane's own address. | [API reference](reference/api.md) |
-| A network path from each host to the Control Plane | Every Node and Indexer host must reach ports 8443 and 8453 of the Control Plane. | [Ports](reference/services-folders-and-ports.md#ports) |
+| A network path from each host to the Control Plane | Every Node host must reach ports 8443 and 8453 of the Control Plane. An Indexer host must reach port 8443, and the Control Plane must reach the port of the Indexer. | [Ports](reference/services-folders-and-ports.md#ports) |
 | A License, or a plan for the trial | A new deployment runs a 28-day built-in trial. To go on afterwards, get your organization's License from PolarStrike Cloud. | [Licensing states](concepts/licensing-states.md) |
 | A mail server, Amazon SES or Gmail | Invitations, password reset links, emailed sign-in codes and email notifications need it. | [Configure email delivery](administration/configure-smtp.md) |
 | Published installers | **Add Node** and **Add Indexer** offer only releases that are published on the Control Plane and signed by PolarStrike. | [Publish installer artifacts](infrastructure/publish-installers.md) |

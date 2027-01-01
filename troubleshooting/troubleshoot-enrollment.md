@@ -16,7 +16,7 @@ Find the state or message the Add Node or Add Indexer sheet shows, or the sympto
 | Recover an enrollment that stopped | [Enrollment needs attention](#enrollment-needs-attention) |
 | Understand what the host itself says | [On the host](#on-the-host) |
 | Fix a Node that enrolled but is not healthy | [After enrollment](#after-enrollment) |
-| Read why the Control Plane refused a Node or an Indexer that has joined | [When the Control Plane refuses a request](#when-the-control-plane-refuses-a-request) |
+| Read why the Control Plane refused a Node that has joined | [When the Control Plane refuses a request](#when-the-control-plane-refuses-a-request) |
 
 ## Before the sheet creates a token
 
@@ -85,7 +85,7 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup status
 | The certificate is not valid at this moment | The clock of the host or of the Control Plane is wrong. | Set the date and the time on both, then run the command again. |
 | The Control Plane cannot be reached | A firewall or a proxy is in between, or the name of the Control Plane is not known on the host. With several Control Planes, none of them answered, and the host gives the reason for each. | Open ports 8443 and 8453 from the host to every Control Plane, and check the names. |
 | The address of the Indexer is local | The Indexer would tell the others an address that only its own host can reach. | Give the address that Nodes and the Control Plane use, with `--public-address`, with `PUBLICADDRESS` for an MSI, or with `public_address` in the answer file. |
-| Another Indexer already has this name | Each Indexer needs a name of its own. | Give another one with `--name`, with `NAME` for an MSI, or with `name` in the answer file. The same token still works. Or revoke the other Indexer first, when this one takes its place. |
+| Another Indexer already has this name | Each Indexer needs a name of its own. | Give another one with `--name`, with `NAME` for an MSI, or with `name` in the answer file. The same token still works. Or remove the other Indexer first, when this one takes its place. |
 | The token is for another Indexer | A token of an Atlas Indexer does not fit a Forecast Indexer, and the other way round. | Install the package that the sentence names with this token, or make a token for the installed one. |
 | This component has joined before, so the token is not used | The host still has its identity, also when somebody removed it in the Console. | Nothing, when the component works. To join again with a new token, run `polarstrike-setup enroll --token-stdin`. See [Join again](../infrastructure/change-an-installation.md#join-again). |
 | The command names two tokens | `--token-file` and `--token-stdin` were given together, or two different files. | Give the token once. Nothing was changed, and no token was used. |
@@ -106,12 +106,11 @@ When a component is installed but has not joined, its service is off. Enroll it 
 
 ## When the Control Plane refuses a request
 
-A Node or an Indexer that has joined keeps asking the Control Plane, for example for its settings. When the Control Plane refuses a request as not valid, the component does not get what it asked for and tries again. Until then it works with what it has.
+A Node that has joined keeps asking the Control Plane, for example for its settings. When the Control Plane refuses a request as not valid, the Node does not get what it asked for and tries again. Until then it works with what it has.
 
 The reason is written down in two places:
 
 - **On the Control Plane**: the record `CP-3045`, **A request of a Node, an Indexer or another Control Plane was refused as not valid**. The sentence in the record gives the reason.
-- **On an Indexer**: its log has the refusal with the sentence that the Control Plane wrote, and not its status alone.
 
 | The sentence names | What to do |
 | --- | --- |
@@ -121,12 +120,6 @@ The reason is written down in two places:
 A setting of an earlier version in a saved Node Policy or Indexer Policy is no such reason. The Control Plane leaves it out when it sends the settings. See [A policy from an earlier version](../infrastructure/publish-a-node-policy.md#a-policy-from-an-earlier-version).
 
 To search for a record by its code, see [Find a code](../reference/platform-records.md#find-a-code).
-
-### An Indexer cannot read its list of Control Planes
-
-An Indexer keeps the list of the Control Planes in a file on its disk. When it cannot read the file, it writes the record `INDEXER-2013`, **The kept list of Control Planes cannot be read**. The file is damaged, another version wrote it, or the disk does not give it. The Indexer then asks the addresses of its settings and keeps the list that it gets there, so it stays connected.
-
-You have nothing to do. When the record repeats, delete the file `control-planes.json` in the folder `<home>/var/lib/identity` on the host of the Indexer. The Indexer fetches the list again.
 
 ## Next steps
 

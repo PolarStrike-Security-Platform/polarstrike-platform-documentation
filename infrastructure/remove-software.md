@@ -19,7 +19,7 @@ A removal takes the program, the service and the firewall rule from the host. Th
 
 - Administrator or `root` rights on the host.
 - For a Node: end its access first. Select **Revoke access** or **Revoke and remove** on its page. See [Manage a Node](manage-a-node.md).
-- For an Indexer: place its Indexes on another Indexer, revoke its identity and decommission it. See [Manage an Indexer](manage-an-indexer.md#act-on-an-indexer).
+- For an Indexer: remove it in the Console first. See [Remove an Indexer](manage-an-indexer.md#remove-an-indexer).
 - For a Control Plane: remove its Nodes and Indexers first. They cannot be managed without it.
 
 ## Remove it

@@ -43,13 +43,10 @@ The permissions of a technology are listed in its own documentation.
 | --- | --- |
 | `nodes:read`, `nodes:manage` | View Nodes, Node Policies and Node groups; enroll, change, revoke and remove them |
 | `policies:activate` | Publish Node Policies and run staged rollouts |
-| `indexers:read`, `indexers:manage` | View Indexers; enroll, rename and decommission them |
+| `indexers:read`, `indexers:manage` | View Indexers; rename and remove them |
 | `indexers:enroll` | Create and revoke Indexer enrollment and uninstall tokens |
-| `indexers:configure` | Assign a policy to an Indexer |
-| `indexers:drain` | Drain and resume Indexer ingestion |
-| `indexers:identity:manage` | Revoke and rotate Indexer identities |
-| `indexers:storage_key:rotate` | Rotate an Indexer storage key |
-| `indexers:verify` | Request integrity audits |
+| `indexers:configure` | Assign a policy to an Indexer, and change the settings of one host |
+| `indexers:drain` | Let an Indexer take no new records, or take them again |
 | `indexer_policies:read`, `indexer_policies:manage`, `indexer_policies:activate` | View, edit, publish and assign Indexer Policies |
 | `indexer_groups:read`, `indexer_groups:manage` | View and manage Indexer groups |
 | `updates:read`, `updates:manage` | See the version and the update of Nodes and Indexers; update them now, and restart their computers. For the updates of the whole platform `control_plane:read` and `control_plane:manage` are needed too |

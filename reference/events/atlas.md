@@ -25,10 +25,8 @@ What people did is on [its own page](atlas-audit.md).
 | --- | --- | --- | --- | --- |
 | `ATLAS-2001` | A directory could not be read (`directory.sync_failed`) | Medium | People and hosts in Atlas stay as they were. The directory does not answer or refuses the sign-in. | Check the directory with its test. |
 | `ATLAS-2002` | A live view was interrupted (`live.interrupted`) | Low | The page goes on by itself from the last record. The Indexer does not answer, or the connection broke. | Nothing. If it repeats, check the Indexer. |
-| `ATLAS-2003` | An Indexer does not fit to this Control Plane (`indexer.version_unknown`) | High | It is not used for searches. Their versions are too far apart. | Update the Indexer. |
 | `ATLAS-2004` | A pipeline could not be checked on an Indexer (`pipeline.check_failed`) | Medium | It was not published. The Indexer does not answer or has another version. | Check the Indexer, then publish again. |
 | `ATLAS-2005` | The list of fields could not be read (`search.fields_unavailable`) | Medium | The editor suggests nothing. Searches work. The Indexer does not answer. | Check the Indexer. |
-| `ATLAS-2006` | An Indexer did not answer a search (`indexer.search_failed`) | Medium | Another copy is asked. The Indexer is stopped, busy or not reachable. | Check the Indexer when it repeats. |
 | `ATLAS-2007` | A source of threat intelligence could not be read (`intel.source_failed`) | Medium | The indicators it brought before stay in use. It is tried again. The source does not answer, refuses the key, or sent something unreadable. | Open the source and test it. |
 | `ATLAS-2008` | Syslog cannot be received on an address (`syslog.listener_failed`) | High | Senders to this address reach nobody. The port is in use or not allowed. | Free the port or change the input. |
 | `ATLAS-2009` | Syslog is received on an address (`syslog.listener_opened`) | Info | Senders can send here. The Node started or the input was saved. | Nothing. |
@@ -46,6 +44,7 @@ What people did is on [its own page](atlas-audit.md).
 | `ATLAS-2028` | An Indexer did not take its new settings (`indexer.settings_refused`) | High | It goes on with the settings before. A parser or a port in the settings needs another version of the Indexer. | Update the Indexer, or undo the last change of its packs or its policy. |
 | `ATLAS-2029` | What was done with an Index reaches its Indexers later (`index.orders_delayed`) | Low | It is written down, and it is tried again within seconds. The database or an Indexer did not answer. | Nothing. If it repeats, check the Indexers. |
 | `ATLAS-2030` | A legal hold that only an Indexer knew is in the list again (`legal_hold.found`) | Medium | The records stay as they are held. The database came back from a copy that is older than the hold. | Check the hold on the page of its Index. |
+| `ATLAS-2031` | How an Indexer is could not be written down (`indexer.state_not_written`) | Low | Its page shows the state from before. After a minute and a half it counts as away, although it answers. The database did not take the change. | Check the database. It is written down with the next state, every 30 seconds. |
 
 ## Data
 
@@ -53,7 +52,6 @@ What people did is on [its own page](atlas-audit.md).
 | --- | --- | --- | --- | --- |
 | `ATLAS-3003` | The status of a collector is shown late (`collector.status_delayed`) | Low | Its data is stored. The database did not answer. | Nothing. |
 | `ATLAS-3004` | The records behind an alert could not be read (`alert.records_unreadable`) | Low | The alert itself is complete. The Indexer does not answer, or the records are past their retention. | Check the Indexer. |
-| `ATLAS-3005` | A copy of an Index is built later (`index.copy_delayed`) | Medium | Searches use the other copies. An Indexer is busy or does not answer. | Nothing. If it lasts, check the Indexers of the Index. |
 | `ATLAS-3006` | Records were lost before they could be read (`collector.records_missed`) | High | The record says when. New records are collected. The log of the host is too small or was cleared while the Node was stopped. | Make the log of the host larger. If nobody cleared it, treat it as a security event. |
 | `ATLAS-3007` | A source could not be read (`collector.read_failed`) | Medium | It is tried again from the same place. Nothing is skipped. The Node has no right to read it, or it does not exist. | Check the rights of the Node and the name of the source. |
 | `ATLAS-3008` | The list of files already read was damaged (`collector.list_replaced`) | Medium | A new one was made. Some files can be read twice. The disk failed or the host stopped while it was written. | Nothing. |
@@ -77,7 +75,6 @@ What people did is on [its own page](atlas-audit.md).
 | --- | --- | --- | --- | --- |
 | `ATLAS-4001` | Ended indicators are still in the list (`intel.cleanup_waits`) | Low | They are removed with the next reading. The database did not answer. | Nothing. |
 | `ATLAS-4002` | The place reached in a source could not be saved (`collector.position_not_saved`) | Medium | After a restart some records can be read twice. The disk is full or the folder cannot be written. | Free some room on the disk. |
-| `ATLAS-4003` | A new place for an Index could not be planned (`index.placement_failed`) | Medium | The Index stays where it is. It is tried again. No Indexer has room, or the database did not answer. | Check the Indexers when it lasts. |
 
 ## Settings and policies
 
@@ -85,7 +82,6 @@ What people did is on [its own page](atlas-audit.md).
 | --- | --- | --- | --- | --- |
 | `ATLAS-5001` | A setting of Atlas could not be read (`settings.unreadable`) | Medium | The default is used until it can be read. The database did not answer, or the stored value is damaged. | Open the setting, check it and save it again. |
 | `ATLAS-5004` | A rule that is tested in steps could not be judged (`rule.rollout_failed`) | Medium | It stays at its step. The database or the Indexer did not answer. | Open the rule and check its test. |
-| `ATLAS-5005` | An Indexer waits for new settings (`index.settings_held`) | Low | A change is tested on another Indexer first. A change in steps is running. | Finish or withdraw the change. |
 | `ATLAS-5007` | New settings for collecting were refused (`collector.settings_refused`) | High | The Node collects with the last good ones. A value does not fit to this Node. | Correct the input named in the record. |
 | `ATLAS-5008` | A setting of an input is wrong (`collector.input_invalid`) | High | This part of the input is left out. Its records are still collected. The pattern or the time zone is written wrongly, or the Control Plane is newer than the Node. | Correct the input in the Console, or update the Node. |
 | `ATLAS-5009` | An input does not fit to this host (`collector.input_unsupported`) | Low | It collects nothing here. Windows logs exist only on Windows. | Remove the input from the policy of this Node. |
@@ -103,7 +99,6 @@ What people did is on [its own page](atlas-audit.md).
 | `ATLAS-6004` | A report was paused (`report.paused`) | High | It is not sent until a person allows it again. Its right to read the data ended. | Open the report and approve it again. |
 | `ATLAS-6005` | A report has no right to read its data and could not be paused (`report.access_lost`) | High | It sends nothing. The database did not answer. | Open the report and pause it. |
 | `ATLAS-6006` | Records are held back because values cannot be hidden (`collector.redaction_failed`) | Critical | Nothing is sent from this input, so no private value leaves the host. The rule for hiding values is written wrongly. | Correct the rule in the Console. |
-| `ATLAS-6014` | The new place of an Index is not in the audit trail yet (`index.placement_unrecorded`) | Low | It is added a little later. The database did not answer. | Nothing. |
 | `ATLAS-6015` | It was not recorded who searched (`search.records_lost`) | High | Too many different searches came at once. The searches were answered. The record holds how many of them are missing in the audit Index. A program that searches without a pause, or a database that did not answer for a long time. | Find out who searched so much, in Discover under History. |
 | `ATLAS-6016` | The last records of who searched are missing (`search.records_not_kept`) | Medium | They wait in memory for up to half a minute, and this Control Plane stopped before they were taken. The database did not answer while the Control Plane stopped. | Nothing. If it repeats, check the database. |
 | `ATLAS-6017` | An Indexer joined (`indexer.joined`) | Info | The Control Plane calls it now and gives it its certificate and its settings. Somebody ran the join command with a token. | Nothing when it was planned. Otherwise remove the Indexer. |

@@ -37,14 +37,12 @@ In the table, `<home>` is the [folder of the component](../reference/services-fo
 | Component | Keep a copy of |
 | --- | --- |
 | Control Plane | `<home>/etc` with the settings and the keys, `<home>/var/lib` with the certificate authority, `<home>/database/etc` and `<home>/database/var/lib` with the database, or your own PostgreSQL when you use one |
-| Atlas Indexer, Forecast Indexer | `<home>/etc` with the settings, `<home>/var/lib` with the identity, the keys and the data, and `<home>/var/spool` with the records that are not stored yet |
+| Atlas Indexer, Forecast Indexer | `<home>/etc` with the settings, and `<home>/var/lib` with the key, the records and the legal holds |
 | Each of them with a data folder of your choice | This folder too. `polarstrike-setup status` shows it |
 | Node | Nothing. A new Node joins with a new token and gets the same Node Policy |
 | Keystone Scanner | Your settings file, when you wrote one |
 
 Nobody has to save `<home>/database/var/lib/received`, `<home>/database/var/deployment`, the folders `run` and `tmp` in `var`, and the programs in `releases`. `deployment` has the key with which this host proves itself to other Control Planes. Do not copy it to another host. In `received`, a Control Plane replica keeps changes of the leader that it has not put into its database yet, and it gets them again from the leader. With a data folder of your choice, `received` lies there in the folder `ControlPlane-database`.
-
-The two files `legal-holds.json` of an Indexer, one beside its data and one beside the records that are not stored yet, are in these folders too. They say which data must stay for a legal hold.
 
 ## Back up the Control Plane
 
@@ -90,8 +88,8 @@ There are two ways. Both need the service to be stopped.
 
 | Way | What it is good for |
 | --- | --- |
-| Copy the folders | Everything is in it, also the records that are not stored yet. Use it before you move or replace the computer. |
-| Make a snapshot, and copy the keys | Only the stored data. The program reads every file back, so you know that the copy is good. Use it regularly. |
+| Make a snapshot | The records, the legal holds and the key of the Indexer. The program reads every file back, so you know that the copy is good. Use it regularly. |
+| Copy the folders | The settings are in it too. Use it before you move or replace the computer. |
 
 ### Copy the folders of an Indexer
 
@@ -101,7 +99,7 @@ The examples are for an Atlas Indexer. When it has a data folder of your choice,
 {% tab title="Linux" %}
 ```sh
 sudo systemctl stop polarstrike-atlas-indexer
-sudo sh -c 'umask 077; tar -C /opt/PolarStrike/Suite/AtlasIndexer -czf /root/atlas-indexer-backup.tar.gz etc var/lib var/spool'
+sudo sh -c 'umask 077; tar -C /opt/PolarStrike/Suite/AtlasIndexer -czf /root/atlas-indexer-backup.tar.gz etc var/lib'
 sudo systemctl start polarstrike-atlas-indexer
 ```
 {% endtab %}
@@ -111,37 +109,19 @@ $component = "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer"; $backup = 'D:\B
 New-Item -ItemType Directory -Force $backup | Out-Null
 icacls $backup /inheritance:r /grant '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' | Out-Null
 Stop-Service polarstrike-atlas-indexer
-foreach ($folder in 'etc', 'var\lib', 'var\spool') { robocopy "$component\$folder" "$backup\$folder" /MIR /R:2 /W:5 /NFL /NDL }
+foreach ($folder in 'etc', 'var\lib') { robocopy "$component\$folder" "$backup\$folder" /MIR /R:2 /W:5 /NFL /NDL }
 Start-Service polarstrike-atlas-indexer
 ```
 {% endtab %}
 {% endtabs %}
 
-### Make a snapshot and copy the keys
+### Make a snapshot
 
-A snapshot does not hold the keys, and without them nobody can read it. Copy the keys once after the installation, and again after every **Rotate storage key**:
-
-{% tabs %}
-{% tab title="Linux" %}
-```sh
-sudo sh -c 'umask 077; tar -C /opt/PolarStrike/Suite/AtlasIndexer -czf /root/atlas-indexer-keys.tar.gz etc var/lib/identity'
-```
-{% endtab %}
-{% tab title="Windows, PowerShell as Administrator" %}
-```powershell
-$component = "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer"; $backup = 'D:\Backup\AtlasIndexerKeys'
-New-Item -ItemType Directory -Force $backup | Out-Null
-icacls $backup /inheritance:r /grant '*S-1-5-32-544:(OI)(CI)F' '*S-1-5-18:(OI)(CI)F' | Out-Null
-foreach ($folder in 'etc', 'var\lib\identity') { robocopy "$component\$folder" "$backup\$folder" /MIR /R:2 /W:5 /NFL /NDL }
-```
-{% endtab %}
-{% endtabs %}
-
-Then make the snapshots. See [Copy and restore the data](../reference/commands.md#copy-and-restore-the-data).
+A snapshot has everything that makes a new installation this Indexer again. Who has it can play the Indexer, so keep it as safe as the Indexer itself. See [Copy and restore the data](../reference/commands.md#copy-and-restore-the-data).
 
 ## Restore on the same computer
 
-Use this when the program is still installed, and its data or its settings are lost or damaged. The examples are for a Control Plane. For an Indexer, change the names and bring back `var/spool` too.
+Use this when the program is still installed, and its data or its settings are lost or damaged. The examples are for a Control Plane. For an Indexer, change the names.
 
 {% tabs %}
 {% tab title="Linux" %}
@@ -206,27 +186,25 @@ foreach ($folder in 'etc', 'var\lib', 'database\etc', 'database\var\lib') { robo
 {% endtab %}
 {% endtabs %}
 
-For an Indexer the names change, and `var/spool` comes back too. From a snapshot, bring back the copy of the keys in step 2. Then restore the snapshot between steps 3 and 4:
+For an Indexer the names change. From a snapshot, install the Indexer on the new computer without starting it, bring the records back, and join the Control Plane with a new token:
 
 {% tabs %}
 {% tab title="Linux" %}
 ```sh
-sudo tar -C /opt/PolarStrike/Suite/AtlasIndexer -xzf /root/atlas-indexer-keys.tar.gz
-sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-setup repair
 sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-indexer restore --from /srv/backup/2026-12-24
-sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-setup install
+sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-setup enroll --token-file /root/token
 ```
 {% endtab %}
 {% tab title="Windows, PowerShell as Administrator" %}
 ```powershell
-$component = "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer"; $backup = 'D:\Backup\AtlasIndexerKeys'
-foreach ($folder in 'etc', 'var\lib\identity') { robocopy "$backup\$folder" "$component\$folder" /MIR /R:2 /W:5 /NFL /NDL }
-& "$component\current\bin\polarstrike-setup.exe" repair
+$component = "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer"
 & "$component\current\bin\polarstrike-indexer.exe" restore --from D:\Backup\2026-12-24
-& "$component\current\bin\polarstrike-setup.exe" install
+& "$component\current\bin\polarstrike-setup.exe" enroll --token-file D:\token
 ```
 {% endtab %}
 {% endtabs %}
+
+The Control Plane knows its key, so it is the same Indexer as before, with its name, its policy and its records.
 
 A License belongs to the deployment. So a Control Plane that you restored with its keys goes on with it on new hardware, and the next request file takes it over for the new computer. See [Import a License](../administration/import-a-license.md#when-the-computer-of-the-license-is-gone).
 
@@ -260,9 +238,9 @@ foreach ($name in 'polarstrike-control-plane', 'polarstrike-database') { Stop-Se
 
 ### Move an Indexer
 
-Copy its folders, keep the old one stopped and restore it on the new computer, with the same steps as for the Control Plane. Give the new computer the name under which the others reach the Indexer. When this name changes, change it in the settings file and join the Indexer again. See [Change a name or a port](change-an-installation.md#change-a-name-or-a-port). The data stays.
+Copy its folders, keep the old one stopped and restore it on the new computer, with the same steps as for the Control Plane. Give the new computer the name under which the others reach the Indexer. When this name changes, [change it](change-an-installation.md#change-a-name-or-a-port). The data stays.
 
-To keep the Indexer working without a break, add a second one instead, place its Indexes there, and decommission the old one. See [Manage an Indexer](manage-an-indexer.md).
+To take new records without a break, add a second one first. It gets the new records as soon as the old one takes none. Searches read both. Keep the old one until its records are old enough to go, then remove it. See [Manage an Indexer](manage-an-indexer.md#let-an-indexer-take-no-new-records).
 
 ### Move a Node
 
@@ -280,8 +258,7 @@ Setup does not move data. So install the component again on the same computer, w
 
 | Component | Folder in the backup | Folder in the new data folder | Setting |
 | --- | --- | --- | --- |
-| Atlas Indexer, Forecast Indexer | `var/lib/indexer` | `indexer` | `path` under `[storage]` |
-| Atlas Indexer, Forecast Indexer | `var/spool/wal` | `wal` | `wal_path` under `[storage]` |
+| Atlas Indexer, Forecast Indexer | `var/lib/indexer` | `indexer` | `folder` under `[indexer]` |
 | Control Plane | `database/var/lib/18` | `18` in the folder `ControlPlane-database` | `data_dir` in `<home>/database/etc/polarstrike-database.toml` |
 | Control Plane | `var/lib/event-store` | `event-store` | `path` under `[event_store]` |
 | Control Plane | `var/lib/artifacts` | `artifacts` | `artifacts_dir` under `[updates]` |

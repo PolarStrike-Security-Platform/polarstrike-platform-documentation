@@ -76,7 +76,7 @@ The Control Plane keeps the audit trail for good, also that of a tenant that was
 | --- | --- | --- |
 | **No recorded changes** | Nobody changed the record yet. | Nothing. |
 | **Nothing recorded matches** | No record fits to the time and the filters. | Choose a longer time, or select **Clear filters**. |
-| Discover finds no audit records | No Atlas Indexer holds the audit Index. | Place the audit Index on an Atlas Indexer. See [Manage an Indexer](../infrastructure/manage-an-indexer.md#place-indexes). |
+| Discover finds no audit records | No Atlas Indexer answers. | Look at **Infrastructure**, **Indexers**. See [Manage an Indexer](../infrastructure/manage-an-indexer.md). |
 | "Reading Vela runs needs the Vela: read run history permission. Ask an administrator for it." | You cannot read other people's Vela runs. | Ask an administrator. |
 
 ## Next steps

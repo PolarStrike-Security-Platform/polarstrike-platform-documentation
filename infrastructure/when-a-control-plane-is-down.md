@@ -54,7 +54,7 @@ The browser takes the next address of the platform by itself, when [the name lea
 | Who | What happens |
 | --- | --- |
 | A Node that has joined | It notices the silence at its next report and sends the one after it to the next Control Plane. That takes less than a minute. Telemetry goes on to the Indexers all the time. |
-| An Indexer that has joined | It looks for another Control Plane and goes on there, also in less than a minute. |
+| An Indexer that has joined | It notices nothing. It takes records and answers searches with the settings that it has. The Control Plane that leads next calls it. |
 | A host that joins | The join command names the leader and every replica. The host asks the next one when one is silent, and names the silent ones when none answers. |
 | The Keystone Scanner | It asks the next one when you [name several addresses](/docs/keystone/scanning-fabric/scanner-command-line.md). |
 | The License | It goes on, also when the Control Plane it was activated on never comes back. The next request file takes it over. See [Import a License](../administration/import-a-license.md#when-the-computer-of-the-license-is-gone). |
@@ -108,7 +108,7 @@ Without a replica and without the host of the leader, [bring everything back fro
 
 ## When all addresses change at once
 
-A Node, an Indexer and a replica know where every Control Plane is. When all of them get new addresses at the same time, for example with a new network, they know none of the new ones. Tell each computer one of them. Nobody joins again: the key of the Control Plane proves who answers, and it says where the others are.
+A Node and a replica know where every Control Plane is. When all of them get new addresses at the same time, for example with a new network, they know none of the new ones. Tell each computer one of them. Nobody joins again: the key of the Control Plane proves who answers, and it says where the others are.
 
 {% tabs %}
 {% tab title="Linux" %}
@@ -125,7 +125,7 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-node find cp-1.example.
 
 1. Correct the address of the leader first, in the settings on its host. See [Change a name or a port](change-an-installation.md#change-a-name-or-a-port).
 2. Run the command on each replica and each federated Control Plane, with the address of the leader.
-3. Run it on the Nodes and the Indexers, with the address of any Control Plane.
+3. Run it on the Nodes, with the address of any Control Plane. An Indexer needs nothing: the Control Plane calls it.
 
 The command is the same for every program: see [Commands](../reference/commands.md#find-a-control-plane-again). When you change one address after the other, you do not need it. With names in your DNS you never do.
 

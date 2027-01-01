@@ -198,7 +198,7 @@ A component needs a new token when:
 
 - its access was revoked,
 - it goes to another Control Plane or another tenant,
-- the certificate of a Node expired, because the host was off for a long time. An Indexer [renews it without a token](../reference/commands.md#renew-an-expired-certificate),
+- the certificate of a Node expired, because the host was off for a long time. An Indexer gets a new one by itself when it is back,
 - the Control Plane was installed anew, or has a new key for the signature of its policies.
 
 Get the token in **Add Node** or **Add Indexer**, [save it in a file](install-by-hand.md#save-the-token-in-a-file) and run:

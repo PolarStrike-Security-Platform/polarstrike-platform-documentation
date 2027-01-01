@@ -7,13 +7,13 @@ updatedAt: "2026-12-27"
 
 # How enrollment works
 
-Enrollment turns a host into a Node or an Indexer that the Control Plane trusts. The Console never creates the record in advance: the record appears only when the host connects with its enrollment token and sends its first heartbeat. So a list of Nodes or Indexers never holds a host that has not really joined.
+Enrollment turns a host into a Node or an Indexer that the Control Plane trusts. The Console never creates the record in advance: the record appears only when the host connects with its enrollment token. So a list of Nodes or Indexers never holds a host that has not really joined.
 
 1. **Open the sheet.** Select **Add Node** on **Infrastructure**, **Nodes**, or **Add Indexer** on **Infrastructure**, **Indexers**, and make the choices the sheet asks for.
 2. **Token issued.** For one host, the sheet creates a one-time token as soon as those choices are made; change one of them and it creates a new token. For many hosts, you set how many Nodes the token enrolls and for how long, then generate it.
 3. **Run the command.** Copy the join command the sheet shows and run it on the host.
 4. **Host enrolls.** The host trades the token for its own identity certificate. From then on it proves who it is with that certificate, not with the token.
-5. **First heartbeat.** The host reports in. The sheet confirms the connection and the Node or Indexer appears in its list.
+5. **First sign of life.** A Node reports in, and the Control Plane calls an Indexer. The sheet confirms the connection and the Node or Indexer appears in its list.
 
 ## The enrollment token
 
@@ -40,18 +40,18 @@ Run it again whenever something interrupted it. On a host that has joined it cha
 
 When your deployment has [several Control Planes](../infrastructure/control-planes.md), the command names all of them. A host asks the next one when one does not answer, for the download, for the enrollment and afterwards. It takes only one identity, however often it has to ask.
 
-While it waits, the sheet reads **Waiting for Node to connect…**, or **Waiting for the Atlas Indexer to connect…** for an Indexer. It reports success only when the Control Plane has seen both the new identity and a heartbeat made with it.
+While it waits, the sheet reads **Waiting for Node to connect…**, or **Waiting for the Atlas Indexer to connect…** for an Indexer. It reports success only when the Control Plane has seen both the new identity and a first sign of life from it.
 
 ## The network path
 
-A Node and an Indexer open the connection to the Control Plane themselves. Nothing connects to a Node, except AI applications and gateways to the ports of the roles `gateway` and `engine`.
+A Node opens the connection to the Control Plane itself. An Indexer does so once, to join. From then on the Control Plane calls the Indexer. Nothing connects to a Node, except AI applications and gateways to the ports of the roles `gateway` and `engine`.
 
 | From | To | Port | For |
 | --- | --- | --- | --- |
 | Node, Indexer | Control Plane | 8443 | The download and the enrollment |
-| Node, Indexer | Control Plane | 8453 | Everything after the enrollment, with the identity of the host |
-| Node, Control Plane | Atlas Indexer | 8444 | Telemetry and searches |
-| Node, Control Plane | Forecast Indexer | 8445 | Records and searches |
+| Node | Control Plane | 8453 | Everything after the enrollment, with the identity of the host |
+| Node, Control Plane | Atlas Indexer | 8444 | Telemetry, searches, settings and health |
+| Node, Control Plane | Forecast Indexer | 8445 | Records, searches, settings and health |
 
 A host that cannot download from the Control Plane can still join. Copy the package to it and see [Install by hand](../infrastructure/install-by-hand.md). Every port is in [Services, folders and ports](../reference/services-folders-and-ports.md#ports).
 

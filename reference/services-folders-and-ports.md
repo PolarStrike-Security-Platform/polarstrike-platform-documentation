@@ -105,8 +105,8 @@ Inside the folder of a component with a service:
 | `current` | The version that runs. Its programs are in `current/bin` | Everybody | Administrators |
 | `releases` | This version and the one before | Everybody | Administrators |
 | `etc` | Settings, certificates and keys | Administrators and the service | Administrators and the service |
-| `var/lib` | Data. For an Indexer also its identity and the keys of the data, in `var/lib/identity` | Administrators and the service | Administrators and the service |
-| `var/spool` | Records of an Indexer that are not stored yet, and Telemetry of a Node that waits for its Indexer | Administrators and the service | Administrators and the service |
+| `var/lib` | Data. For an Indexer also its key | Administrators and the service | Administrators and the service |
+| `var/spool` | Telemetry of a Node that waits for its Indexer | Administrators and the service | Administrators and the service |
 | `var/log` | Logs. On Linux the system journal has them too | Administrators and the service | Administrators and the service |
 | `.installer` | The records of setup and its log `installation.log` | Administrators | Administrators |
 
@@ -134,7 +134,7 @@ Give `--data-dir` at the first installation. See [Setup options](commands.md#set
 | `D:\Data` | `D:\Data\PolarStrike\Suite\AtlasIndexer` |
 | `/srv/data` | `/srv/data/PolarStrike/Suite/AtlasIndexer` |
 
-An Indexer keeps its stored data and the records that are not stored yet there. A Control Plane keeps its database, its own events and the published packages there. Settings and keys stay in the installation folder, so a [backup](../infrastructure/back-up-and-move.md) needs both.
+An Indexer keeps its records and its key there. A Control Plane keeps its database, its own events and the published packages there. Its settings, and the settings and keys of a Control Plane, stay in the installation folder, so a [backup](../infrastructure/back-up-and-move.md) needs both.
 
 Two components can share one drive. The folder must be on a drive of this computer and must not be a link. On Linux it must not be in `/tmp` or `/var/tmp`, because the system deletes files there. Others may be able to create files beside it, but not to delete or take over the folder. Setup does not move data later. See [Move the data to another drive](../infrastructure/back-up-and-move.md#move-the-data-to-another-drive).
 
@@ -145,14 +145,14 @@ The Node has no such option. The folder for its waiting logs is set on the page 
 | Component | Port | Listens on | Who connects | Firewall |
 | --- | --- | --- | --- | --- |
 | Control Plane | 8443, HTTPS | All addresses | People and the API, and Nodes and Indexers that join | Must be open |
-| Control Plane | 8453, HTTPS with a client certificate | All addresses | Nodes and Indexers that have joined, and other Control Planes | Must be open |
+| Control Plane | 8453, HTTPS with a client certificate | All addresses | Nodes that have joined, and other Control Planes | Must be open |
 | Control Plane | 8090, HTTP | This computer only | Health checks. A [proxy](../infrastructure/install-the-control-plane.md#put-a-proxy-in-front-of-the-console) that you name can reach it from the network | Stays closed |
 | Web server of the Console | 8100, HTTPS with a client certificate | This computer only | The Control Plane, which passes on the pages | Stays closed |
 | Database of the Control Plane | 5433, TLS with a client certificate | This computer only | The Control Plane | Stays closed |
 | Database of the Control Plane | 5434, TLS with a client certificate | This computer only | Its own service, which leads the connections on | Stays closed |
 | Database of the Control Plane | 8454, TLS with a client certificate | All addresses, as long as there is more than one Control Plane | The other Control Planes | Open it between the hosts of your Control Planes. Where it is closed, port 8453 carries the same connection |
-| Atlas Indexer | 8444, HTTPS with a client certificate | All addresses | Control Plane, Nodes and other Indexers | Must be open |
-| Forecast Indexer | 8445, HTTPS with a client certificate | All addresses | Control Plane, Nodes and other Indexers | Must be open |
+| Atlas Indexer | 8444, gRPC with certificates on both sides | All addresses | Control Plane, Nodes and other Indexers | Must be open |
+| Forecast Indexer | 8445, gRPC with certificates on both sides | All addresses | Control Plane, Nodes and other Indexers | Must be open |
 | Node | 8092, HTTP | This computer only | Health checks | Stays closed |
 | Node with the role `gateway` | 11435, or the port in the Node Policy | As the Node Policy says | AI applications | Open it for your applications |
 | Node with the role `engine` | 8081, HTTPS with a client certificate, or the port in the Node Policy | As the Node Policy says | Gateways | Open it for your gateways |
@@ -161,7 +161,7 @@ When another program already uses a port that only this computer needs, setup ta
 
 The Keystone Scanner and the update service open no port. Who proves what on each connection is in [Connections between components](connections-between-components.md).
 
-A Node, an Indexer and the Keystone Scanner always start the connection to the Control Plane, so their hosts need a way out to it, and to every one when you have several. A Node also connects to the Indexers it sends Telemetry to.
+A Node and the Keystone Scanner always start the connection to the Control Plane, so their hosts need a way out to it, and to every one when you have several. A Node also connects to the Indexers it sends Telemetry to. An Indexer needs a way out to the Control Plane only while it joins and when it is uninstalled. Every Control Plane needs a way to the port of every Indexer.
 
 | System | Who opens the port |
 | --- | --- |

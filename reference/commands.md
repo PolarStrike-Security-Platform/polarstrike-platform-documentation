@@ -229,20 +229,17 @@ With a PostgreSQL of your own, `polarstrike-database protection --owner <role>` 
 
 ## Indexers
 
-The Atlas Indexer and the Forecast Indexer have the same commands. Beside [`find`](#find-a-control-plane-again), all of them need the service to be stopped, and refuse to work beside it.
+The Atlas Indexer and the Forecast Indexer have the same commands. All of them need the service to be stopped, and refuse to work beside it.
 
 | Command | What it does |
 | --- | --- |
-| `snapshot --to <folder>` | Copies the stored data to a new folder and reads every file back. |
-| `restore --from <folder>` | Brings back the hours of a snapshot that are missing here. Never replaces data. |
-| `restore --from <folder> --check` | Only tests the snapshot, the space and the rights. Changes nothing. |
-| `restore --from <folder> --from-another-indexer` | Restores a snapshot of another Indexer, or of this one before it was installed again, and trusts who signed its data. |
-| `restore --from <folder> --accept-missing-hours` | Restores a snapshot that is not complete. The hours it lacks are named first. |
-| `verify-integrity` | Compares all stored data with its checksums and signatures. Changes nothing. |
+| `snapshot --to <folder>` | Copies the records and the key of the Indexer to a new folder and reads every file back. |
+| `restore --from <folder>` | Brings a snapshot back to a computer that has no records. Never replaces data. |
+| `restore --from <folder> --check` | Only tests the snapshot and whether it can be restored here. Changes nothing. |
+| `verify-integrity` | Reads all stored data and compares it with its checksums. Changes nothing. |
 | `verify-integrity <index>` | The same for one Index. |
-| `recover-identity` | Writes a request for a new certificate when the old one has expired. |
 
-They say on the standard error what they do. With `--json`, the result is one object for a script.
+They say on the standard error how far they are. With `--json`, the result is one object for a script.
 
 ### Copy and restore the data
 
@@ -265,48 +262,26 @@ Start-Service polarstrike-atlas-indexer
 {% endtab %}
 {% endtabs %}
 
-The folder for the snapshot must not exist yet. In place of a folder you can give `s3://<bucket>/<prefix>`. The program then uses the access data in the settings of the Indexer.
+The folder for the snapshot must not exist yet.
 
-A snapshot holds the stored data and the legal holds. Two things are not in it:
+{% hint style="warning" %}
+The key of the Indexer is in the snapshot. Who has it can play this Indexer, so keep the snapshot as safe as the Indexer.
+{% endhint %}
 
-- The keys and the identity of the Indexer. Without them nobody can read the snapshot. [Copy them too](../infrastructure/back-up-and-move.md#make-a-snapshot-and-copy-the-keys).
-- Records that the Indexer has taken but not stored yet. They stay on the host.
+A snapshot holds every record that the Indexer had confirmed, and the legal holds. Nothing that it has taken is missing.
 
-When some hours cannot be copied, the command ends with 1. The file `snapshot.missing.jsonl` in the snapshot names each one and the reason.
-
-`restore` adds what is missing and never replaces data. So for a whole restore, begin with an empty Indexer. See [Restore on a new computer](../infrastructure/back-up-and-move.md#restore-on-a-new-computer). Legal holds come back too, except those that somebody has released here since then.
+`restore` needs an Indexer without records. See [Restore on a new computer](../infrastructure/back-up-and-move.md#restore-on-a-new-computer). Afterwards it is the same Indexer as before. On a new computer, join it with a new token: the Control Plane knows it again.
 
 | The command says | What to do |
 | --- | --- |
 | It works only while the Indexer is stopped | Stop the service, then run the command again. |
-| The folder of the older data is missing | Connect its drive. Without it the snapshot would not be complete. |
-| The snapshot has no legal holds | It is from a version that did not keep them, and it cannot be restored. Take a newer snapshot. |
-| The folder for the snapshot exists already | Name a new one. |
-
-A running Indexer can also make a snapshot by itself. Set the folder and the time between two of them in its settings file:
-
-```toml
-[storage]
-snapshot_dest = "/srv/backup/atlas-indexer"
-snapshot_interval_hours = 24
-snapshot_keep = 7
-```
-
-It makes the folder `<Indexer id>/snapshot-<time>` below this one, and always keeps as many complete snapshots as `snapshot_keep` says. The account of the service must be able to write there.
+| This Indexer has records, and a restore never replaces any | Restore on a computer without records, or move the folder that the sentence names away first. |
+| This computer is another Indexer already | Restore into a new installation, before it joins. |
+| The disk has too little room | Make room, or name a folder on another disk. |
 
 ### Check the stored data
 
-`verify-integrity` reads everything, so it can take hours on a large Indexer. When a file does not fit, the result names the file, the problem and what to do, and the command ends with 1. Do not delete the file: it can still be evidence.
-
-After a restore on an Indexer with another identity, the result names the key of the old Indexer once for all data that came from it. This is right: the data is whole, but another Indexer signed it.
-
-### Renew an expired certificate
-
-A running Indexer renews its certificate by itself. When it was off for so long that the certificate expired, the Control Plane no longer accepts it. `recover-identity` keeps the identity and the data:
-
-1. Stop the service and run `polarstrike-indexer recover-identity`. It writes the file `identity-recovery.json` into the folder you are in. `--to <file>` names another one. On Linux the account of the service must be able to write there.
-2. Open the Indexer in the Console and go to **Identity renewal**. Under **Public recovery request**, choose the file and approve it before the time that the command showed. The file holds no secret.
-3. On Linux, start the service. On Windows the command has started it already. The Indexer takes its new certificate.
+`verify-integrity` reads everything, so it can take hours on a large Indexer. When a file is not as it was written, the result names it and the command ends with 1. Delete nothing and start the service: the Indexer gets the file from another Indexer that has it. An Indexer that stores alone needs the file from a snapshot, where it has the same name.
 
 ## Node
 

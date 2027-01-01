@@ -15,9 +15,8 @@ What happened without a person is on [its own page](atlas.md).
 
 | Code | Event | Severity | What it means |
 | --- | --- | --- | --- |
-| `ATLAS-2013` | Indexer retired (`indexer.decommissioned`) | Medium | It takes no more records. Its data is on other Indexers. |
-| `ATLAS-2014` | Indexer removed (`indexer.revoked`) | High | It is refused from now on and must join again to come back. |
-| `ATLAS-2015` | Taking of records by an Indexer changed (`indexer.ingest_admission`) | Medium | The Indexer was told to take records or to stop. The record holds how far it is. |
+| `ATLAS-2014` | Indexer removed (`indexer.revoked`) | High | It is refused from now on, and nobody can search what it holds. It comes back only with a new token. |
+| `ATLAS-2015` | Taking of records by an Indexer changed (`indexer.ingest_admission`) | Medium | New records go to the other Indexers of its technology, or they go to it again. What it holds is searched as before. |
 | `ATLAS-2016` | Trouble of a source acknowledged (`source.health.acknowledged`) | Info | Somebody looks at it. |
 | `ATLAS-2017` | Trouble of a source waived (`source.health.issue_waived`) | Low | Somebody decided that it stays as it is. |
 | `ATLAS-2018` | Source works again (`source.health.recovery_verified`) | Info | Its records arrive as before. |
@@ -37,7 +36,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-3018` | Index open for writing (`index.read_only_disabled`) | Low | New records are accepted again. |
 | `ATLAS-3019` | Legal hold placed on an Index (`index.legal_hold_placed`) | Medium | The records that it covers are not deleted until the hold is released. |
 | `ATLAS-3020` | Legal hold of an Index released (`index.legal_hold_released`) | Medium | Records that only this hold covered can be deleted again. |
-| `ATLAS-3022` | Place of an Index checked (`index.placement_reconciled`) | Info | It is on the Indexers it belongs to. |
 | `ATLAS-3024` | Data View added (`data_view.create`) | Low | People can search the Indexes in it under one name. |
 | `ATLAS-3025` | Data View changed (`data_view.update`) | Low | Searches that use it read other Indexes or fields. |
 | `ATLAS-3026` | Data View removed (`data_view.delete`) | Low | Dashboards and searches that used it show an error. |
@@ -46,7 +44,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-3031` | Two persons or devices merged (`entity.merged`) | Low | They turned out to be the same. |
 | `ATLAS-3032` | Person or device split (`entity.split`) | Low | It turned out to be two. |
 | `ATLAS-3033` | Decision about a person or device taken back (`entity.decision_reverted`) | Low | It is as it was before. |
-| `ATLAS-3034` | Check of the place of an Index requested (`index.placement_reconciliation_requested`) | Info | It is moved to the Indexers it belongs to if it is on others. |
 | `ATLAS-3048` | Index put into the bin (`index.removed`) | High | Nobody can search it or write to it. Its records are deleted for good at the time in the record. |
 | `ATLAS-3049` | Index taken out of the bin (`index.restored`) | Medium | It is open again, with every record that it had. |
 | `ATLAS-3050` | Records of an Index deleted (`index.records_deleted`) | High | No search finds them any more. The record says how many and why, and never what was searched for. |
@@ -84,9 +81,7 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-5035` | Baseline switched off (`baseline.disable`) | Low | It raises no alerts until it is switched on again. |
 | `ATLAS-5036` | Baseline replaced (`baseline.superseded`) | Info | A newer one is used. |
 | `ATLAS-5037` | Baseline turned into a Detection Rule (`baseline.migrated_to_rule`) | Info | The rule does the same work. |
-| `ATLAS-5038` | Indexer changed (`indexer.update`) | Low | Its name or another detail is different. |
-| `ATLAS-5039` | Settings of an Indexer changed (`indexer.configuration.updated`) | Low | The Indexer takes them at its next contact. |
-| `ATLAS-5040` | Settings of an Indexer sent again (`indexer.configuration.payload_refreshed`) | Info | Something its settings are made from has changed. |
+| `ATLAS-5038` | Indexer renamed (`indexer.update`) | Low | Searches and rules with its old name find nothing new. |
 | `ATLAS-5041` | Own settings of an Indexer changed (`indexer.configuration.overrides_updated`) | Low | This Indexer differs from its Indexer Policy. |
 | `ATLAS-5042` | Indexer Policy given to an Indexer (`indexer.configuration.policy_assigned`) | Low | The Indexer works with this policy. |
 | `ATLAS-5043` | Indexer follows the general Indexer Policy (`indexer.configuration.policy_inherited`) | Low | It has no policy of its own any more. |
@@ -147,8 +142,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-6008` | Erasing all data of a tenant approved (`realm.crypto_erase.approved`) | High | Nobody can read or store its data any more. Its Indexers delete every record, which begins after an hour. |
 | `ATLAS-6009` | Erasing all data of a tenant rejected (`realm.crypto_erase.rejected`) | Low | The data stays. |
 | `ATLAS-6010` | Request to erase all data of a tenant withdrawn (`realm.crypto_erase.withdrawn`) | Info | The data stays. |
-| `ATLAS-6011` | Identity of an Indexer renewed (`indexer.identity.renewal`) | Low | It gets a new key and certificate. The record holds how far it is. |
-| `ATLAS-6012` | Storage key of an Indexer replaced (`indexer.storage_key.rotate`) | Medium | New data is encrypted with the new key. |
 | `ATLAS-6013` | Password of a source replaced (`source_http_push_credential.rotate`) | Medium | Whoever sends records needs the new one. |
 | `ATLAS-6201` | Data was searched (`data.searched`) | Info | The record names who searched, in which Indexes and with which search. |
 | `ATLAS-6202` | Data was exported (`data.exported`) | Low | Records left the platform as a file. The record names who took them and how many. |
@@ -181,8 +174,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-7056` | Proof added to a step of a playbook (`soar_step.add_evidence`) | Info | The record names it. |
 | `ATLAS-7057` | Playbook goes on (`soar_step.resume`) | Info | The step it waited for is settled. |
 | `ATLAS-7058` | Decision about a step given up (`soar_step.decision_abandoned`) | Low | The step still waits. |
-| `ATLAS-7059` | Maintenance of an Indexer (`indexer.maintenance`) | Low | The files of an Indexer are checked. The record holds how far it is. |
-| `ATLAS-7060` | Maintenance of an Indexer reviewed (`indexer.maintenance_review`) | Low | A person decided what happened after a result that was not clear. |
 | `ATLAS-7061` | Saved search added (`log_saved_search.create`) | Info | It can be run again and on a schedule. |
 | `ATLAS-7062` | Saved search changed (`log_saved_search.update`) | Info | The next run uses the new version. |
 | `ATLAS-7063` | Saved search removed (`log_saved_search.delete`) | Info | Its schedule ends. |

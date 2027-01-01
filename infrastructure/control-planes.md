@@ -110,7 +110,8 @@ While your key service is silent, the keys that were open go on for 24 hours. Wh
 | From | To | Port | For |
 | --- | --- | --- | --- |
 | People | Leader and replicas | 8443 | The Console |
-| Nodes, Indexers and hosts that join | Leader and replicas | 8443 and 8453 | Joining, settings and reports |
+| Nodes and hosts that join | Leader and replicas | 8443 and 8453 | Joining, settings and reports |
+| Leader and replicas | Indexers | 8444 for Atlas, 8445 for Forecast | Settings, orders, searches and the health of each Indexer |
 | Every Control Plane | Every other Control Plane | 8453 | Requests that they pass to each other, and the data of the platform where port 8454 is closed |
 | Every Control Plane | Every other Control Plane | 8454 | The data of the platform |
 
