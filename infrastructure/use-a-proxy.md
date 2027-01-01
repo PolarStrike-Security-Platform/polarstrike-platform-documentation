@@ -24,7 +24,7 @@ Only addresses that start with `https`.
 | --- | --- |
 | Control Plane | Releases and packs, threat feeds and TAXII servers, integrations and webhooks, OIDC providers, the AI models of a provider, the sources that Atlas pulls, and the scans of clouds and code servers that the Control Plane runs itself |
 | Node | The sources outside that an input pulls, the AI providers behind Frontier, and the scans of clouds and code servers by Keystone |
-| Indexer | The snapshots in an object store |
+| Indexer | The old records that go to an [object storage](object-storage-for-old-records.md) and are read there |
 
 These are always asked directly:
 

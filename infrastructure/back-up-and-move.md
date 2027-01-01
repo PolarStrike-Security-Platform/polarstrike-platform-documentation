@@ -204,7 +204,9 @@ $component = "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer"
 {% endtab %}
 {% endtabs %}
 
-The Control Plane knows its key, so it is the same Indexer as before, with its name, its policy and its records.
+The Control Plane knows its key, so it is the same Indexer as before, with its name, its policy and its records. Do not remove it in the Console meanwhile: when other Indexers stay, a removed one comes back only as a new and empty one.
+
+When another Indexer [keeps a copy](plan-your-indexers.md#keep-a-copy-on-another-computer), you need no snapshot after the loss of a computer. Remove the lost Indexer, and the copy goes on for it. Then add a new one with a new token.
 
 A License belongs to the deployment. So a Control Plane that you restored with its keys goes on with it on new hardware, and the next request file takes it over for the new computer. See [Import a License](../administration/import-a-license.md#when-the-computer-of-the-license-is-gone).
 

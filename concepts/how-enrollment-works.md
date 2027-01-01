@@ -19,7 +19,7 @@ Enrollment turns a host into a Node or an Indexer that the Control Plane trusts.
 
 | | Node, one host | Node, many hosts | Indexer |
 | --- | --- | --- | --- |
-| What it is bound to | The Node Policy, its roles and the Node group. Nobody has to name the policy on the host | The Node Policy, its roles, the Node group and, if you name them, the networks hosts may enroll from | Whether the Indexer is for Atlas or for Forecast |
+| What it is bound to | The Node Policy, its roles and the Node group. Nobody has to name the policy on the host | The Node Policy, its roles, the Node group and, if you name them, the networks hosts may enroll from | Whether the Indexer is for Atlas or for Forecast, and whether it takes new records or keeps a copy |
 | How long it lives | 1 hour | 1, 7, 30, 90 or 365 days | 1 hour |
 | How many times it works | Once | Once per Node, up to the count you set | Once |
 | If you close the sheet before the hosts connect | The token is withdrawn | The token stays valid until it expires, is used up or is revoked | The token is withdrawn |

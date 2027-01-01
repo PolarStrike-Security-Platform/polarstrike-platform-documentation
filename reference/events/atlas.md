@@ -45,6 +45,10 @@ What people did is on [its own page](atlas-audit.md).
 | `ATLAS-2030` | A legal hold that only an Indexer knew is in the list again (`legal_hold.found`) | Medium | The records stay as they are held. The database came back from a copy that is older than the hold. | Check the hold on the page of its Index. |
 | `ATLAS-2031` | How an Indexer is could not be written down (`indexer.state_not_written`) | Low | Its page shows the state from before. After a minute and a half it counts as away, although it answers. The database did not take the change. | Check the database. It is written down with the next state, every 30 seconds. |
 | `ATLAS-2032` | An Indexer knows a newer list of the Control Planes than the database (`indexer.knows_more`) | Medium | It keeps its own list until the platform has taken over what it knows. Everything else goes on. The database came back from an older copy. | Nothing. The platform asks all Indexers and says what it found. |
+| `ATLAS-2033` | The Indexers that work together were told who they are (`indexer.stated`) | Low | A new one was named, one was given up for good, or one has another address. Each of them gets the new list. Somebody joined or removed an Indexer, or moved one. | Nothing. |
+| `ATLAS-2034` | The Indexers could not be told who works together (`indexer.not_stated`) | Medium | They go on with the list of before. A new Indexer gets no records until it is named. The database did not answer, or an Indexer gave an answer that cannot be read. | It is tried again every few seconds. If it repeats, read the message. |
+| `ATLAS-2035` | An Indexer works with the others now (`indexer.works_with_others`) | Low | New records go to it, and searches read what it has. It joined, and all Indexers that can be reached know it. | Nothing. |
+| `ATLAS-2036` | An Index is made again, because no Indexer had it (`index.made_anew`) | Medium | It holds no records yet. Nothing was lost: none was ever stored in it. The Indexer that began to make it was lost before another one had it. | Nothing. |
 
 ## Data
 

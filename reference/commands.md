@@ -270,7 +270,7 @@ The key of the Indexer is in the snapshot. Who has it can play this Indexer, so 
 
 A snapshot holds every record that the Indexer had confirmed, and the legal holds. Nothing that it has taken is missing.
 
-`restore` needs an Indexer without records. See [Restore on a new computer](../infrastructure/back-up-and-move.md#restore-on-a-new-computer). Afterwards it is the same Indexer as before. On a new computer, join it with a new token: the Control Plane knows it again.
+`restore` needs an Indexer without records. See [Restore on a new computer](../infrastructure/back-up-and-move.md#restore-on-a-new-computer). Afterwards it is the same Indexer as before. On a new computer, join it with a new token: the Control Plane knows it again. An Indexer that was removed in the Console while others stayed does not come back with its snapshot. See [Remove an Indexer](../infrastructure/manage-an-indexer.md#remove-an-indexer).
 
 | The command says | What to do |
 | --- | --- |
@@ -281,7 +281,14 @@ A snapshot holds every record that the Indexer had confirmed, and the legal hold
 
 ### Check the stored data
 
-`verify-integrity` reads everything, so it can take hours on a large Indexer. When a file is not as it was written, the result names it and the command ends with 1. Delete nothing and start the service: the Indexer gets the file from another Indexer that has it. An Indexer that stores alone needs the file from a snapshot, where it has the same name.
+`verify-integrity` reads everything, so it can take hours on a large Indexer. It reads one Indexer: run it on each one that you want to check. Meanwhile the other Indexers go on, and with [a copy](../infrastructure/plan-your-indexers.md#keep-a-copy-on-another-computer) every search still finds everything. Old records that lie in an object storage are not read.
+
+When a file is not as it was written, the result names it and the command ends with 1. Delete nothing and start the service:
+
+| The other Indexers | What to do |
+| --- | --- |
+| One of them keeps a copy, or this one is the copy | Nothing. The Indexer fetches the file from the one that has it too. |
+| None of them has these records | Take the file from a snapshot, where it has the same name. Other Indexers that take new records have only their own part, so they cannot help. |
 
 ## Node
 

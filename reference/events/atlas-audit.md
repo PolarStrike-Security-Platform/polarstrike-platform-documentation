@@ -132,6 +132,8 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-5106` | Intelligence source removed (`threat_intelligence_source.delete`) | Low | Its values are not looked for any more. |
 | `ATLAS-5107` | Intelligence source switched on (`threat_intelligence_source.enable`) | Low | Its values are looked for in new events. |
 | `ATLAS-5108` | Intelligence source switched off (`threat_intelligence_source.disable`) | Low | Its values are not looked for. |
+| `ATLAS-5112` | Object storage of the Indexers set (`indexer_object_storage.set`) | Medium | Old records go there from now on. Those at another place are missing in searches until it is set again. |
+| `ATLAS-5113` | Object storage of the Indexers taken away (`indexer_object_storage.removed`) | High | Old records stay on the Indexers. Those in the storage are missing in searches until it is set again. |
 
 ## Access and security
 

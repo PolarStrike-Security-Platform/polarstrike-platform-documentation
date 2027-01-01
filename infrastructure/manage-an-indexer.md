@@ -18,6 +18,7 @@ updatedAt: "2027-01-01"
 | Keep new records away from it | [Let an Indexer take no new records](#let-an-indexer-take-no-new-records) |
 | Rename or update it | [Act on an Indexer](#act-on-an-indexer) |
 | Take it out of service | [Remove an Indexer](#remove-an-indexer) |
+| Let old records leave the disks | [Move old records to an object storage](object-storage-for-old-records.md) |
 
 ## Find an Indexer
 
@@ -82,13 +83,16 @@ Do one of these before the disk is full:
 - Make the disk of the Indexer larger.
 - Add an Indexer. See [Enroll an Indexer](enroll-an-indexer.md).
 - Keep fewer days of the Indexes that take the most room. See [Track cost and capacity](/docs/atlas/data-management/cost-and-capacity.md).
+- Let old records go to an object storage. See [Move old records to an object storage](object-storage-for-old-records.md).
+
+A second Indexer that takes new records takes its part of them from then on. It does not empty the first one: what is stored there stays until its days are over. An Indexer that keeps a copy makes no room on the others.
 
 What a full Indexer does:
 
 | Data | What happens |
 | --- | --- |
 | Stored logs | They stay. Nothing is deleted before its days are over because a disk is full. Searches work as before. |
-| New logs | They are refused, and the sender keeps them and tries again. A Node keeps them on its own disk and deletes none of them. When too many logs wait for this Indexer, the inputs that send to it and can wait stop reading and go on at the same place later. See [When logs wait on a Node](manage-a-node.md#when-logs-wait-on-a-node). |
+| New logs | They go to another Indexer of the same technology that takes new records. Without one they are refused, and the sender keeps them and tries again. A Node keeps them on its own disk and deletes none of them. When too many logs wait for this Indexer, the inputs that send to it and can wait stop reading and go on at the same place later. See [When logs wait on a Node](manage-a-node.md#when-logs-wait-on-a-node). |
 | Deletions | They still work. The Indexer keeps a small part of the reserve for them, so you can always make room. |
 
 ## Change its policy
@@ -102,6 +106,8 @@ Use this before you change the computer of an Indexer, or before you remove the 
 1. Select **Take no new records** under **Actions**, and confirm it.
 2. New records go to the other Indexers of the same technology. While there is no other one, they wait where they are sent from. The ports of the Indexer close. Searches still read what it holds.
 3. **Take new records again** brings it back.
+
+An Indexer that keeps a copy takes no new records in any case, and goes on with its copy.
 
 ## Act on an Indexer
 
@@ -120,16 +126,29 @@ The section **Software** shows the version of the Indexer and what comes next. W
 ## Remove an Indexer
 
 1. Select **Remove** under **Actions**, and type the name of the Indexer. For several Indexers, tick them in the list, select **Remove** and type `REMOVE`.
-2. When it still holds records, or does not answer, nothing is removed yet. The dialog says how many records it holds. Tick **The records may stay behind on the disk, where nobody can search them.** and select **Remove** again, or cancel and keep the Indexer until its records are old enough to go.
+2. When it still holds records, or does not answer, nothing is removed yet. The dialog says how many records it holds and what becomes of them. Tick **The records may stay behind on the disk, where nobody can search them.** and select **Remove** again, or cancel and keep the Indexer until its records are old enough to go.
 3. Remove the software on its computer. See [Remove software from a host](remove-software.md).
 
 {% hint style="warning" %}
-Nobody can search the records of a removed Indexer, and they are not on another one. They stay on its disk until you erase it. See [Erase what is left](remove-software.md#erase-what-is-left).
+A removal is for good. An Indexer that is only away, or whose computer you repair, is not removed: it comes back with everything it holds.
 {% endhint %}
 
-Its name is free again at once. The Indexer can join again with a token that you make after the removal. It is then the same Indexer with the same records.
+What happens with its records depends on the other Indexers of the tenant:
 
-Records that waited for this Indexer go to another Indexer of the same technology, and none of them is stored twice. While an Indexer is only away, its records wait for it.
+| The others | Its records |
+| --- | --- |
+| One of them keeps a copy | The copy goes on for it, and searches find its records there. What the copy had not fetched yet is lost. |
+| None of them keeps a copy | Nobody can search its records any more. They stay on its disk until you erase it. See [Erase what is left](remove-software.md#erase-what-is-left). |
+| It was an Indexer that keeps a copy | Nothing is missing. The others have what they took. |
+
+So nothing is lost when you do it in this order: select **Take no new records**, leave the Indexer running for some minutes so that the copy fetches the rest, and remove it then. When it was the last one that takes new records, add another one: a copy does not take them.
+
+Its name is free again at once. New records that waited for this Indexer go to another one that takes new records, and none of them is stored twice. While an Indexer is only away, searches read the copy, and its Nodes send to the others.
+
+**To let it come back,** make a new token after the removal:
+
+- When other Indexers of the same technology stayed in the tenant, it comes back only as a new and empty one. They went on without it, so its old records do not count any more. Remove the software, [erase what is left](remove-software.md#erase-what-is-left), and install it anew. This is true for a snapshot of it too.
+- When it was the only one, it is the same Indexer with the same records again.
 
 ## Who can do what
 
@@ -147,6 +166,7 @@ Records that waited for this Indexer go to another Indexer of the same technolog
 | --- | --- | --- |
 | **Remove** says that the Indexer holds records | Nobody could search them after the removal. | Keep the Indexer, or say that they may stay behind. |
 | **Remove** says that the Indexer does not answer | Nobody knows what it holds. | Start it, or say that its records may stay behind. |
+| The join says that the Indexer was removed, and that the others went on without it | It was removed for good, and its folder still has its old records. | Empty the folder of its records, and let it join as a new one. |
 | The Indexer does not answer | Its service stopped, or the Control Plane cannot reach its address. The Control Plane calls the Indexer, so the way from the Control Plane to this port must be open. | Open **Commands on the host** for the status and the log. See [Repair or recover an installation](repair-or-recover-an-installation.md). |
 | One of its inputs is not open | Another program uses the port, or the address is not on this computer. The section **Inputs** says which. | Free the port, or change it in the pack. The Indexer tries again by itself. |
 

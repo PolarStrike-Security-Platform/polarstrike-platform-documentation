@@ -18,7 +18,7 @@ With a Control Plane replica in a second building, the platform works on in both
 | Know what customers may get twice | [What can happen twice](#what-can-happen-twice) |
 | Give an order about a building | [Orders about a building](#orders-about-a-building) |
 
-You need a replica in each building, and Indexers in each building that have a copy of the logs. [Several Control Planes](control-planes.md) says how to add a replica and how to choose its building.
+You need a replica in each building. Each building also needs an Indexer that takes new records, so that its Nodes can send there, and one that keeps a copy of everything. Give the two copies different numbers, so that each building has a whole one. See [Keep a copy on another computer](plan-your-indexers.md#keep-a-copy-on-another-computer). [Several Control Planes](control-planes.md) says how to add a replica and how to choose its building.
 
 ## While both work alone
 

@@ -1,8 +1,8 @@
 ---
-description: "Enroll an Indexer for Atlas or Forecast: choose which one, run the join command on the host, and wait until the Indexer connects."
+description: "Enroll an Indexer for Atlas or Forecast: choose which one and what it is for, run the join command on the host, and wait until the Indexer connects."
 tags: [Platform, Infrastructure, Indexers, Enrollment]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Enroll an Indexer
@@ -27,6 +27,23 @@ Open **Infrastructure**, **Indexers** and select **Add Indexer**. Under **Which 
 2. **Forecast Indexer**: for intelligence sources, observations and activity.
 
 When the License covers only one of them, the button names it, for example **Add Atlas Indexer**, and opens the sheet at once. This is fixed from the Indexer's first connection and cannot change later.
+
+## Choose what it is for
+
+The sheet asks what the new Indexer does, and the token carries the answer:
+
+| Choice | What the Indexer does |
+| --- | --- |
+| Take new records | It shares the new records with the other Indexers of the same technology. The first Indexer of a tenant always does this. |
+| Keep a copy | It takes no new records and keeps a copy of everything that the others hold, so searches find it also while they are away. Its disk needs room for all of it. |
+
+Several Indexers can keep one copy together when the disk of one is too small. They have the same number of the copy. Without such a need, leave the number at 1.
+
+{% hint style="warning" %}
+Choose it now. It is fixed with the token and never changes afterwards. See [Keep a copy on another computer](plan-your-indexers.md#keep-a-copy-on-another-computer).
+{% endhint %}
+
+A new Indexer shows up in the list at once. It gets records as soon as all the other Indexers that can be reached know it, which takes some seconds. A copy that is added later fetches everything that is there already. This can take hours with much data, and searches go on meanwhile.
 
 ## Run the join command and wait
 
@@ -85,7 +102,7 @@ sudo ufw allow 8444/tcp
 {% endtab %}
 {% endtabs %}
 
-Every Node that sends Telemetry, every Control Plane, and the other Indexers that hold copies of the same Indexes must reach this port. Nothing else needs it.
+Every Node that sends Telemetry, every Control Plane, and all other Indexers of the same technology in this tenant must reach this port. Nothing else needs it. Indexers speak with each other in both directions, so open it on each of them.
 
 An Atlas Indexer and a Forecast Indexer can run on one host, each with its own port, service and data. Run the join command of each, one after the other.
 
@@ -103,6 +120,7 @@ An Atlas Indexer and a Forecast Indexer can run on one host, each with its own p
 | "No installed, licensed technology can own an Indexer on this installation." | The License covers neither Atlas nor Forecast. | Check the License. See [Troubleshoot licensing](../troubleshooting/troubleshoot-licensing.md). |
 | "Licensing status is unavailable, so no technology can be chosen for a new Indexer." | The Console could not read the License state. | Try again in a moment. |
 | "Publish a package of the Atlas Indexer first." | No package of this Indexer is published. | Publish one under **Software**, in Platform administration. See [Publish installer artifacts](publish-installers.md). |
+| "There is no Indexer whose records another one could copy. Add one that takes new records first." | This would be the first Indexer of this technology, and it is to keep a copy. | Add one that takes new records, then the copy. |
 | **Add Indexer** cannot be selected | You lack the permission to add Indexers. The tooltip says so. | Ask an administrator. |
 | The Indexer is in the list, but Nodes cannot send to it | Its port is closed in a firewall. | [Open the port](#open-the-port-of-the-indexer). |
 | **Enrollment needs attention** | The token expired, was revoked or was refused. | Select **New token** and run the new command. See [Troubleshoot enrollment](../troubleshooting/troubleshoot-enrollment.md). |
@@ -110,6 +128,7 @@ An Atlas Indexer and a Forecast Indexer can run on one host, each with its own p
 ## Next steps
 
 - [Manage an Indexer](manage-an-indexer.md)
+- [Move old records to an object storage](object-storage-for-old-records.md)
 - [Back up an Indexer](back-up-and-move.md#back-up-an-indexer)
 - [Publish an Indexer Policy](publish-an-indexer-policy.md)
 - [Manage enrollment and uninstall tokens](manage-tokens.md)

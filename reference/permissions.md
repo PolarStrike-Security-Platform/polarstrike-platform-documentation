@@ -45,7 +45,7 @@ The permissions of a technology are listed in its own documentation.
 | `policies:activate` | Publish Node Policies and run staged rollouts |
 | `indexers:read`, `indexers:manage` | View Indexers; rename and remove them |
 | `indexers:enroll` | Create and revoke Indexer enrollment and uninstall tokens |
-| `indexers:configure` | Assign a policy to an Indexer, and change the settings of one host |
+| `indexers:configure` | Assign a policy to an Indexer, change the settings of one host, and set the object storage for old records |
 | `indexers:drain` | Let an Indexer take no new records, or take them again |
 | `indexer_policies:read`, `indexer_policies:manage`, `indexer_policies:activate` | View, edit, publish and assign Indexer Policies |
 | `indexer_groups:read`, `indexer_groups:manage` | View and manage Indexer groups |

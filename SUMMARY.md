@@ -65,6 +65,7 @@
 * [Group Nodes](infrastructure/group-nodes.md)
 * [Manage enrollment and uninstall tokens](infrastructure/manage-tokens.md)
 * [Manage an Indexer](infrastructure/manage-an-indexer.md)
+* [Move old records to an object storage](infrastructure/object-storage-for-old-records.md)
 * [Publish an Indexer Policy](infrastructure/publish-an-indexer-policy.md)
 * [Update Nodes, Indexers and the Control Plane](infrastructure/update-software.md)
 * [Restart a computer](infrastructure/restart-computers.md)
