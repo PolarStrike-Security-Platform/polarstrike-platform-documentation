@@ -28,18 +28,16 @@ What happened without a person is on [its own page](atlas.md).
 | --- | --- | --- | --- |
 | `ATLAS-3010` | Index added (`index.create`) | Low | Records can be written to it. |
 | `ATLAS-3011` | Index changed (`index.update`) | Low | Its settings are different. |
-| `ATLAS-3012` | Deletion of an Index requested (`index.delete`) | High | Every record in it is deleted once the deletion is approved. |
-| `ATLAS-3013` | Deletion of an Index approved (`index.deletion.approved`) | High | Every record in it is being deleted. |
+| `ATLAS-3012` | Deletion of an Index requested (`index.delete`) | High | Another administrator has to approve it. Until then nothing changes. |
+| `ATLAS-3013` | Deletion of an Index approved (`index.deletion.approved`) | High | It goes into the bin. Its records are deleted for good when its time there is over. |
 | `ATLAS-3014` | Deletion of an Index rejected (`index.deletion.rejected`) | Low | The Index stays. |
 | `ATLAS-3015` | Request to delete an Index withdrawn (`index.deletion.withdrawn`) | Info | The Index stays. |
 | `ATLAS-3016` | Time records are kept changed (`index.retention_changed`) | Medium | Records older than the new time are deleted. |
 | `ATLAS-3017` | Index closed for writing (`index.read_only_enabled`) | Low | It can be searched. New records are refused. |
 | `ATLAS-3018` | Index open for writing (`index.read_only_disabled`) | Low | New records are accepted again. |
-| `ATLAS-3019` | Index protected from deletion (`index.legal_hold_placed`) | Medium | No record in it is deleted until the protection ends. |
-| `ATLAS-3020` | Protection of an Index ended (`index.legal_hold_released`) | Medium | Old records are deleted again. |
-| `ATLAS-3021` | Index changed on its Indexers (`index.mutation`) | Low | The change of an Index is being carried out. The record holds how far it is. |
+| `ATLAS-3019` | Legal hold placed on an Index (`index.legal_hold_placed`) | Medium | The records that it covers are not deleted until the hold is released. |
+| `ATLAS-3020` | Legal hold of an Index released (`index.legal_hold_released`) | Medium | Records that only this hold covered can be deleted again. |
 | `ATLAS-3022` | Place of an Index checked (`index.placement_reconciled`) | Info | It is on the Indexers it belongs to. |
-| `ATLAS-3023` | Values in an Index erased (`index.redact`) | Medium | The named values cannot be read any more. |
 | `ATLAS-3024` | Data View added (`data_view.create`) | Low | People can search the Indexes in it under one name. |
 | `ATLAS-3025` | Data View changed (`data_view.update`) | Low | Searches that use it read other Indexes or fields. |
 | `ATLAS-3026` | Data View removed (`data_view.delete`) | Low | Dashboards and searches that used it show an error. |
@@ -49,6 +47,10 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-3032` | Person or device split (`entity.split`) | Low | It turned out to be two. |
 | `ATLAS-3033` | Decision about a person or device taken back (`entity.decision_reverted`) | Low | It is as it was before. |
 | `ATLAS-3034` | Check of the place of an Index requested (`index.placement_reconciliation_requested`) | Info | It is moved to the Indexers it belongs to if it is on others. |
+| `ATLAS-3048` | Index put into the bin (`index.removed`) | High | Nobody can search it or write to it. Its records are deleted for good at the time in the record. |
+| `ATLAS-3049` | Index taken out of the bin (`index.restored`) | Medium | It is open again, with every record that it had. |
+| `ATLAS-3050` | Records of an Index deleted (`index.records_deleted`) | High | No search finds them any more. The record says how many and why, and never what was searched for. |
+| `ATLAS-3051` | Deletion of records stopped (`index.records_deletion_stopped`) | Medium | Records whose bytes were still on the disks are found again. |
 
 ## Settings and policies
 
@@ -141,8 +143,8 @@ What happened without a person is on [its own page](atlas.md).
 
 | Code | Event | Severity | What it means |
 | --- | --- | --- | --- |
-| `ATLAS-6007` | Erasing all data of a tenant requested (`realm.crypto_erase`) | High | Its keys are destroyed once this is approved. Nobody can read the data after that. |
-| `ATLAS-6008` | Erasing all data of a tenant approved (`realm.crypto_erase.approved`) | High | Its keys are being destroyed. |
+| `ATLAS-6007` | Erasing all data of a tenant requested (`realm.crypto_erase`) | High | Another administrator has to approve it. Until then nothing changes. |
+| `ATLAS-6008` | Erasing all data of a tenant approved (`realm.crypto_erase.approved`) | High | Nobody can read or store its data any more. Its Indexers delete every record, which begins after an hour. |
 | `ATLAS-6009` | Erasing all data of a tenant rejected (`realm.crypto_erase.rejected`) | Low | The data stays. |
 | `ATLAS-6010` | Request to erase all data of a tenant withdrawn (`realm.crypto_erase.withdrawn`) | Info | The data stays. |
 | `ATLAS-6011` | Identity of an Indexer renewed (`indexer.identity.renewal`) | Low | It gets a new key and certificate. The record holds how far it is. |

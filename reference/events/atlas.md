@@ -44,6 +44,8 @@ What people did is on [its own page](atlas-audit.md).
 | `ATLAS-2026` | The orders of an Indexer could not be compared with the database (`indexer.orders_not_compared`) | Low | New orders are signed and kept. The Indexer gets them when it answers. The Indexer is stopped, busy or not reachable. | Check the Indexer when it repeats. |
 | `ATLAS-2027` | An Indexer holds an order that this deployment did not sign (`indexer.order_not_ours`) | High | The order is not taken in. While it is there, the Indexer removes no records. The Indexer belonged to another deployment, or the key of this one was lost. | Compare the Indexer with the deployment it came from before anything is deleted on it. |
 | `ATLAS-2028` | An Indexer did not take its new settings (`indexer.settings_refused`) | High | It goes on with the settings before. A parser or a port in the settings needs another version of the Indexer. | Update the Indexer, or undo the last change of its packs or its policy. |
+| `ATLAS-2029` | What was done with an Index reaches its Indexers later (`index.orders_delayed`) | Low | It is written down, and it is tried again within seconds. The database or an Indexer did not answer. | Nothing. If it repeats, check the Indexers. |
+| `ATLAS-2030` | A legal hold that only an Indexer knew is in the list again (`legal_hold.found`) | Medium | The records stay as they are held. The database came back from a copy that is older than the hold. | Check the hold on the page of its Index. |
 
 ## Data
 
