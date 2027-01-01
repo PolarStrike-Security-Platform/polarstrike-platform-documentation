@@ -44,6 +44,7 @@ What people did is on [its own page](atlas-audit.md).
 | `ATLAS-2029` | What was done with an Index reaches its Indexers later (`index.orders_delayed`) | Low | It is written down, and it is tried again within seconds. The database or an Indexer did not answer. | Nothing. If it repeats, check the Indexers. |
 | `ATLAS-2030` | A legal hold that only an Indexer knew is in the list again (`legal_hold.found`) | Medium | The records stay as they are held. The database came back from a copy that is older than the hold. | Check the hold on the page of its Index. |
 | `ATLAS-2031` | How an Indexer is could not be written down (`indexer.state_not_written`) | Low | Its page shows the state from before. After a minute and a half it counts as away, although it answers. The database did not take the change. | Check the database. It is written down with the next state, every 30 seconds. |
+| `ATLAS-2032` | An Indexer knows a newer list of the Control Planes than the database (`indexer.knows_more`) | Medium | It keeps its own list until the platform has taken over what it knows. Everything else goes on. The database came back from an older copy. | Nothing. The platform asks all Indexers and says what it found. |
 
 ## Data
 
