@@ -2,7 +2,7 @@
 description: "Create a Node Policy with the roles a host runs, set each role's settings, and publish it to its Nodes at once or in staged batches."
 tags: [Platform, Infrastructure, Node Policy]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Create and publish a Node Policy
@@ -14,6 +14,7 @@ A Node Policy is everything a Node runs: its roles and the settings of each role
 | See every Node Policy | [Find a Node Policy](#find-a-node-policy) |
 | Start a new policy | [Create the policy](#create-the-policy) |
 | Change what a policy sets | [Edit and save a draft](#edit-and-save-a-draft) |
+| Choose the Index that the records go into | [Where the records go](#where-the-records-go) |
 | Send a change to the Nodes | [Publish to Nodes](#publish-to-nodes) |
 | Send it to a few Nodes at a time | [Publish in staged batches](#publish-in-staged-batches) |
 | Go back to an earlier revision | [Restore an earlier revision](#restore-an-earlier-revision) |
@@ -57,10 +58,24 @@ For one host that collects Atlas Telemetry, scans for Keystone and guards AI tra
 
 | Group | Sections |
 | --- | --- |
-| **Core** | **Information** (name, roles and description), **Core Runtime** (Telemetry, collection and sync), **Request Limits**, **Updates** (how the Nodes take new versions), **Tamper Protection**, **Usage** (where the policy is assigned) and **History** (its change trail). |
+| **Core** | **Information** (name, roles and description), **Core Runtime** (Telemetry, collection and sync), **Request Limits**, **Updates** (when these Nodes may be updated), **Tamper Protection**, **Usage** (where the policy is assigned) and **History** (its change trail). |
 | **Atlas** | The collector role. |
 | **Keystone** | The scanner role. |
 | **Frontier** | **Gateway** (its **Routes** are the upstream providers every Gateway Node of the policy forwards AI traffic to), **Conversations**, **Resilience**, **Engine** and **Detection models**. |
+
+### Where the records go
+
+You never choose an Indexer: each Node gets the list of them from the Control Plane and uses the next one when one is away. What you choose is the Index. An input of a pack or a source has its own. For all other records, such as the decisions of a gateway, use **Telemetry** under **Core Runtime**:
+
+| Setting | What it does |
+| --- | --- |
+| **Default Index** | The Index for records that nothing else has an Index for. With **No Index** they wait on the Node until you choose one. |
+| **Add a rule** | Sends some records to another Index. **Goes into the Index** names it. **Minimum severity** and **Dataset, * for any text** say which records the rule is for. The first rule that fits counts, from the top. |
+| **Room for waiting logs (bytes, 0 = what the disk leaves)** | How much may wait on a Node while no Indexer takes it. See [When logs wait on a Node](manage-a-node.md#when-logs-wait-on-a-node). |
+
+{% hint style="info" %}
+Without a rule, a Node puts what it says about itself into the built-in Indexes `internal`, `metrics` and `audit`. As soon as there is one rule, the rules decide about these records too. Add rules for the datasets `polarstrike.node.metrics`, `polarstrike.node.audit` and `polarstrike.node.*` first when they shall stay there, and let the last rule take everything else.
+{% endhint %}
 
 ### Records of the Nodes themselves
 
@@ -69,14 +84,12 @@ Under **Core Runtime**, **Log of the Node** sets what the Nodes report about the
 | Part | What you set |
 | --- | --- |
 | **On the host** | From which severity the log is written, as text or JSON, whether it is kept in files, and for how many days and megabytes. |
-| **In the Index internal** | Whether the log is also sent to the Index of the tenant, and from which severity. |
+| **In the internal Index** | Whether the log is also sent to the Index of the tenant, and from which severity. |
 | **Own records on syslog servers** | Which syslog servers of the tenant get a copy of the logs, metrics and audit records of these Nodes. See [Send records to a syslog server](../administration/send-records-to-a-syslog-server.md#choose-the-servers-in-a-policy). |
 
 **Collect system metrics** and **Collect process metrics**, above it, choose what the Nodes measure.
 
-In **Updates**, **Channel** says where new versions come from, **Max parallel nodes** how many Nodes update at once, and **Drain timeout (s)** how long a Node may finish its work first.
-
-**Time**, also in **Updates**, says when these Nodes may be updated. At first that is the window of their building. Select **Change time** for computers that must not restart then, and choose the days, when the window opens and closes, and the time zone. The window lasts at least 20 minutes, and an end before the beginning is on the next day. It counts at once, without publishing the policy. See [Update the software](update-software.md).
+**Updates** says when these Nodes may be updated. At first that is the window of their building. Select **Change time** for computers that must not restart then, and choose the days, when the window opens and closes, and the time zone. The window lasts at least 20 minutes, and an end before the beginning is on the next day. It counts at once, without publishing the policy. See [Update the software](update-software.md).
 
 In **Tamper Protection**, **Require an uninstall token to remove assigned Nodes** stops anyone removing the software from a host without an uninstall token.
 
@@ -85,7 +98,7 @@ Values that belong to one host, such as its addresses and its buffer folder, are
 ## Publish to Nodes
 
 1. Select **Publish to** followed by the targets.
-2. In **Review publication**, read **Policy field changes**, every value that changes, and **Intended targets**, every Node that receives the new revision.
+2. In the review, read **Policy field changes**, every value that changes, and **Targets**, every Node that receives the new revision.
 3. Select **Publish reviewed change**.
 
 The bar reports how many targets already run the new revision. **Publication reports** shows each Node's answer.

@@ -2,7 +2,7 @@
 description: "Remove the Control Plane, an Indexer, a Node or the Keystone Scanner from a host, give an uninstall token when Tamper Protection is on, and erase what a removal keeps."
 tags: [Platform, Infrastructure, Installation, Tamper Protection]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-01"
 ---
 
 # Remove software from a host
@@ -91,7 +91,7 @@ Here too the name of the component is the confirmation. With another name nothin
 
 A data folder on another drive goes with it, when it belongs to this component. The database of a Control Plane goes with it too, but not its backups. Your own PostgreSQL stays: delete its database yourself.
 
-An Indexer that keeps data under a legal hold is neither removed nor erased. Release the hold in the Console first.
+An Indexer that keeps data under a legal hold is neither removed nor erased. Release the hold in the Console first, under **Indexes**. When you released it while the Indexer could not hear it, remove it with an [uninstall token](#give-the-uninstall-token).
 
 ## If something goes wrong
 

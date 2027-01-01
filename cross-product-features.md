@@ -2,7 +2,7 @@
 description: "See every feature that connects two or more technologies of the platform, what moves between them, and where each one documents its side."
 tags: [Platform, Technologies, Integration]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-01"
 ---
 
 # Features across technologies
@@ -39,7 +39,7 @@ In the Node Policy editor, each technology that the policy includes adds its own
 
 ## Indexers of a technology
 
-Only Atlas and Forecast own Indexers, and an Indexer belongs to one of them for good. Atlas starts with the Indexes `internal`, `metrics` and `audit` for what the platform writes about itself, and each pack adds the Index its integration writes to. Forecast keeps its intelligence, source records, observations, activity and work queue in Indexes of its own.
+Only Atlas and Forecast own Indexers, and an Indexer belongs to one of them for good. Atlas starts with the Indexes `internal`, `metrics` and `audit` for what the platform writes about itself, and each pack adds the Index its integration writes to. Forecast keeps a copy of its intelligence, sightings, activity and work queue in Indexes of its own.
 
 Every Node writes its own logs and metrics to `internal` and `metrics`. A Frontier Node writes its requests, decisions and audit records, including AI indicators of compromise, to the Atlas Index its Node Policy names in **Default Index**; until one is named, they wait on the Node. What Keystone and Polaris found and decided is kept in no Index: each shows it on its own pages. Every technology writes what it did to `internal`. See [Records of the platform](reference/platform-records.md).
 

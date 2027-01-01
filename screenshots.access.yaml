@@ -437,7 +437,7 @@
     - {target: "role=dialog >> role=combobox[name='Person']", side: top}
     - {target: "role=dialog >> role=combobox[name='Role']", side: top}
     - {target: "role=dialog >> role=button[name='Add']", side: top}
-  alt: "The Add a platform administrator sheet in Platform administration with the person and the platform role to choose, and Add"
+  alt: "The Add a platform administrator sheet in Platform administration with the person to choose, the Platform administrator role, and Add"
   caption: "Add a platform administrator"
 - file: platform-access-user-detail.webp
   route: /console/management/access/users/2b7d4e1a-0c3f-4a8e-9b21-5d6e7f8a9b01
@@ -764,7 +764,7 @@
     - {target: "role=columnheader[name=/^Owner/]", side: top}
     - {target: "role=columnheader[name=/^Expires/]", side: top}
     - {target: "main >> text=/^CI pipeline$/", side: right}
-  alt: "The Service accounts list with search, Create service account, and each account with its description, owner, status and expiry"
+  alt: "The Service accounts list with search, Create service account, and each account with its description, owner, status, expiry"
   caption: "Service accounts"
 
 - file: platform-access-create-service-account.webp

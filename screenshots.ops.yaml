@@ -46,13 +46,12 @@
   callouts:
     - {target: "role=menuitem[name=/^Rename/]", side: left}
     - {target: "role=menu >> :text-is('Edit roles')", side: left}
-    - {target: "role=menuitem[name=/^Service commands/]", side: left}
-    - {target: "role=menuitem[name=/^Update/]", side: left}
+    - {target: "role=menuitem[name=/^Commands on the host/]", side: left}
     - {target: "role=menuitem[name=/^View audit/]", side: left}
     - {target: "role=menu >> :text-is('Disable')", side: left}
     - {target: "role=menuitem[name=/^Revoke access/]", side: left}
     - {target: "role=menu >> :text-is('Revoke and remove')", side: left}
-  alt: "The Actions menu of a Node: Rename, Edit roles, Service commands, Update, View audit in Discover, Disable, Revoke access and Revoke and remove"
+  alt: "The Actions menu of a Node: Rename, Edit roles, Commands on the host, View audit in Discover, Disable, Revoke access and Revoke and remove"
   caption: "The Actions menu of a Node"
 - file: platform-ops-add-node.webp
   route: /console/infrastructure/nodes?tab=nodes
@@ -250,11 +249,11 @@
   callouts:
     - {target: "role=dialog >> role=tab[name='Details']", side: top}
     - {target: "role=dialog >> role=tab[name='Members']", side: bottom}
-    - {target: "role=dialog >> role=tab[name='Security policies']", side: bottom}
-    - {target: "role=dialog >> :text-matches('^In this group')", side: left}
-    - {target: "role=dialog >> :text-is('Add a node')", side: left}
+    - {target: "role=dialog >> #group-new-member", side: left}
+    - {target: "role=dialog >> :text-is('Its Node Policy')", side: top}
+    - {target: "role=dialog >> table tbody tr >> nth=0 >> role=checkbox", side: left}
     - {target: "role=dialog >> role=button[name='Done']", side: top}
-  alt: "The Manage node group sheet on its Members tab, with the Nodes in the group and the Nodes that can be added"
+  alt: "The Manage node group sheet on its Members tab, with a field to add a Node and the table of members"
   caption: "Manage a Node group"
 - file: platform-ops-install-tokens.webp
   route: /console/infrastructure/nodes?tab=enrollment
@@ -289,16 +288,18 @@
   route: /console/infrastructure/indexers
   wait_for: "table tbody tr"
   replace:
-    - ["https://localhost:8446", "https://indexer-01.example.com:9443"]
-    - ["https://localhost:8445", "https://indexer-02.example.com:9443"]
+    - ["localhost:8446", "indexer-01.example.com:8444"]
+    - ["localhost:8445", "indexer-02.example.com:8445"]
+    - ["127.0.0.1:8446", "indexer-01.example.com:8444"]
+    - ["127.0.0.1:8445", "indexer-02.example.com:8445"]
   steps: [{wait_ms: 1500}]
   callouts:
     - {target: "role=button[name=/^Type/]", side: top}
     - {target: "role=button[name=/^Status/]", side: top}
-    - {target: "role=button[name='Decommissioned records']", side: top}
+    - {target: "role=button[name='Object storage']", side: top}
     - {target: "role=button[name=/^Add Indexer/]", side: top}
     - {target: "main >> text=/^polarstrike-indexer-01$/", side: left}
-  alt: "The Indexers tab with an Atlas and a Forecast Indexer, their URL, status, version, storage, Indexes, ingest rate, query rate and last heartbeat"
+  alt: "The Indexers tab with an Atlas and a Forecast Indexer, their address, status, what they do with new records, version, storage, Indexes and rates, and the button Object storage"
   caption: "The Indexers list"
 - file: platform-ops-add-indexer-menu.webp
   route: /console/infrastructure/indexers
@@ -333,21 +334,22 @@
     - {target: "role=dialog >> #add-indexer-version", side: bottom}
     - {target: "role=dialog >> role=button[name=/^Copy/] >> nth=0", side: left}
     - {target: "role=dialog >> :text-is('Waiting for the Atlas Indexer to connect…')", side: left}
-  alt: "The Add Atlas Indexer sheet with the operating system, package and version, the join command to copy and the wait for the Indexer to connect"
+  alt: "The Add Atlas Indexer sheet with the choice what the Indexer does, the operating system, package and version, the join command to copy and the wait for the Indexer to connect"
   caption: "Add an Atlas Indexer"
 - file: platform-ops-indexer-page.webp
   route: /console/infrastructure/indexers
   wait_for: "table tbody tr"
   replace:
-    - ["https://localhost:8446", "https://indexer-01.example.com:9443"]
-    - ["https://localhost:8445", "https://indexer-02.example.com:9443"]
+    - ["localhost:8446", "indexer-01.example.com:8444"]
+    - ["localhost:8445", "indexer-02.example.com:8445"]
+    - ["127.0.0.1:8446", "indexer-01.example.com:8444"]
+    - ["127.0.0.1:8445", "indexer-02.example.com:8445"]
   steps: [{click: "main >> text=/^polarstrike-indexer-01$/"}, {wait_for: "main h1"}, {wait_ms: 3000}]
   callouts:
     - {target: "role=button[name='Indexer actions']", side: left}
     - {target: ":text-is('Health') >> visible=true", side: top}
-    - {target: ":text-is('Heartbeat') >> visible=true", side: top}
-    - {target: ":text-is('All indexes') >> visible=true", side: right}
-  alt: "An Atlas Indexer's page with its health, ingest, query rate, storage, Indexes and heartbeat, the list of its sections and the Indexer actions menu"
+    - {target: ":text-is('Last heard') >> visible=true", side: top}
+  alt: "An Atlas Indexer's page with its health, what it does with new records, ingest, searches, storage, Indexes and when it was last heard, the list of its sections and the Indexer actions menu"
   caption: "An Indexer's page"
 - file: platform-ops-indexer-policies.webp
   route: /console/infrastructure/indexers
@@ -562,7 +564,7 @@
     - {target: "main >> role=button[name='More actions'] >> nth=0", side: left}
     - {target: ":text-is('Bound to') >> visible=true", side: top}
     - {target: "role=tab[name='Catalog'] >> xpath=..", side: right}
-  alt: "The Licensing page with the License term, the host it is bound to and its signer, the More actions menu, and the Catalog, Capacity, Documents, Enforcement and Usage reporting tabs"
+  alt: "The Licensing page with the License term, the Control Plane it was activated on and its signer, the More actions menu, and the Catalog, Capacity, Documents, Enforcement and Usage reporting tabs"
   caption: "Licensing"
 - file: platform-ops-license-menu.webp
   route: /console/management/access/tenants
@@ -608,7 +610,7 @@
     - {target: "role=dialog >> label[for='offline-request-kind-activation']", side: left}
     - {target: "role=dialog >> label[for='offline-request-kind-reconciliation']", side: left}
     - {target: "role=dialog >> role=button[name='Export and download']", side: top}
-  alt: "The Export request sheet with the choice between Activation and Renewal and the Export and download button"
+  alt: "The Export request sheet with the sentence that says what the file does and the Export and download button"
   caption: "Export a request file"
 - file: platform-ops-smtp.webp
   route: /console/management/access/tenants
@@ -694,13 +696,12 @@
 - file: platform-ops-tenant-settings.webp
   route: /console/management/system/settings
   wait_for: "text=Tenant settings"
-  steps: [{wait_for: "text=Log level"}, {wait_ms: 2000}]
+  steps: [{wait_for: "text=Syslog servers"}, {wait_ms: 2000}]
   callouts:
-    - {target: ":text-is('Runtime settings') >> visible=true", side: right}
     - {target: ":text-is('Security policy') >> visible=true", side: right}
-    - {target: ":text-is('Telemetry routes') >> visible=true", side: right}
-    - {target: ":text-is('Log level') >> visible=true", side: top}
-  alt: "The Tenant settings page with its sections for runtime settings, the Security Policy, Telemetry routes and spool and Vela, and the log level and retention of the tenant"
+    - {target: ":text-is('Telemetry') >> visible=true", side: right}
+    - {target: ":text-is('Syslog servers') >> visible=true", side: right}
+  alt: "The Tenant settings page with its sections for the Security Policy, Telemetry, syslog servers and Vela"
   caption: "Tenant settings"
 - file: platform-ops-security-policy.webp
   route: /console/management/system/settings?domain=security-policy

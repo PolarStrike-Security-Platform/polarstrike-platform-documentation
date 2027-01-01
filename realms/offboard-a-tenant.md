@@ -2,7 +2,7 @@
 description: "Offboard a tenant to block every sign-in, bring it back within 30 days, or delete it with a receipt for each part of the platform."
 tags: [Platform, Tenants, Deletion]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-25"
+updatedAt: "2027-01-01"
 ---
 
 # Offboard and delete a tenant
@@ -60,7 +60,7 @@ A Control Plane that is switched off during the deletion can still hold the resu
 | The sheet shows | Meaning | What to do |
 | --- | --- | --- |
 | **Complete** | Every part purged its data. Each receipt shows what was removed. | Nothing. |
-| **Outstanding** | Purges are still running. | Select **Check again** later. |
+| **Outstanding** | Purges are still running. An Indexer begins one hour after the order. One that is away keeps the deletion open until it is back. | Select **Check again** later. Start an Indexer that is off. |
 | **Incomplete** | Some items failed. | Select **Resume deletion**. It skips what is already deleted and retries the rest. |
 | **Incomplete**, and records are still on the disk of a Control Plane | That Control Plane does not run, so it could not remove them. | Start it, then select **Resume deletion**. When it is gone for good, remove it under **Administration**, **Control Planes** first. The receipt then names it as left out. |
 | **The deletion waits** | Another Control Plane is away. It can have changes for this tenant that would come back later. Nothing was removed. | Bring that Control Plane back, then delete again. When a law or an order demands the deletion now, select **Delete by law** and name it. The audit trail keeps the reason. |
@@ -68,7 +68,7 @@ A Control Plane that is switched off during the deletion can still hold the resu
 
 ## Attest that a host was wiped
 
-A tenant's Nodes and Indexers keep data on their own hosts. The receipt lists each host and whether it erased its data. When a host could not erase itself, wipe it yourself and record that you did:
+A tenant's Nodes and Indexers keep data on their own hosts. The receipt lists each host and whether it erased its data. When a host could not erase itself, wipe it yourself and record that you did. This is so for an Indexer that was removed before the deletion, because nobody can send it an order any more:
 
 1. Next to the host, select **Attest wiped**. The sheet **Attest Node host wiped** or **Attest Indexer host wiped** opens.
 2. Choose how the host was wiped, for example **Disks securely erased** or **Host reimaged or reinstalled**.

@@ -117,6 +117,7 @@ Setup writes these values only at the first installation. Later you change them 
 | --- | --- | --- |
 | Atlas Indexer, Forecast Indexer | The address where others reach it | `address` under `[indexer]`, as name and port, such as `indexer-01.example.com:8444` |
 | Atlas Indexer, Forecast Indexer | Its port | `listen` under `[indexer]`, and the port in `address` |
+| Atlas Indexer, Forecast Indexer | How much of the computer it may use | `share` under `[indexer]`, a number from 1 to 100 in percent. Without it, all of it. Give each a part when two Indexers, or an Indexer and something else, share one computer |
 | Node | The port for health checks | `listen_addr` under `[server]` |
 | Control Plane | Its name and its two ports | See [Rename the Control Plane](#rename-the-control-plane) |
 | Control Plane | Its two ports on the computer itself | `listen_addr` under `[server]`, and `port` under `[frontend]` |
@@ -163,12 +164,12 @@ Restart-Service polarstrike-atlas-indexer
 New-NetFirewallRule -DisplayName 'PolarStrike Atlas Indexer 9444' -Direction Inbound -Protocol TCP -LocalPort 9444 -Service polarstrike-atlas-indexer -Action Allow
 ```
 
-After a new address or a new port of an Indexer, [join it again](#join-again): it says at the join where the others reach it. The data stays.
+After a new address or a new port of an Indexer, [join it again](#join-again) with a new token: it says at the join where the others reach it. It stays the same Indexer with the same records.
 
 ## Rename the Control Plane
 
-1. Let the new name lead to the host, in the name server of your network. Keep the old one until every Node and Indexer has the new address.
-2. Change the name in `<home>/etc/control-plane.toml`. The two lines with `extra_sans` keep the old name in the certificate, so that Nodes and Indexers stay connected until they have the new address:
+1. Let the new name lead to the host, in the name server of your network. Keep the old one until every Node has the new address.
+2. Change the name in `<home>/etc/control-plane.toml`. The two lines with `extra_sans` keep the old name in the certificate, so that Nodes stay connected until they have the new address:
 
 ```toml
 [server]
@@ -184,10 +185,10 @@ extra_sans = ["cp.example.com"]
 
 With [your own certificate](install-the-control-plane.md#use-your-own-certificate), get one that names the new address too, and give it to setup after the restart in step 3. Until then browsers get the certificate of the Control Plane under the new name, and they warn.
 
-For another port, change it in these addresses and in the address where the Control Plane listens: `listen_addr` under `[server.https]` for people, `mtls_listen_addr` under `[server]` for Nodes and Indexers.
+For another port, change it in these addresses and in the address where the Control Plane listens: `listen_addr` under `[server.https]` for people, `mtls_listen_addr` under `[server]` for Nodes and other Control Planes.
 
 3. Check the file with `polarstrike-control-plane check-config` and restart the service `polarstrike-control-plane`.
-4. Give every Node and Indexer the new address. See [Change the address of the Control Plane](#change-the-address-of-the-control-plane).
+4. Give every Node the new address. See [Change the address of the Control Plane](#change-the-address-of-the-control-plane). An Indexer needs it only for an uninstall token or to join again. Then write it into `address` under `[control_plane]` of its settings file.
 5. Take the two lines out again and restart the service, when nobody uses the old name any more.
 
 A browser ties a passkey to the name of the address. So people sign in with another method under the new name and add a new passkey.
@@ -196,7 +197,8 @@ A browser ties a passkey to the name of the address. So people sign in with anot
 
 A component needs a new token when:
 
-- its access was revoked,
+- its access was revoked, or the Indexer was removed,
+- the address or the port of an Indexer changed,
 - it goes to another Control Plane or another tenant,
 - the certificate of a Node expired, because the host was off for a long time. An Indexer gets a new one by itself when it is back,
 - the Control Plane was installed anew, or has a new key for the signature of its policies.
@@ -216,7 +218,12 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup enroll --control-
 {% endtab %}
 {% endtabs %}
 
-The component works with its old identity until the Control Plane has given the new one. A refused token or a lost network changes nothing. An Indexer keeps its data. The Console then shows a new Node or Indexer: remove the old one from the list.
+For an Indexer, change the folder in the command, and add `--authority-sha256` with the fingerprint when it goes to another Control Plane. The sheet shows it with the token.
+
+The component works with its old identity until the Control Plane has given the new one. A refused token or a lost network changes nothing.
+
+- **A Node** is a new Node in the Console afterwards. Remove the old one from the list.
+- **An Indexer** is the same one as before, with its name, its policy and its records, because its key stays. Make the token for the same technology and with the same choice under **What it does**, or it is refused. It cannot go to another tenant with its records: install it there anew with an empty folder. For one that was removed, see [Remove an Indexer](manage-an-indexer.md#remove-an-indexer).
 
 Telemetry that still waits on a Node is not lost. In the same tenant it is sent under the new identity, with its old time, and `_labels.node_id` still names the old Node. When the Node goes to another tenant, the Telemetry of the old tenant stays on the Node for 30 days and is never sent to the new one. It is sent when the Node joins the old tenant again in this time.
 

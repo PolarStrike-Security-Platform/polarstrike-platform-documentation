@@ -2,7 +2,7 @@
 description: "Restart a computer with a Control Plane, an Indexer or a Node so that others do its work meanwhile: ask in the Console or with a command, restart, and see that it is back."
 tags: [Platform, Infrastructure, Operations]
 publishedAt: "2026-12-25"
-updatedAt: "2026-12-25"
+updatedAt: "2027-01-01"
 ---
 
 # Restart a computer
@@ -22,7 +22,7 @@ Before you restart a computer with a Control Plane, an Indexer or a Node, for ex
 
 When you change your mind, select **Do not restart** or **It stays on**. A computer that still works 15 minutes after its turn began counts as one that stays on.
 
-You need the permission **Manage updates**. An administrator of a tenant can do it for a computer on which only Nodes and Indexers of this tenant run.
+You need the permission **Plan and apply updates** (`updates:manage`). An administrator of a tenant can do it for a computer on which only Nodes and Indexers of this tenant run.
 
 When the computer of the leader restarts, the lead moves to a replica while the Control Plane stops. You see the next pages from that one.
 

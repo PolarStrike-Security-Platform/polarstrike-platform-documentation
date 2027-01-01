@@ -2,7 +2,7 @@
 description: "Find the cause when a Node or an Indexer does not enroll, does not connect, or reports degraded health after enrollment."
 tags: [Platform, Troubleshooting, Enrollment, Nodes, Indexers]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Troubleshoot enrollment
@@ -35,8 +35,8 @@ Find the state or message the Add Node or Add Indexer sheet shows, or the sympto
 | You see | Why | What to do |
 | --- | --- | --- |
 | "Waiting for the host to use this enrollment token." | The join command has not reached the Control Plane yet. | Check that the command ran, and that the host reaches the address the sheet names on port 8443. |
-| "Identity issued. Waiting for this component's authenticated heartbeat." | The host enrolled but has not yet connected with its new identity. | Check the service on the host, and that the host reaches the Control Plane on port 8453. |
-| "The enrollment outcome is not yet confirmed." | The Control Plane cannot yet confirm whether it issued an identity. | Keep the first installation attempt. Do not start another until the status settles. |
+| "Identity issued. Waiting for this component's authenticated heartbeat." | The host enrolled but has not yet been heard with its new identity. | For a Node, check the service on the host, and that the host reaches the Control Plane on port 8453. For an Indexer, check its service, and that every Control Plane reaches its port: 8444 for Atlas, 8445 for Forecast. |
+| "The enrollment outcome is not yet confirmed." | The host has used the token, and its identity is not there yet. For an Indexer, the Control Plane has to reach it first. | Keep the first installation attempt. Do not start another until the status settles. For an Indexer, [open its port](../infrastructure/enroll-an-indexer.md#open-the-port-of-the-indexer) for the Control Plane. The sheet goes on by itself. |
 | "3 admitted hosts are still finishing." under the count of Nodes enrolled | A **Many hosts** token is in use. Hosts that took a use and have not finished keep retrying with the same token. | Nothing, while the count grows. A host that never finishes needs its service and its route to the Control Plane checked. |
 
 ## Enrollment needs attention
@@ -52,7 +52,7 @@ The sheet stops waiting when the enrollment can no longer finish by itself.
 | --- | --- | --- |
 | The token expired without an issued identity | The host did not use the token within its hour. | Select **New token** and run the new command. |
 | The token was revoked without an issued identity | Someone revoked the token on **Enrollment Tokens**. | Select **New token** and run the new command. |
-| The Control Plane refused the host, with the reason and the fix | For example, another Indexer has its name already. | Follow the fix the sheet shows, then select **New token**. |
+| The Control Plane refused the host, with the reason and the fix | For example, an Indexer is to keep a copy, and there is none whose records it could copy. | Follow the fix the sheet shows, then select **New token**. |
 | "More than one identity is linked to this token." | A one-host token was used more than once. | Review the token's enrollment history on **Enrollment Tokens**. |
 | "This token expired." or "This token was revoked." with the enrolled count | A **Many hosts** token ended before every host enrolled. | Select **New token** and deploy it to the hosts that are missing. |
 | "The issued identity is no longer active." | The identity was revoked after enrollment. | Review the Node, then enroll the host again with a new token. |
@@ -83,12 +83,17 @@ sudo /opt/PolarStrike/Suite/Node/current/bin/polarstrike-setup status
 | The certificate is not trusted | The Control Plane has a private authority, and an installation by hand did not name its file. | Name the file with `--ca-file`, with `CAFILE` for an MSI without questions, or with `ca_file` in the answer file. In the windows of the MSI, select **Choose certificate file...** on the page **Connect to the Control Plane** and choose it. The join command brings it by itself. |
 | A small window of the MSI says "Enter both the Control Plane address and the enrollment token, or neither." | On the page **Connect to the Control Plane**, only the address or only the token is filled in. **Next** does not go on with one of the two. | Select **OK**. Then enter both values, or empty both to install now and join later. |
 | The certificate is not valid at this moment | The clock of the host or of the Control Plane is wrong. | Set the date and the time on both, then run the command again. |
-| The Control Plane cannot be reached | A firewall or a proxy is in between, or the name of the Control Plane is not known on the host. With several Control Planes, none of them answered, and the host gives the reason for each. | Open ports 8443 and 8453 from the host to every Control Plane, and check the names. |
+| What answers does not prove that it is the Control Plane of the settings | An Indexer knows its Control Plane by the fingerprint. The fingerprint or the address is wrong, or a proxy in between opens the connection. The token was not sent. | Compare both with the sheet. When a proxy is in between, see [Put a proxy in front of the Console](../infrastructure/install-the-control-plane.md#put-a-proxy-in-front-of-the-console). |
+| The Control Plane cannot be reached | A firewall or a proxy is in between, or the name of the Control Plane is not known on the host. With several Control Planes, none of them answered, and the host gives the reason for each. | Open port 8443 from the host to every Control Plane, for a Node port 8453 too, and check the names. |
 | The address of the Indexer is local | The Indexer would tell the others an address that only its own host can reach. | Give the address that Nodes and the Control Plane use, with `--public-address`, with `PUBLICADDRESS` for an MSI, or with `public_address` in the answer file. |
-| Another Indexer already has this name | Each Indexer needs a name of its own. | Give another one with `--name`, with `NAME` for an MSI, or with `name` in the answer file. The same token still works. Or remove the other Indexer first, when this one takes its place. |
-| The token is for another Indexer | A token of an Atlas Indexer does not fit a Forecast Indexer, and the other way round. | Install the package that the sentence names with this token, or make a token for the installed one. |
+| The Indexer keeps the records of another technology than the token is for | It joined before as an Atlas Indexer, and the token is for Forecast, or the other way round. | Make a token for the technology of this Indexer. |
+| The Indexer takes new records, and the token is for one that keeps a copy, or the other way round | It joined before, and what it does never changes. | Make a token with the same choice under **What it does** as the first time. Or install the Indexer anew with an empty folder. |
+| There is no Indexer whose records this one could copy | It would be the first Indexer of this technology in the tenant. | Add one that takes new records first. |
+| The Indexer was removed, and the others went on without it | Its folder still holds its old records. | Empty the folder of its records, and let it join as a new one. See [Remove an Indexer](../infrastructure/manage-an-indexer.md#remove-an-indexer). |
+| The Indexer belongs to another tenant already | Its key is known in another tenant. | Install it anew with an empty folder. |
 | This component has joined before, so the token is not used | The host still has its identity, also when somebody removed it in the Console. | Nothing, when the component works. To join again with a new token, run `polarstrike-setup enroll --token-stdin`. See [Join again](../infrastructure/change-an-installation.md#join-again). |
 | The command names two tokens | `--token-file` and `--token-stdin` were given together, or two different files. | Give the token once. Nothing was changed, and no token was used. |
+| The Indexer is in the Console with a number behind its name, such as `logs-01-2` | Another Indexer of the tenant has this name already. | Nothing, or select **Rename** on its page. |
 | Another installation is running | A second installation, or the package manager, works on this host. | Wait until it is done, then run the command again. |
 | The computer must restart | Windows has files in use, or another installation waits for a restart. | Restart, then run the same command again. |
 

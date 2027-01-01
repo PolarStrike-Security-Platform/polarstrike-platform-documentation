@@ -2,7 +2,7 @@
 description: "Keep the key of the certificate authority away from the Control Plane, change the authority that signs without a new join of any component, and act after a theft."
 tags: [Platform, Administration, Certificates]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-25"
+updatedAt: "2027-01-01"
 ---
 
 # Change the certificate authority
@@ -93,7 +93,8 @@ Without the key of the root nobody can make another issuing authority. Every com
 
 | What was stolen | What to do |
 | --- | --- |
-| The key of one Node or Indexer | Use **Revoke access** or **Revoke** on the page of the component, and let it join again. |
+| The key of one Node | Use **Revoke access** on its page, and let it join again. |
+| The key of one Indexer | Select **Remove** on its page, [erase it on its computer](../infrastructure/remove-software.md#erase-what-is-left), and add it again as a new one. Its key stays the same for its whole life, so joining again would bring the stolen key back. When no other Indexer has its records, add one that [keeps a copy](../infrastructure/plan-your-indexers.md#keep-a-copy-on-another-computer) first. |
 | The key of an issuing authority | Make a new one and put it to work as above, but leave `previous_ca_key_secret` out, and set `previous_ca_valid_until` to a few days from now. Components then refuse certificates of the stolen authority at once and renew their own at the next contact. |
 | The key of the first authority while it was on the Control Plane, or a computer that had all keys | [Change the keys](../infrastructure/control-planes.md#change-the-keys) with your recovery code. The platform makes a new root, every component takes it by itself, and none joins again. |
 | The key of a root that you keep on a medium of your own | Everything under it can be forged. Install the Control Plane again and let every component join again. Talk to support first. |

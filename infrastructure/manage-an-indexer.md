@@ -22,29 +22,38 @@ updatedAt: "2027-01-01"
 
 ## Find an Indexer
 
-<figure><picture><source srcset="../.gitbook/assets/platform-ops-indexers-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-indexers-list.webp" alt="The Indexers tab with an Atlas and a Forecast Indexer, their address, status, version, storage, Indexes and rates"></picture><figcaption><p>The Indexers list</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-indexers-list-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-indexers-list.webp" alt="The Indexers tab with an Atlas and a Forecast Indexer, their address, status, what they do with new records, version, storage, Indexes and rates, and the button Object storage"></picture><figcaption><p>The Indexers list</p></figcaption></figure>
 
-Each row shows the **Type** of the Indexer, its **Address**, **Status**, **Version**, **Storage**, how much of its room is used (**Disk used**), how many **Indexes** it holds, its **Ingest** and **Searches**, and when the Control Plane **Last heard** from it.
+Each row shows the **Type** of the Indexer, its **Address**, **Status**, what it does with new **Records**, its **Version**, **Storage**, how much of its room is used (**Disk used**), how many **Indexes** it holds, its **Ingest** and **Searches**, and when the Control Plane **Last heard** from it.
 
 1. **Type**: shows only Atlas Indexers or only Forecast Indexers.
 2. **Status**: shows only Indexers in the states you pick.
-3. **Add Indexer**: enrolls a new one. See [Enroll an Indexer](enroll-an-indexer.md).
-4. **Indexer name**: opens the Indexer's page.
+3. **Object storage**: where old records go. See [Move old records to an object storage](object-storage-for-old-records.md).
+4. **Add Indexer**: enrolls a new one. See [Enroll an Indexer](enroll-an-indexer.md).
+5. **Indexer name**: opens the Indexer's page.
 
 | Status | Meaning |
 | --- | --- |
 | **Online** | It answers, and nothing stands still. |
 | **Degraded** | It answers, and something on it needs a person now, or an Index takes no new logs there. Its page says what. |
 | **Offline** | It does not answer. |
+| **Unknown** | The Console could not read the list again, so what you see may be old. |
+
+| Records | Meaning |
+| --- | --- |
+| **Takes records** | New records go to it. |
+| **Keeps copy 1** | It keeps a copy of what the others hold. The number says which copy. |
+| **Takes no new records** | A person chose this. Its records are still searched. |
+| **Joining the other Indexers** | It is new. It gets records as soon as the others know it, which takes some seconds. |
 
 An Indexer that you removed is not in the list any more. Its page still opens from a link, for example from the audit trail.
 
 ## Open an Indexer's page
 
-<figure><picture><source srcset="../.gitbook/assets/platform-ops-indexer-page-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-indexer-page.webp" alt="An Atlas Indexer's page with its health, ingest, query rate, storage, Indexes and heartbeat, the list of its sections and the Indexer actions menu"></picture><figcaption><p>An Indexer's page</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-indexer-page-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-indexer-page.webp" alt="An Atlas Indexer's page with its health, what it does with new records, ingest, searches, storage, Indexes and when it was last heard, the list of its sections and the Indexer actions menu"></picture><figcaption><p>An Indexer's page</p></figcaption></figure>
 
 1. **Actions**: every action on this Indexer. See [Act on an Indexer](#act-on-an-indexer).
-2. **Health**: **Healthy**, **Needs attention** or **Does not answer**. **Ingest**, **Searches**, **Storage** and **Indexes** follow. Below **Storage** you see the used part of its disk and the room left.
+2. **Health**: **Healthy**, **Needs attention** or **Does not answer**. **Records** says what it does with new records, and whether some of them are not at the other Indexers yet. **Ingest**, **Searches**, **Storage** and **Indexes** follow. Below **Storage** you see the used part of its disk and the room left.
 3. **Last heard**: when the Indexer last answered the Control Plane. It is asked about every half minute. While it does not answer, the numbers are the last known ones, and the page says so.
 
 **What needs attention** stands at the top when the Indexer has something to tell: a damaged file, a certificate that ends, work that stands still. Each entry says what is so and what you can do. It goes away by itself when the cause is gone.
@@ -126,7 +135,7 @@ The section **Software** shows the version of the Indexer and what comes next. W
 ## Remove an Indexer
 
 1. Select **Remove** under **Actions**, and type the name of the Indexer. For several Indexers, tick them in the list, select **Remove** and type `REMOVE`.
-2. When it still holds records, or does not answer, nothing is removed yet. The dialog says how many records it holds and what becomes of them. Tick **The records may stay behind on the disk, where nobody can search them.** and select **Remove** again, or cancel and keep the Indexer until its records are old enough to go.
+2. When it still holds records, or does not answer, nothing is removed yet. The dialog says how many records it holds and what becomes of them. Tick **Remove it all the same.** and select **Remove** again, or cancel and keep the Indexer until its records are old enough to go.
 3. Remove the software on its computer. See [Remove software from a host](remove-software.md).
 
 {% hint style="warning" %}
@@ -156,7 +165,8 @@ Its name is free again at once. New records that waited for this Indexer go to a
 | --- | --- |
 | See Indexers | `indexers:read` |
 | Rename, remove | `indexers:manage` |
-| Change the policy or the settings of one host | `indexers:configure` |
+| Change its policy | `indexers:configure` |
+| Generate an uninstall token | `indexers:enroll` |
 | Let it take no new records, or take them again | `indexers:drain` |
 | Update it | `updates:manage` |
 
@@ -164,8 +174,8 @@ Its name is free again at once. New records that waited for this Indexer go to a
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **Remove** says that the Indexer holds records | Nobody could search them after the removal. | Keep the Indexer, or say that they may stay behind. |
-| **Remove** says that the Indexer does not answer | Nobody knows what it holds. | Start it, or say that its records may stay behind. |
+| **Remove** says that the Indexer holds records | Nobody could search them after the removal. | Keep the Indexer, or tick **Remove it all the same.** |
+| **Remove** says that the Indexer does not answer | Nobody knows what it holds. | Start it, or tick **Remove it all the same.** |
 | The join says that the Indexer was removed, and that the others went on without it | It was removed for good, and its folder still has its old records. | Empty the folder of its records, and let it join as a new one. |
 | The Indexer does not answer | Its service stopped, or the Control Plane cannot reach its address. The Control Plane calls the Indexer, so the way from the Control Plane to this port must be open. | Open **Commands on the host** for the status and the log. See [Repair or recover an installation](repair-or-recover-an-installation.md). |
 | One of its inputs is not open | Another program uses the port, or the address is not on this computer. The section **Inputs** says which. | Free the port, or change it in the pack. The Indexer tries again by itself. |

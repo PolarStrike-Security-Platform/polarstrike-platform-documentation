@@ -2,7 +2,7 @@
 description: "Install the Control Plane on Windows or Linux with an MSI, a ZIP, a DEB, an RPM or a tar.gz, open the Console with the setup code, and use your own name, ports, certificate or PostgreSQL when you want to."
 tags: [Platform, Infrastructure, Installation, Control Plane]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Install the Control Plane
@@ -147,7 +147,7 @@ Give these values with the first installation:
 | [A name for the platform](#choose-the-name-of-the-platform) | `--public-address security.example.com` | `public_address = "security.example.com"` | `PUBLICADDRESS=security.example.com` |
 | [A folder for the daily backup](#choose-the-place-for-the-backup) | `--backup-dir /mnt/backup` | `backup_dir = "/mnt/backup"` | `BACKUPDIR=\\server\backup` |
 | Another port for the Console | `--listen 0.0.0.0:443` | `listen = "0.0.0.0:443"` | `LISTEN=0.0.0.0:443` |
-| Another port for joined Nodes and Indexers | `--machine-listen 0.0.0.0:9453` | `machine_listen = "0.0.0.0:9453"` | `MACHINELISTEN=0.0.0.0:9453` |
+| Another port for joined Nodes and other Control Planes | `--machine-listen 0.0.0.0:9453` | `machine_listen = "0.0.0.0:9453"` | `MACHINELISTEN=0.0.0.0:9453` |
 | The data on another drive | `--data-dir /srv/data` | `data_dir = "/srv/data"` | `DATADIR=D:\Data` |
 | Your own PostgreSQL | `--database-url-file /root/polarstrike-database` | `database_url_file = "/root/polarstrike-database"` | `DATABASEURLFILE=C:\Secure\polarstrike-database` |
 | [Your own certificate](#use-your-own-certificate) | `--https-certificate-file /root/console.crt --https-key-file /root/console.key` | `https_certificate_file = "/root/console.crt"` and `https_key_file = "/root/console.key"` | `HTTPSCERTIFICATEFILE=C:\Secure\console.crt HTTPSKEYFILE=C:\Secure\console.key` |
@@ -193,7 +193,7 @@ An update keeps these values. To change one later, see [Change an installed comp
 
 ### Choose the name of the platform
 
-People open the Console under this name, and Nodes and Indexers connect to it. Choose it well, because a later change is work for everybody.
+People open the Console under this name, and every Node and Indexer that joins looks for it. Choose it well, because a later change is work for everybody.
 
 | Take | Why |
 | --- | --- |
@@ -205,7 +205,7 @@ Without a name of your own, the platform takes the full name of the host.
 
 The Control Plane makes a certificate for this name. Browsers warn until they trust it, or until you [use your own certificate](#use-your-own-certificate) for the same name.
 
-When the name changes later, everybody has to register the passkeys again, every Node and Indexer needs the new address, and your own certificate must hold the new name. See [Rename the Control Plane](change-an-installation.md#rename-the-control-plane).
+When the name changes later, everybody has to register the passkeys again, every Node needs the new address, and your own certificate must hold the new name. See [Rename the Control Plane](change-an-installation.md#rename-the-control-plane).
 
 ### Choose the place for the backup
 
@@ -398,7 +398,8 @@ The Control Plane needs no proxy in front of it. When your network asks for one,
 1. In Platform administration, open **Configuration**, **Identity and access**. Under **Proxy in front of the platform**, enter the address of the proxy, for example `10.0.0.9`, or its network, for example `10.0.0.0/28`. The sign-in records and the limits then count the address of the person. Without this entry they count the address of the proxy.
 2. Let the proxy pass on to `https://<host>:8443`. It keeps the `Host` header and adds the address of the person to `X-Forwarded-For`.
 3. Give the Control Plane the [same certificate](#use-your-own-certificate) as the proxy, so that the join commands carry the right authority.
-4. Let the proxy pass port 8453 on without opening the connection. Nodes and Indexers show their certificate to the Control Plane itself.
+4. Let the proxy pass port 8453 on without opening the connection. Nodes and other Control Planes show their certificate to the Control Plane itself.
+5. Let your Indexers join past the proxy. An Indexer knows the Control Plane by its fingerprint, and a proxy that opens the connection on port 8443 cannot show it. So name the host in the settings file, under `[server.https]`, for example `extra_sans = ["cp-01.example.com"]`, and restart the service. Then [install the Indexer by hand](install-by-hand.md) with the address `https://cp-01.example.com:8443`. It needs this address only to join. Afterwards the Control Plane calls the Indexer.
 
 Can the proxy only pass on without HTTPS? Then also choose the interface of the host under **Configuration**, **Network and web**, **Without HTTPS**. Port 8090 then answers this computer and the addresses from step 1, and closes every other connection. The part between the proxy and the host is not encrypted, and passwords and sessions go over it. Use it only in a network that nobody else can read. The proxy also sets `X-Forwarded-Proto` to `https`.
 

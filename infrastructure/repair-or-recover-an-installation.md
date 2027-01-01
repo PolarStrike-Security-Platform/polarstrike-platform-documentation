@@ -2,7 +2,7 @@
 description: "Find out what is wrong with an installed component, repair it, finish an interrupted installation, go back to an older version, and read what to do when setup refuses."
 tags: [Platform, Infrastructure, Installation, Recovery]
 publishedAt: "2026-12-23"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Repair or recover an installation
@@ -248,7 +248,9 @@ Setup checks everything before it changes anything. When it refuses, the host is
 | Setup says that the service is disabled or masked | Somebody switched it off in Windows, or with `systemctl mask`. | Set it to manual or automatic in **Services**, or run `sudo systemctl unmask` with the name of the service. Then run the same command again. |
 | Setup says that the service file was changed by hand | An administrator edited the file that setup writes. | Put your change into `systemctl edit` and the name of the service, then run `repair`. An update keeps it there. |
 | An Indexer was off for a long time, and its certificate expired | It could not renew it while it was off. | Nothing. Start it: the Control Plane knows its key and gives it a new certificate at once. |
-| "The folder" of the data "does not hold the data of this Indexer" | The disk with the data is not connected, or the folder was emptied. The Indexer does not start, so that nobody mistakes an empty folder for its data. | Connect the disk and start the service. When the data is gone for good, delete the file that the sentence names and start the service. The Indexer then begins with an empty folder. |
+| An Indexer that worked before says "This Indexer has not joined a Control Plane yet", or that its folder cannot be used | The disk with its data is not connected, or the folder was emptied. The Indexer does not start, so that nobody mistakes an empty folder for its data. | Connect the disk and start the service. When the data is gone for good, bring it back from a [snapshot](back-up-and-move.md#restore-on-the-same-computer). Without one, let it join as a new Indexer with a new token, and [remove the old one](manage-an-indexer.md#remove-an-indexer) in the Console. |
+| An Indexer says that its key is gone or damaged | A file below `identity` in its folder is missing. Its records are signed with this key, so it makes no new one. | Bring the file back from a backup, or restore a snapshot. |
+| An Indexer says that a restore is not over | `restore` was cut off. | Run the same `restore` again. |
 | The disk is full | Setup or the service has no room. | Free the space that the sentence names, then run the same command again. |
 | The same problem comes back | The reason is in the log. | Take `<home>/.installer/installation.log` and the newest log in `<home>/var/log` along, and open a case under **Support** in PolarStrike Cloud. Neither holds a token or a key. |
 

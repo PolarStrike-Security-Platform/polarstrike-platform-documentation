@@ -70,7 +70,7 @@ Open **Infrastructure**, **Indexers** and select **Object storage**.
 
 The secret key goes to your Indexers and nowhere else. Nobody can read it in the Console afterwards.
 
-Save it. Every Indexer gets it within moments and needs no restart. An Indexer that joins later gets it too. No records move yet: that begins with the days of an Index.
+Select **Set object storage**. Every Indexer gets it within moments and needs no restart. An Indexer that joins later gets it too. No records move yet: that begins with the days of an Index.
 
 ## Say after how many days records move
 
@@ -80,28 +80,28 @@ Each Index has its own days, because a firewall log gets old sooner than an audi
 - Before you save, the Console shows how many records this concerns. It says so when no object storage is set, because the records then stay on the computers of the Indexers.
 - With more days than before, records that lie in the storage already stay there.
 
-The sheet **Object storage** lists the Indexes that send records there.
+The sheet **Object storage** lists them under **Indexes that send old records**.
 
 ## Read what each Indexer says
 
-The sheet asks each Indexer whether it reaches the storage. Select **Test again** to ask once more.
+Under **What each Indexer says**, the sheet asks each Indexer whether it reaches the storage. Select **Test again** to ask once more.
 
 | State | What it means | What to do |
 | --- | --- | --- |
-| It works | The Indexer reaches the storage with these settings. | Nothing. |
-| It waits | It has just got the settings, or is still trying. A storage that does not answer can keep it waiting for a minute. | Wait. The sheet goes on by itself. |
-| It fails | The sentence beside it says why, for example that the key may not do this in the bucket. | Correct it and save, or correct it at the service. |
-| It does not answer | The Indexer is away, so nobody knows. | See [If something goes wrong](manage-an-indexer.md#if-something-goes-wrong). |
+| **Works** | The Indexer reaches the storage with these settings. | Nothing. |
+| **Waiting** | It has just got the settings, or is still trying. A storage that does not answer can keep it waiting for a minute. | Wait. The sheet goes on by itself. |
+| **Fails** | The sentence beside it says why, for example that the key may not do this in the bucket. | Correct it and save, or correct it at the service. |
+| **Does not answer** | The Indexer is away, so nobody knows. | See [If something goes wrong](manage-an-indexer.md#if-something-goes-wrong). |
 
 One Indexer can fail while another one works, for example when only one of them has a way out.
 
 ## Change it or take it away
 
-**Another key, or another region,** counts at once and moves nothing. To change only the secret part, rotate the stored secret.
+**Another key, or another region,** counts at once and moves nothing. Enter it and select **Save changes**. To change only the secret part, rotate the stored secret.
 
-**Another address, bucket or folder is another storage.** Nothing is moved there, and nothing is deleted in the old one. Records that lie in the old storage are missing in searches until you name it again. The Console asks you first.
+**Another address, bucket or folder is another storage.** Nothing is moved there, and nothing is deleted in the old one. Records that lie in the old storage are missing in searches until you name it again. The Console asks you first: **Keep the old one** or **Use the new storage**.
 
-**Take it away**, and from then on old records stay on the disks of the Indexers. Those that lie in the storage are missing in searches until you set the same storage again. The bucket and its files stay as they are. Look first whether the disks have room for what stays there from now on.
+**Take it away**, under **More actions**, and from then on old records stay on the disks of the Indexers. Those that lie in the storage are missing in searches until you set the same storage again. The bucket and its files stay as they are. Look first whether the disks have room for what stays there from now on.
 
 Each change stands in the audit trail with the person who made it, and never with the secret key.
 

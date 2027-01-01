@@ -2,7 +2,7 @@
 description: "Find a Node, read its health and whether it runs its Node Policy, change its policy or roles, run commands, and disable, revoke or remove it."
 tags: [Platform, Infrastructure, Nodes]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # Manage a Node
@@ -93,15 +93,15 @@ Correct the cause first. A very large or damaged file, and an input or a rule wi
 
 ## When logs wait on a Node
 
-A Node keeps its logs on its own disk while its Indexer cannot be reached or takes no new logs. It sends them when the Indexer takes logs again.
+A Node keeps its logs on its own disk while no Indexer takes them. When one Indexer is away, the Node sends to the next one of the same technology, so logs wait only when none of them takes any. What waits is sent when one takes logs again.
 
 - **Room**: as much as the disk leaves. A fifth of the disk, and at least 2 GB, stays free, so a Node never fills the disk of the system. On a disk that is fuller than that, waiting logs still get up to 512 MB, but never more than half of what is free.
 - **Less room**: enter a number in **Room for waiting logs (bytes, 0 = what the disk leaves)**, in the Node Policy under **Core Runtime**. A number above what the disk leaves changes nothing.
-- **Another drive**: on the page of the Node, open **Change telemetry settings** and enter a **Buffer folder on the host**. It counts from the next restart. Do this while no logs wait, because logs in the old folder stay there.
+- **Another drive**: on the page of the Node, under **Telemetry**, select **Change settings** and enter a **Buffer folder on the host**. It counts from the next restart. The Node then copies what waits into the new folder and deletes the old one. With the logs it moves how far each input was read, so nothing is read twice. A folder that cannot be used changes nothing. While a drive is away, new logs wait in the Node's own folder, and the inputs that can wait are read again when the drive is back.
 
-A Node deletes no waiting log. When three times as much waits for an Indexer as there is room left, the inputs that send to this Indexer and can wait stop reading. They go on at the same place later. For one Indexer that is at three quarters of the room, for two at three sevenths each, so the inputs for other Indexers always go on. Syslog is still taken. When there is no room for it either, new logs that cannot wait are lost. The Node counts them and writes into its log how many were lost, and of which input or dataset (`ATLAS-3044` and `NODE-4004`).
+A Node deletes no waiting log. When three times as much waits for the Indexers of one technology as there is room left, the inputs that send to them and can wait stop reading. That is at three quarters of the room when nothing else waits. They go on at the same place later, and the inputs for another technology go on all the time. Syslog is still taken. When there is no room for it either, new logs that cannot wait are lost. The Node counts them and writes into its log how many were lost, and of which input or dataset (`ATLAS-3044` and `NODE-4004`).
 
-What the Node reports about itself has a twentieth of the room to itself, at most 1 GB, and makes no input wait. When this part is full, the oldest measurements are deleted first, then its log, and its audit records last. `NODE-4004` says how many, and names lost audit records first. See [When logs wait on the Node](/docs/atlas/data-ingest/collector-inputs.md#when-logs-wait-on-the-node) for each kind of input, and for the choice to delete the oldest logs instead.
+The last tenth of the room is only for what the Node reports about itself, and this makes no input wait. When that is used up too, its newest reports are lost after a while, and `NODE-4004` says how many. See [When logs wait on the Node](/docs/atlas/data-ingest/collector-inputs.md#when-logs-wait-on-the-node) for each kind of input, and for the choice to delete the oldest logs instead.
 
 ## Act on a Node
 

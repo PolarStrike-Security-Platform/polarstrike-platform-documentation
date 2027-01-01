@@ -11,7 +11,7 @@ Components of the PolarStrike Security Platform never trust each other because o
 
 A certificate alone opens nothing, because the same authority signs for all components. Each certificate says which component it belongs to, which kind of component that is and to which tenant it belongs, and only the Control Plane writes that. Both sides look at it:
 
-- **The caller** speaks only with the kind of component it wanted, at the address it wanted. A Node sends its Telemetry only to an Indexer of its own tenant. The Control Plane, a Node with the role `gateway` and an Indexer that copies an Index accept only the one component that the Control Plane named.
+- **The caller** speaks only with the kind of component it wanted, at the address it wanted. A Node sends its Telemetry only to an Indexer of its own tenant. The Control Plane, a Node with the role `gateway` and an Indexer that asks another Indexer accept only the one component that the Control Plane named.
 - **The other side** answers only the requests that this kind of component may make.
 
 ## All connections
@@ -24,7 +24,7 @@ The ports are the ones a new installation has. See [Services, folders and ports]
 | Control Plane | Another Control Plane of the deployment | 8453 | Passing on the requests of people, programs and Nodes, each with a [pass](#a-request-between-two-control-planes), and the files that both keep |
 | Linked deployment | Main deployment | 8453 | The record of this deployment |
 | Node | Atlas Indexer, Forecast Indexer | 8444, 8445 | Sending Telemetry of its own tenant. It cannot search, change or delete anything |
-| Indexer | Another Indexer | 8444, 8445 | Copying the Indexes that both hold |
+| Indexer | Another Indexer of the same technology and tenant | 8444, 8445 | Keeping a copy, and bringing back a file that is damaged |
 | Control Plane | Atlas Indexer, Forecast Indexer | 8444, 8445 | Settings, orders, searches, health and updates. An Indexer calls the Control Plane only once, [to join](#what-needs-no-client-certificate) |
 | Node with the role `gateway` | Node with the role `engine` | 8081 | Asking for a verdict, as long as the caller has the role `gateway` |
 | Control Plane | Its database service | 5433 | The database. Only on this computer |
@@ -65,7 +65,7 @@ When a computer that does not belong to the deployment tries the port, the Contr
 
 ## When a certificate stops counting
 
-A certificate ends by itself, and every component renews its own in time. You can also take it away: **Revoke** a Node or an Indexer, or remove a member.
+A certificate ends by itself, and every component renews its own in time. You can also take it away: **Revoke access** of a Node, **Remove** an Indexer or a Control Plane.
 
 | Where the withdrawn certificate is shown | How fast it is refused, also on a connection that is open |
 | --- | --- |
@@ -80,7 +80,7 @@ An Indexer that no Control Plane can reach goes on with the last list it has, so
 
 | Who asks | Where | Why |
 | --- | --- | --- |
-| A computer that joins | Control Plane, 8443 | It has no certificate yet. The join command names the authority of the Control Plane or its fingerprint, so the computer knows whom it asks, and an [enrollment token](../concepts/how-enrollment-works.md) proves what it may become. It gets a certificate and nothing else |
+| A computer that joins | Control Plane, 8443 | It has no certificate yet. The join command names the authority of the Control Plane or its fingerprint, so the computer knows whom it asks, and an [enrollment token](../concepts/how-enrollment-works.md) proves what it may become. A Node gets a certificate and nothing else. An Indexer gets its certificate when the Control Plane calls it |
 | A Node whose certificate ended while it was switched off | Control Plane, 8443 | It proves itself with a key that it registered while its certificate was valid. It gets its new certificate and nothing else. An Indexer gets a new one when the Control Plane calls it, which knows it by its key |
 | A Node or an Indexer that is being removed | Control Plane, 8443 | It asks whether the uninstall token is right, and the answer is yes or no |
 | A new computer that takes over the license of an old one | The old Control Plane, 8443 | The license names the authority of the old computer and the key of the new one, and both are checked |

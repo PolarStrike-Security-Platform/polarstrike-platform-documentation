@@ -2,7 +2,7 @@
 description: "Back up the Control Plane and the Indexers with their keys, bring them back on the same or another computer, and move a component to a new host."
 tags: [Platform, Infrastructure, Backup, Recovery]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-01"
 ---
 
 # Back up, restore and move a component
@@ -88,8 +88,8 @@ There are two ways. Both need the service to be stopped.
 
 | Way | What it is good for |
 | --- | --- |
-| Make a snapshot | The records, the legal holds and the key of the Indexer. The program reads every file back, so you know that the copy is good. Use it regularly. |
-| Copy the folders | The settings are in it too. Use it before you move or replace the computer. |
+| Make a snapshot | The records, the legal holds and the key of the Indexer. The program reads every file back, so you know that the copy is good. Use it regularly, and to go back after a loss. |
+| Copy the folders | The settings are in it too. Use it only to move the Indexer to another computer, and leave the old one stopped. After a loss, take a snapshot: with an older copy of the folders, the Indexer does not know that its records are from before. |
 
 ### Copy the folders of an Indexer
 
@@ -121,7 +121,9 @@ A snapshot has everything that makes a new installation this Indexer again. Who 
 
 ## Restore on the same computer
 
-Use this when the program is still installed, and its data or its settings are lost or damaged. The examples are for a Control Plane. For an Indexer, change the names.
+Use this when the program is still installed, and its data or its settings are lost or damaged.
+
+### The Control Plane
 
 {% tabs %}
 {% tab title="Linux" %}
@@ -159,6 +161,35 @@ With your own PostgreSQL, bring the database back into an empty database before 
 pg_restore --host db.example.com --username polarstrike --dbname polarstrike polarstrike.dump
 ```
 
+### An Indexer
+
+When another Indexer [keeps a copy](plan-your-indexers.md#keep-a-copy-on-another-computer), you need no snapshot. [Remove the Indexer](manage-an-indexer.md#remove-an-indexer), and the copy goes on for it. Then let it join as a new one with an empty folder.
+
+Without a copy, bring the newest snapshot back. First move the folder with the lost records away, because a restore never replaces records. With a data folder of your choice, `polarstrike-setup status` shows where it is.
+
+{% tabs %}
+{% tab title="Linux" %}
+```sh
+sudo systemctl stop polarstrike-atlas-indexer
+cd /opt/PolarStrike/Suite/AtlasIndexer
+sudo mv var/lib/indexer/records var/lib/indexer/records.old
+sudo ./current/bin/polarstrike-indexer restore --from /srv/backup/2026-12-24
+sudo systemctl start polarstrike-atlas-indexer
+```
+{% endtab %}
+{% tab title="Windows, PowerShell as Administrator" %}
+```powershell
+$component = "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer"
+Stop-Service polarstrike-atlas-indexer
+Move-Item "$component\var\lib\indexer\records" "$component\var\lib\indexer\records.old"
+& "$component\current\bin\polarstrike-indexer.exe" restore --from D:\Backup\2026-12-24
+Start-Service polarstrike-atlas-indexer
+```
+{% endtab %}
+{% endtabs %}
+
+What came after the snapshot is missing, except for what the senders and the other Indexers still have. Delete `records.old` when everything works. When only the settings file is lost, bring `etc` back from a copy of the folders, and run `polarstrike-setup repair`.
+
 ## Restore on a new computer
 
 1. Prepare the same version of the component, or a newer one, without starting it. For a Control Plane, see [Install without starting](install-the-control-plane.md#install-without-starting). For an Indexer, see [Prepare an image](install-by-hand.md#prepare-an-image). When the old one had a data folder of your choice, give the same one with `--data-dir`.
@@ -186,20 +217,31 @@ foreach ($folder in 'etc', 'var\lib', 'database\etc', 'database\var\lib') { robo
 {% endtab %}
 {% endtabs %}
 
-For an Indexer the names change. From a snapshot, install the Indexer on the new computer without starting it, bring the records back, and join the Control Plane with a new token:
+For an Indexer with a copy of its folders the names change.
+
+From a snapshot:
+
+1. [Install the Indexer](install-by-hand.md) on the new computer with the address and the fingerprint of the Control Plane, but without a token. So it has its settings and does not start. The sheet **Add Indexer** shows the fingerprint.
+2. Bring the records back.
+3. Join the Control Plane with a new token. Make it for the same technology and with the same choice under **What it does**.
+
+With a package that is installed already and has not joined, the first command below does step 1:
 
 {% tabs %}
 {% tab title="Linux" %}
 ```sh
-sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-indexer restore --from /srv/backup/2026-12-24
-sudo /opt/PolarStrike/Suite/AtlasIndexer/current/bin/polarstrike-setup enroll --token-file /root/token
+cd /opt/PolarStrike/Suite/AtlasIndexer/current/bin
+sudo ./polarstrike-setup install --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT
+sudo ./polarstrike-indexer restore --from /srv/backup/2026-12-24
+sudo ./polarstrike-setup enroll --token-file /root/polarstrike-token
 ```
 {% endtab %}
 {% tab title="Windows, PowerShell as Administrator" %}
 ```powershell
-$component = "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer"
-& "$component\current\bin\polarstrike-indexer.exe" restore --from D:\Backup\2026-12-24
-& "$component\current\bin\polarstrike-setup.exe" enroll --token-file D:\token
+Set-Location "$env:ProgramFiles\PolarStrike\Suite\AtlasIndexer\current\bin"
+.\polarstrike-setup.exe install --control-plane-url https://cp.example.com:8443 --authority-sha256 FINGERPRINT
+.\polarstrike-indexer.exe restore --from D:\Backup\2026-12-24
+.\polarstrike-setup.exe enroll --token-file "$env:ProgramFiles\PolarStrike\Enrollment\token"
 ```
 {% endtab %}
 {% endtabs %}
@@ -234,13 +276,13 @@ foreach ($name in 'polarstrike-control-plane', 'polarstrike-database') { Stop-Se
 {% endtabs %}
 
 2. [Restore it on the new computer](#restore-on-a-new-computer).
-3. Let the name of the Control Plane lead to the new computer. Nodes and Indexers find it there by themselves. When the name changes too, see [Rename the Control Plane](change-an-installation.md#rename-the-control-plane).
-4. Open its ports in the firewall of the new computer.
+3. Let the name of the Control Plane lead to the new computer. Nodes find it there by themselves, and the new computer calls the Indexers. When the name changes too, see [Rename the Control Plane](change-an-installation.md#rename-the-control-plane).
+4. Open its ports in the firewall of the new computer, and let it reach ports 8444 and 8445 of the Indexers.
 5. Look at **Infrastructure**, **Nodes** and **Indexers** in the Console. When everything is online, [remove the old installation](remove-software.md) and erase it: it still holds all keys.
 
 ### Move an Indexer
 
-Copy its folders, keep the old one stopped and restore it on the new computer, with the same steps as for the Control Plane. Give the new computer the name under which the others reach the Indexer. When this name changes, [change it](change-an-installation.md#change-a-name-or-a-port). The data stays.
+Copy its folders, keep the old one stopped and restore it on the new computer, with the same steps as for the Control Plane. Give the new computer the name under which the others reach the Indexer. When this name changes, [change it](change-an-installation.md#change-a-name-or-a-port) and let the Indexer join again with a new token. It stays the same Indexer with the same records.
 
 To take new records without a break, add a second one first. It gets the new records as soon as the old one takes none. Searches read both. Keep the old one until its records are old enough to go, then remove it. See [Manage an Indexer](manage-an-indexer.md#let-an-indexer-take-no-new-records).
 
@@ -279,7 +321,7 @@ Setup does not move data. So install the component again on the same computer, w
 | The service cannot read a file | The files belong to the account that copied them. | Run `polarstrike-setup repair`. |
 | The Control Plane says that this computer ran it before and names a key | The file of the License belongs to a key that is not there. | Bring the key back from the backup. Without a backup, do what the sentence says and import the License again. |
 | Setup refuses the version, because it cannot read the data | The program is older than the one that wrote the backup. | Install the version that the sentence names, or a newer one. |
-| `restore` refuses the snapshot | It was made before legal holds were a part of a snapshot, or it is not complete. | Take another snapshot. For one that is not complete, see [Copy and restore the data](../reference/commands.md#copy-and-restore-the-data). |
+| `restore` refuses the snapshot | The snapshot is not complete or was changed, a newer version made it, or this Indexer has records already. The sentence says which. | See [Copy and restore the data](../reference/commands.md#copy-and-restore-the-data). |
 
 ## Next steps
 

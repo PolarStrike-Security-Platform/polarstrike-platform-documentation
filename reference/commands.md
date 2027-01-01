@@ -276,6 +276,9 @@ A snapshot holds every record that the Indexer had confirmed, and the legal hold
 | --- | --- |
 | It works only while the Indexer is stopped | Stop the service, then run the command again. |
 | This Indexer has records, and a restore never replaces any | Restore on a computer without records, or move the folder that the sentence names away first. |
+| The folder holds no whole snapshot | Name the folder that `snapshot` made, with everything in it. A snapshot that was cut off does not count. |
+| The snapshot was made by a newer version | Install that version or a later one first. |
+| A file is not as the snapshot was made | Take another snapshot. Nothing was changed. |
 | This computer is another Indexer already | Restore into a new installation, before it joins. |
 | The disk has too little room | Make room, or name a folder on another disk. |
 
@@ -353,7 +356,7 @@ The same value has three names: an option for `polarstrike-setup`, an entry in t
 | `--token-stdin` | Not possible | `TOKEN` | The enrollment token itself. The MSI keeps it out of its log |
 | `--name` | `name` | `NAME` | Name in the Console. Without it: the name of the computer, for an Indexer with `-atlas` or `-forecast` behind it |
 | `--listen` | `listen` | `LISTEN` | Address and port of the service, for example `0.0.0.0:8443` |
-| `--machine-listen` | `machine_listen` | `MACHINELISTEN` | Address and port of a Control Plane for Nodes and Indexers |
+| `--machine-listen` | `machine_listen` | `MACHINELISTEN` | Address and port of a Control Plane for Nodes and other Control Planes |
 | `--public-address` | `public_address` | `PUBLICADDRESS` | How others reach this computer, for example `indexer.example.com`. For a Control Plane, the [name of the platform](../infrastructure/install-the-control-plane.md#choose-the-name-of-the-platform). The port can be left out |
 | `--https-certificate-file` | `https_certificate_file` | `HTTPSCERTIFICATEFILE` | File with [your own certificate](../infrastructure/install-the-control-plane.md#use-your-own-certificate) for the Console and its chain |
 | `--https-key-file` | `https_key_file` | `HTTPSKEYFILE` | File with the key of this certificate. Both are given together |

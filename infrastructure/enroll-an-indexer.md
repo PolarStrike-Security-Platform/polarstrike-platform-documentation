@@ -30,14 +30,14 @@ When the License covers only one of them, the button names it, for example **Add
 
 ## Choose what it is for
 
-The sheet asks what the new Indexer does, and the token carries the answer:
+Under **What it does**, the sheet asks what the new Indexer does, and the token carries the answer:
 
 | Choice | What the Indexer does |
 | --- | --- |
-| Take new records | It shares the new records with the other Indexers of the same technology. The first Indexer of a tenant always does this. |
-| Keep a copy | It takes no new records and keeps a copy of everything that the others hold, so searches find it also while they are away. Its disk needs room for all of it. |
+| **Take new records** | It shares the new records with the other Indexers of the same technology. The first Indexer of a tenant always does this. |
+| **Keep a copy** | It takes no new records and keeps a copy of everything that the others hold, so searches find it also while they are away. Its disk needs room for all of it. |
 
-Several Indexers can keep one copy together when the disk of one is too small. They have the same number of the copy. Without such a need, leave the number at 1.
+Several Indexers can keep one copy together when the disk of one is too small. They have the same **Number of the copy**, from 1 to 9. Without such a need, leave it at 1.
 
 {% hint style="warning" %}
 Choose it now. It is fixed with the token and never changes afterwards. See [Keep a copy on another computer](plan-your-indexers.md#keep-a-copy-on-another-computer).
@@ -47,9 +47,9 @@ A new Indexer shows up in the list at once. It gets records as soon as all the o
 
 ## Run the join command and wait
 
-<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-indexer-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-indexer.webp" alt="The Add Atlas Indexer sheet with the operating system, package and version, the join command to copy and the wait for the Indexer to connect"></picture><figcaption><p>Add an Atlas Indexer</p></figcaption></figure>
+<figure><picture><source srcset="../.gitbook/assets/platform-ops-add-indexer-dark.webp" media="(prefers-color-scheme: dark)"><img src="../.gitbook/assets/platform-ops-add-indexer.webp" alt="The Add Atlas Indexer sheet with the choice what the Indexer does, the operating system, package and version, the join command to copy and the wait for the Indexer to connect"></picture><figcaption><p>Add an Atlas Indexer</p></figcaption></figure>
 
-The sheet creates the token as soon as it opens: one use, valid for one hour.
+The sheet creates the token as soon as it opens: one use, valid for one hour. When you change **What it does**, it makes a new one.
 
 1. **Operating system**: Linux or Windows.
 2. **Package**: the package format. Choose DEB for Debian and Ubuntu, RPM for Red Hat, Fedora and SUSE, and the MSI or the ZIP archive for Windows. The tar.gz archive is for a Linux without these package managers.
@@ -62,7 +62,7 @@ Under **Settings of the host**, three more fields are optional. Fill them in bef
 | Field | What it sets | When it is empty |
 | --- | --- | --- |
 | **Name** | How this Indexer is named everywhere. | The name of the host with `-atlas` or `-forecast` at its end. |
-| **Public address** | Where the Control Plane, the Nodes and other Indexers reach it. | The full name of the host. |
+| **Public address** | Where the Control Plane, the Nodes and other Indexers reach it. Take a name or an address that never changes, because they look for it there later too. | The full name of the host. |
 | **Data folder** | A folder on a disk of the host, for example `D:\Data` or `/srv/data`. You type the path, because the folder is on the host of the Indexer and not on your computer. Setup makes its own folder below it. On Windows, look first [how large the drive can become](plan-your-indexers.md#how-large-a-windows-drive-can-become). | The data is in the installation folder. |
 
 {% hint style="warning" %}
@@ -122,7 +122,8 @@ An Atlas Indexer and a Forecast Indexer can run on one host, each with its own p
 | "Publish a package of the Atlas Indexer first." | No package of this Indexer is published. | Publish one under **Software**, in Platform administration. See [Publish installer artifacts](publish-installers.md). |
 | "There is no Indexer whose records another one could copy. Add one that takes new records first." | This would be the first Indexer of this technology, and it is to keep a copy. | Add one that takes new records, then the copy. |
 | **Add Indexer** cannot be selected | You lack the permission to add Indexers. The tooltip says so. | Ask an administrator. |
-| The Indexer is in the list, but Nodes cannot send to it | Its port is closed in a firewall. | [Open the port](#open-the-port-of-the-indexer). |
+| The command on the host says that the Indexer has joined, and the sheet still waits | The Control Plane does not reach the Indexer at its address and port. | [Open the port](#open-the-port-of-the-indexer) for every Control Plane, and look whether they find the name of the host. The sheet goes on by itself. |
+| The Indexer is in the list, but Nodes cannot send to it | Its port is closed in a firewall for them. | [Open the port](#open-the-port-of-the-indexer). |
 | **Enrollment needs attention** | The token expired, was revoked or was refused. | Select **New token** and run the new command. See [Troubleshoot enrollment](../troubleshooting/troubleshoot-enrollment.md). |
 
 ## Next steps

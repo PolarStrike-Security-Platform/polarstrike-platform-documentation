@@ -2,7 +2,7 @@
 description: "Review and revoke the enrollment tokens that bring in Nodes and Indexers, and generate the uninstall tokens that Tamper Protection asks for before software is removed from a host."
 tags: [Platform, Infrastructure, Enrollment, Tamper Protection]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-01"
 ---
 
 # Manage enrollment and uninstall tokens
@@ -49,7 +49,7 @@ A token works once. A token for one Node or Indexer removes no other one, and no
 Settings, keys and data stay on the host until you erase them. See [Remove software from a host](remove-software.md).
 
 {% hint style="info" %}
-An uninstall token is needed only when the policy of the host asks for one. In a Node Policy this is **Require an uninstall token to remove assigned Nodes** under **Tamper Protection**, and in an Indexer Policy **Uninstall an Indexer only with an uninstall token** under **Protection**. See [Create and publish a Node Policy](publish-a-node-policy.md#edit-and-save-a-draft).
+An uninstall token is needed only when the policy of the host asks for one. In a Node Policy this is **Require an uninstall token to remove assigned Nodes** under **Tamper Protection**, and in an Indexer Policy **Uninstall an Indexer only with an uninstall token** under **Protection**. An Indexer also takes one when you released a legal hold and it could not hear it. While the hold counts, no token removes it. See [Create and publish a Node Policy](publish-a-node-policy.md#edit-and-save-a-draft).
 {% endhint %}
 
 ## Who can do what

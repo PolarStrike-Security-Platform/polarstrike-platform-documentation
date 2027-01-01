@@ -2,7 +2,7 @@
 description: "Save the Control Plane every night in one sealed file, keep the recovery code, bring one deleted thing back, and bring everything back on a new computer."
 tags: [Platform, Infrastructure, Backup, Recovery]
 publishedAt: "2026-12-24"
-updatedAt: "2026-12-27"
+updatedAt: "2027-01-01"
 ---
 
 # The backup of the Control Plane
@@ -219,7 +219,7 @@ Start-Service polarstrike-control-plane
 {% endtab %}
 {% endtabs %}
 
-5. Let the name of the platform lead to the new computer. Nodes and Indexers find it there by themselves.
+5. Let the name of the platform lead to the new computer. Nodes find it there by themselves. The new computer calls the Indexers, so it has to reach their ports.
 
 When the command breaks off, run it again. The service does not start before everything is back.
 
@@ -231,8 +231,9 @@ When the command breaks off, run it again. The service does not start before eve
 - The License goes on. The next request file takes it over for the new computer. See [Import a License](../administration/import-a-license.md#when-the-computer-of-the-license-is-gone).
 - Settings that lie in the settings file of the computer, such as ports, are the ones of the new installation.
 - Logs that came in after that night are still on the Indexers.
-- Every Node and Indexer fetches its configuration once more. The number of its version is much higher than before, so that nobody takes it for an old one.
-- **A Node or an Indexer that joined after that night, or that got a new certificate since, is refused.** It stays offline in the list, or is not in it. [Join it again](change-an-installation.md#join-again). Its data stays.
+- Every Node and Indexer gets its configuration once more. The number of its version is much higher than before, so that nobody takes it for an old one.
+- **A Node that joined after that night, or that got a new certificate since, is refused.** It stays offline in the list, or is not in it. [Join it again](change-an-installation.md#join-again). Its data stays.
+- **An Indexer that joined after that night is not in the list.** [Join it again](change-an-installation.md#join-again) with its records. One that is in the list needs nothing, also with a newer certificate: the Control Plane knows its key.
 
 ### With your own PostgreSQL
 
