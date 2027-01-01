@@ -373,10 +373,10 @@
   wait_for: "table tbody tr"
   steps: [{click: "table tbody tr >> nth=0 >> a"}, {wait_for: "main h1"}, {wait_ms: 2500}]
   callouts:
-    - {target: ":text-is('Storage') >> visible=true", side: right}
+    - {target: ":text-is('Records') >> visible=true", side: right}
     - {target: "role=button[name=/^Publish to/]", side: bottom}
     - {target: "role=button[name='Save draft']", side: left}
-  alt: "The Indexer Policy editor with its sections for information, storage, cold tier and integrity, security, query and ingest, operations and change history, and its Publish and Save draft buttons"
+  alt: "The Indexer Policy editor with its sections for information, records, access, log and measurements, protection, usage and change history, and its Publish and Save draft buttons"
   caption: "The Indexer Policy editor"
 
 # Reference and troubleshooting. The error panel answers the Secrets list with a refusal, and the

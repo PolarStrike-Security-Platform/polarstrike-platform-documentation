@@ -49,7 +49,7 @@ A token works once. A token for one Node or Indexer removes no other one, and no
 Settings, keys and data stay on the host until you erase them. See [Remove software from a host](remove-software.md).
 
 {% hint style="info" %}
-An uninstall token is needed only when the policy of the host asks for one. In a Node Policy this is **Require an uninstall token to remove assigned Nodes** under **Tamper Protection**, and in an Indexer Policy **Require an uninstall token to remove assigned Indexers**. See [Create and publish a Node Policy](publish-a-node-policy.md#edit-and-save-a-draft).
+An uninstall token is needed only when the policy of the host asks for one. In a Node Policy this is **Require an uninstall token to remove assigned Nodes** under **Tamper Protection**, and in an Indexer Policy **Uninstall an Indexer only with an uninstall token** under **Protection**. See [Create and publish a Node Policy](publish-a-node-policy.md#edit-and-save-a-draft).
 {% endhint %}
 
 ## Who can do what

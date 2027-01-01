@@ -82,7 +82,6 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-5036` | Baseline replaced (`baseline.superseded`) | Info | A newer one is used. |
 | `ATLAS-5037` | Baseline turned into a Detection Rule (`baseline.migrated_to_rule`) | Info | The rule does the same work. |
 | `ATLAS-5038` | Indexer renamed (`indexer.update`) | Low | Searches and rules with its old name find nothing new. |
-| `ATLAS-5041` | Own settings of an Indexer changed (`indexer.configuration.overrides_updated`) | Low | This Indexer differs from its Indexer Policy. |
 | `ATLAS-5042` | Indexer Policy given to an Indexer (`indexer.configuration.policy_assigned`) | Low | The Indexer works with this policy. |
 | `ATLAS-5043` | Indexer follows the general Indexer Policy (`indexer.configuration.policy_inherited`) | Low | It has no policy of its own any more. |
 | `ATLAS-5045` | Indexer Policy added (`indexer_policy.create`) | Low | Indexers can be given this policy. |

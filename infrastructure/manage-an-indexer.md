@@ -93,7 +93,7 @@ What a full Indexer does:
 
 ## Change its policy
 
-In **Policy**, select **Change policy**. Choose a published Indexer Policy, or **Inherit from groups and tenant defaults** to let its groups decide. **Edit host overrides** keeps settings that only this host needs, such as a path; without any, every setting comes from the policy. See [Publish an Indexer Policy](publish-an-indexer-policy.md).
+In **Policy**, select **Change policy**. Choose a published Indexer Policy, or **That of its Indexer Group, or the default one**. Every setting of an Indexer comes from its policy. See [Publish an Indexer Policy](publish-an-indexer-policy.md).
 
 ## Let an Indexer take no new records
 

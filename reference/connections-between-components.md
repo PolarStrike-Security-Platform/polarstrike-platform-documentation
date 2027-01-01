@@ -72,10 +72,10 @@ A certificate ends by itself, and every component renews its own in time. You ca
 | --- | --- |
 | Control Plane | With the next request |
 | Database of the Control Plane, from another Control Plane | At once |
-| Atlas Indexer, Forecast Indexer | With the next request after the Indexer has asked the Control Plane for the list of withdrawn certificates. It asks every minute. The [Indexer Policy](../infrastructure/publish-an-indexer-policy.md) can change that to at most 5 minutes |
+| Atlas Indexer, Forecast Indexer | Within a few seconds. The Control Plane that directs the Indexers gives each of them the new list |
 | Node with the role `engine` | Within 90 seconds |
 
-An Indexer that cannot reach the Control Plane goes on with the last list it has, so that no Telemetry is lost. An engine that cannot reach it admits nobody after 90 seconds.
+An Indexer that no Control Plane can reach goes on with the last list it has, so that no Telemetry is lost. An engine that cannot reach it admits nobody after 90 seconds.
 
 ## What needs no client certificate
 
