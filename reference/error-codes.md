@@ -212,10 +212,8 @@ Look the code up below. The title tells you the same as the panel; the code tell
 | Code | Title on the panel |
 | --- | --- |
 | `INDEXER_UNAVAILABLE` | Search is temporarily unavailable |
-| `INDEXER_QUERY_001` | The search was not accepted |
-| `INDEXER_ENROLLMENT_ATTEMPT_INVALID` | The Indexer join attempt was refused |
-| `INDEXER_ENROLLMENT_ATTEMPT_MISMATCH` | The Indexer join attempt does not match |
-| `INDEXER_ENROLLMENT_AUTHORIZATION_INVALID` | The Indexer join token was refused |
+| `INDEXER_QUERY_001` | The search could not finish |
+| `INDEXER_JOIN_REFUSED` | The Indexer was not let in |
 | `NODE_ENROLLMENT_ATTEMPT_MISMATCH` | The Node join attempt does not match |
 | `NODE_ENROLLMENT_UNCERTAIN` | The Node has not joined yet |
 | `NODE_POLICY_UNPUBLISHED_EDITS` | The Node policy has unpublished edits |
