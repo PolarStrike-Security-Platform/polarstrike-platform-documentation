@@ -214,8 +214,6 @@ What happened without a person is on [its own page](control-plane.md).
 | `CP-5131` | App changed (`app.update`) | Low | Its traffic follows the new settings. |
 | `CP-5132` | App removed (`app.delete`) | Low | Its traffic is not protected as this app any more. |
 | `CP-5133` | Change of settings in steps paused, continued or stopped (`configuration.rollout.controlled`) | Low | The record says which. Components that have the new settings keep them while it is paused. |
-| `CP-5134` | Document of a knowledge base tried again (`knowledge_document.retry`) | Low | It is found in searches once the Index took it. |
-| `CP-5135` | Document of a knowledge base discarded (`knowledge_document.discard`) | Low | It is not found in searches. It can be added again. |
 | `CP-5136` | Own picture changed (`account.avatar.update`) | Info | The person chose another picture. |
 | `CP-5137` | Own picture deleted (`account.avatar.remove`) | Info | The person is shown without a picture. |
 | `CP-5138` | Mails about the account changed (`account.email.alerts`) | Info | The address gets warnings about the account, or not any more. |
