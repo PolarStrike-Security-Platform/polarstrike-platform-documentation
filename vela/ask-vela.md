@@ -2,7 +2,7 @@
 description: "Open Vela from the Console, ask it a question, find earlier conversations, and know what Vela may do in your tenant."
 tags: [Platform, Vela, AI]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-05"
+updatedAt: "2027-01-02"
 ---
 
 # Ask Vela from the Console
@@ -48,6 +48,7 @@ Every question is recorded on the Control Plane, with the tools Vela used and it
 | You see | Why | What to do |
 | --- | --- | --- |
 | **Ask Vela** is missing | You lack the permission to use Vela. | Ask an administrator. See [Give people access to Vela](/docs/vela/administration/give-access.md). |
+| **Ask Vela** is dimmed with "Vela works inside a tenant. Choose a tenant in the scope menu to ask it." | You work in Platform administration. | Choose the tenant in the scope menu. See [Switch tenant or platform scope](../realms/switch-scope.md). |
 | "Vela is not ready to take a message yet." | No published model pool is assigned to Vela in the tenant, or the License does not include it. | Assign a pool under **Smart LLM Pools**, **Assignments**. See [Smart LLM Pools](../infrastructure/smart-llm-pools.md). |
 | "Vela is still answering another message." | The previous answer has not finished. | Wait, or select **Stop response**. |
 

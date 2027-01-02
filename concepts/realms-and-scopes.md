@@ -2,7 +2,7 @@
 description: "Understand tenants, Platform administration, roles and permissions, and how they decide what you see and change in the Console."
 tags: [Platform, Tenants, Permissions]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-02"
 ---
 
 # Tenants and scopes
@@ -30,7 +30,7 @@ The scope menu changes the scope of the current browser tab only, so two tabs ca
 | A tenant | Its users, groups, roles, identity providers, API keys, service accounts, Nodes, Indexers and data | Anyone who holds a role in that tenant |
 | **Platform administration** | The deployment: configuration, the License, email delivery, software updates, high availability, and creating, offboarding and deleting tenants | People who hold a platform role |
 
-Each scope shows its own pages. Inside a tenant, the deployment's pages are hidden, and Platform administration holds no technologies. Opening a deployment page from inside a tenant shows **This page belongs to Platform administration** instead of the page.
+Each scope shows its own pages. Inside a tenant, the deployment's pages are hidden, and Platform administration holds no technologies. Opening a deployment page from inside a tenant shows **This page belongs to Platform administration** instead of the page. In the same way, a page that only a tenant has shows **This page belongs to a tenant** in Platform administration. Vela works inside a tenant too.
 
 ## Tenant status
 

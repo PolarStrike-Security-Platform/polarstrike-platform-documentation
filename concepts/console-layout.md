@@ -2,7 +2,7 @@
 description: "Find your way around the Console: the top bar, the section bar, the navigation menu, search, the user menu, the banners and the lock screens."
 tags: [Platform, Console, Navigation]
 publishedAt: "2026-11-20"
-updatedAt: "2026-12-24"
+updatedAt: "2027-01-02"
 ---
 
 # Console layout and navigation
@@ -91,6 +91,7 @@ When the License does not let you into a technology, the Console shows a lock sc
 | **Cannot reach the control plane** | The Control Plane did not answer. You are still signed in. | Wait: the Console tries again every few seconds. If it stays, ask the person who runs the Control Plane. |
 | **Selected scope unavailable** | The tenant or platform scope you chose could not be confirmed, for example because your role there was removed. | Select **Return to sign-in scope**. |
 | **This page belongs to Platform administration** | You opened a deployment page from inside a tenant. | Choose **Platform administration** in the scope menu. See [Switch tenant or platform scope](../realms/switch-scope.md). |
+| **This page belongs to a tenant** | You opened a page that only a tenant has, for example the page of one user, from Platform administration. | Choose the tenant in the scope menu. |
 | The sign-in page with **You were signed out after a period of inactivity.** | Your session was idle for too long. | Sign in again. See [Sign in to the Console](../account/sign-in.md). |
 
 ## Next steps
