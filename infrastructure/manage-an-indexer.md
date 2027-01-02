@@ -68,6 +68,7 @@ An Indexer that you removed is not in the list any more. Its page still opens fr
 | **Software** | Its version, and where it stands in the update of the platform. |
 | **Security events** | What happened with its identity: it joined, got a certificate, or was removed. |
 | **Identity** | Its address, its key and its certificate. |
+| **Notes** | What the Indexer says about how it works, and nobody has to do anything about. The section is there only when it says something. |
 
 **Indexes** and **Inputs** are asked from the Indexer at the moment you look. They stay empty with a sentence while it does not answer.
 
