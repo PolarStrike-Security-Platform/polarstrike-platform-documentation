@@ -2,7 +2,7 @@
 description: "Look up a code of Atlas: what the record says, what it means and what to do."
 tags: [Platform, Reference, Events]
 publishedAt: "2026-12-15"
-updatedAt: "2026-12-15"
+updatedAt: "2027-01-02"
 ---
 
 # Atlas audit trail
@@ -31,7 +31,7 @@ What happened without a person is on [its own page](atlas.md).
 | `ATLAS-3013` | Deletion of an Index approved (`index.deletion.approved`) | High | It goes into the bin. Its records are deleted for good when its time there is over. |
 | `ATLAS-3014` | Deletion of an Index rejected (`index.deletion.rejected`) | Low | The Index stays. |
 | `ATLAS-3015` | Request to delete an Index withdrawn (`index.deletion.withdrawn`) | Info | The Index stays. |
-| `ATLAS-3016` | Time records are kept changed (`index.retention_changed`) | Medium | Records older than the new time are deleted. |
+| `ATLAS-3016` | Time records are kept changed (`index.retention_changed`) | Medium | With a shorter time, older records are deleted after a day at the earliest. |
 | `ATLAS-3017` | Index closed for writing (`index.read_only_enabled`) | Low | It can be searched. New records are refused. |
 | `ATLAS-3018` | Index open for writing (`index.read_only_disabled`) | Low | New records are accepted again. |
 | `ATLAS-3019` | Legal hold placed on an Index (`index.legal_hold_placed`) | Medium | The records that it covers are not deleted until the hold is released. |
