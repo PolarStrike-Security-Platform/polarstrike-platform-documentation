@@ -62,7 +62,7 @@ An Indexer that you removed is not in the list any more. Its page still opens fr
 
 | Section | What it holds |
 | --- | --- |
-| **Indexes** | What each Index holds on this Indexer now: its records, their size, the oldest and the newest. |
+| **Indexes** | What each Index holds on this Indexer now: its records, their size, the oldest and the newest. Copies that it keeps for other Indexers count too. |
 | **Inputs** | The ports at which the Indexer takes lines itself, without a Node, and how many it received and stored since its start. |
 | **Policy** | The one Indexer Policy it runs, and whether it applied it. |
 | **Software** | Its version, and where it stands in the update of the platform. |
@@ -136,7 +136,7 @@ The section **Software** shows the version of the Indexer and what comes next. W
 ## Remove an Indexer
 
 1. Select **Remove** under **Actions**, and type the name of the Indexer. For several Indexers, tick them in the list, select **Remove** and type `REMOVE`.
-2. When it still holds records, or does not answer, nothing is removed yet. The dialog says how many records it holds and what becomes of them. Tick **Remove it all the same.** and select **Remove** again, or cancel and keep the Indexer until its records are old enough to go.
+2. When it still holds records or copies of records, or does not answer, nothing is removed yet. The dialog says how many of them it holds and what becomes of them. Tick **Remove it all the same.** and select **Remove** again, or cancel and keep the Indexer until its records are old enough to go.
 3. Remove the software on its computer. See [Remove software from a host](remove-software.md).
 
 {% hint style="warning" %}
@@ -175,7 +175,7 @@ Its name is free again at once. New records that waited for this Indexer go to a
 
 | You see | Why | What to do |
 | --- | --- | --- |
-| **Remove** says that the Indexer holds records | Nobody could search them after the removal. | Keep the Indexer, or tick **Remove it all the same.** |
+| **Remove** says that the Indexer holds records or keeps copies | Nobody could search them after the removal. | Keep the Indexer, or tick **Remove it all the same.** |
 | **Remove** says that the Indexer does not answer | Nobody knows what it holds. | Start it, or tick **Remove it all the same.** |
 | The join says that the Indexer was removed, and that the others went on without it | It was removed for good, and its folder still has its old records. | Empty the folder of its records, and let it join as a new one. |
 | The Indexer does not answer | Its service stopped, or the Control Plane cannot reach its address. The Control Plane calls the Indexer, so the way from the Control Plane to this port must be open. | Open **Commands on the host** for the status and the log. See [Repair or recover an installation](repair-or-recover-an-installation.md). |
